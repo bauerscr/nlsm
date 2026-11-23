@@ -102,6 +102,7 @@ Let $d:\R^\Lambda\to\R^E$ be the discrete gradient and $d^*:\R^E\to\R^\Lambda$ i
 
 
 \subsection{Nonlinear block spin transforms}
+\label{subsec:nonlinear-block-transform}
 
 The construction uses `soft' block spin transforms defined in terms of a penalization parameter $a>0$
 (which will actually be set to $a=1$).
@@ -119,13 +120,27 @@ The nonlinear block spin average $\widehat m_Y(q)$ of a spin configuration $q: \
       q_{\tau_Y} & (|m_Y(q)| < \frac12),
   \end{cases}
 \end{equation}
-where $\tau_Y$ is a random point in $Y$ chosen according to distribution (...).
-The block spin transform of a measure on configurations $q: \Lambda \to S^2$ is done by inserting the following reblocking kernel into the measure for $q$:
+where the tags $\tau_Y$ are independent and
+$\mathbb P(\tau_Y=x)=w_Y(x)$.
+For incoming coupling $b>0$, the block spin transform uses the
+normalized probability kernel
 \begin{equation} \label{eq:nl-block-average}
-\mathcal B(q, dV)
-\propto \prod_{Y \in \Lambda'} e^{-\frac{a}{2}|V_Y-\widehat m_Y(q)|^2} \, d\omega(V_Y)
+\mathcal B_b(q, dV)
+=\E_\tau\prod_{Y\in\Lambda'}
+ \frac{e^{-\frac{ab}{2}|V_Y-\widehat m_Y(q,\tau_Y)|^2}}
+      {z_2(ab)}\,d\omega(V_Y),
 \end{equation}
-and integrating over $q$. This defines a new measure on block configurations $V :\Lambda' \to S^2$ where $Y\in\Lambda'$ are the blocks of the original lattice $\Lambda$.
+where $d\omega$ is normalized spherical area measure and
+\begin{equation}
+ z_2(s)=\int_{S^2}e^{-s|V-n|^2/2}\,d\omega(V)
+       =\frac{1-e^{-2s}}{2s},\qquad n\in S^2,\quad s>0.
+ \label{eq:block-observation-normalization}
+\end{equation}
+The value is independent of $n$.  This is the observation
+kernel of \cite[Section~3.1]{OpenAI-O3}, with $a=1$ there.
+Integrating the incoming measure against $\mathcal B_b$ defines
+a measure on block configurations $V:\Lambda'\to S^2$,
+where $Y\in\Lambda'$ are the blocks of the original lattice.
 
 
 \subsection{Gaussian block spin transforms}
@@ -3224,7 +3239,47 @@ terms of the actual density are separate requirements.
 \newpage
 \section{Finite range fluctuation integrals}
 
-One of the next steps to understand seems to be the fluctuation integration \cite[Section 5.4]{OpenAI-O4}. Given the block spin field $V$,
+The aim is to define a one-step renormalization group map on labelled
+coordinates, with the sequence of Gaussian block spin transforms 
+and the scale-dependent cutoff parameters held fixed:
+\begin{equation}
+ \mathfrak R_j:\ (b,\mathbf P,f,\mathbf k)
+       \longmapsto(b^+,\mathbf P^+,f^+,\mathbf k^+),
+ \qquad (b^+,\mathbf P^+,f^+,\Xi^+)
+       =(b_{j-1},\mathbf P_{j-1},f_{j-1},\Xi_{j-1}).
+ \label{eq:full-labelled-rg-map}
+\end{equation}
+Here $\mathbf k=(k_\ell)_\ell$ is the labelled covering list
+and $\Xi^+$ is its output covering sum.  Denote the corresponding
+density \eqref{eq:density} by
+$\operatorname{Dens}_j(\mathfrak v,b,\mathbf P,f,\mathbf k)$.
+%
+The exact block-spin integration operator $\mathsf B_j$ acts
+on densities relative to product normalized area measure.
+It is induced by the probability kernel
+\eqref{eq:nl-block-average} of
+Section~\ref{subsec:nonlinear-block-transform}:
+\begin{equation}
+ (\mathsf B_j\rho)(V)
+ :=\int_{(S^2)^{\Lambda_j}}\rho(q)\,
+       \E_\tau\prod_{Y\in\Lambda_{j-1}}
+       \frac{e^{-\frac{ab}{2}|V_Y-\widehat m_Y(q,\tau_Y)|^2}}
+            {z_2(ab)}
+       \prod_{x\in\Lambda_j}d\omega(q_x).
+ \label{eq:exact-block-density-operator}
+\end{equation}
+%
+The required identity for the coordinate map is
+\begin{equation}
+ \mathsf B_j\operatorname{Dens}_j
+       (\mathfrak v,b,\mathbf P,f,\mathbf k)
+ =\operatorname{Dens}_{j-1}
+       (\mathfrak v^+,b^+,\mathbf P^+,f^+,\mathbf k^+).
+ \label{eq:rg-density-intertwining}
+\end{equation}
+%
+We use the fluctuation integration of \cite[Section~5.4]{OpenAI-O4}.
+Given the block spin field $V$,
 the background field $T$ is defined by
 \begin{equation}
   T_x = V_{[x]}
@@ -3239,7 +3294,7 @@ The remaining factor from the density \eqref{eq:density} is (where $\mathcal L$ 
  \right\}\Xi(q).
  \label{eq:remaining-factor}
 \end{equation}
-Then we need to evaluate (see Proposition~\ref{prop:background-expect})
+By Proposition~\ref{prop:background-expect}, we need to evaluate 
 \begin{equation}
 \E_{\gamma_C}\left[
  H(q(\mu+gZ))\,\mathcal J(\mu+gZ)
@@ -3250,7 +3305,7 @@ Then we need to evaluate (see Proposition~\ref{prop:background-expect})
  \right\}\right]
 \end{equation}
 and rearrange the result into the same form as \eqref{eq:density} at the next scale.
-dependence on $V$ is suppressed.
+Dependence on $V$ is suppressed.
 %
 Frozen spins and tags are held fixed during the Gaussian integral and integrated or summed afterwards.
 
@@ -3292,14 +3347,607 @@ with
 where $e_\alpha$ and $I_\alpha$ satisfy (...)
 
 \subsection{Fluctuation integral}
+\label{subsec:finite-range-reassembly}
 
-The finite range property is:
+\iffalse
+Consider a general incoming density \eqref{eq:density}, with
+canonical coefficient list $\mathbf P$, regular-error list $f$,
+and covering weights $(k_\ell)_\ell$ defining $\Xi$.
+Assume the retained bounds and support conventions of the
+preprint.  The complete factor $H(q;V)$ in
+\eqref{eq:remaining-factor} is retained in the fluctuation
+integral.  The construction below defines the outgoing lists
+$\mathbf P'$, $f'$ and $(k'_\ell)_\ell$, hence $\Xi'$, at scale
+$j-1$.
+
+\paragraph{Local factors and their Gaussian integrals}
+Besides the incoming density factors, the integrand contains
+the nonlinear energy defect, the normalized block
+observation, the spherical Jacobian, and the Gaussian ratio
+\eqref{eq:ratio-factors}.  The determinant and stationary-square
+prefactors in \eqref{eq:main} must also be retained.
+The preprint partitions into local sectors using smooth profiles
+and their complements.  Large-field sectors are collected into
+compulsory core factors; exterior exponential terms are expanded
+as
 \begin{equation}
-\E_{\gamma_C}[FG] = \E_{\gamma_C}[F]\E_{\gamma_C}[G]
+ e^{U_a}=1+F_a,\qquad F_a=e^{U_a}-1,
+ \qquad
+ \prod_a(1+F_a)=\sum_{A}\prod_{a\in A}F_a.
+ \label{eq:prepared-product-expansion}
 \end{equation}
-when the supports of $F$ and $G$ are separated by distance greater than $r_*$.
-Next there should be a combinatorial expansion of $H$ and the $Q$ terms above
-similar to \cite{MR2523458}.
+The index $A$ runs over finite selections of optional factors;
+the compulsory core factors and all sector constraints remain
+attached.  In particular, the $R_\alpha$ of
+\eqref{eq:ratio-factors} are among these optional factors.
+
+The incoming canonical terms and regular errors supply factors
+of the form
+\begin{equation}
+ F^{\rm can}_\alpha(q)
+    =e^{-1_{X_\alpha}(q)\mathcal P_\alpha(q)}-1,
+ \qquad
+ F^{\rm err}_X(q)=e^{-1_X(q)f_X(q)}-1.
+ \label{eq:incoming-action-factors}
+\end{equation}
+These formulas describe the original factors; their preparation
+is part of the sector construction.  If their entire projected
+graph is farther than $14M$ from the seeds, where
+$M=\mathfrak m_j$, their mask is replaced by a smooth graph
+cutoff.  This cutoff equals one through fine-edge differences
+$t_j/2$ and zero from $2t_j$, within the domain of $f_X$ defined
+through $4t_j$.  Near a core the actual mask is retained with
+chart protectors.  The prepared factors agree with the original
+ones on the full sector product.
+
+The incoming covering factor is expanded as its mandatory sum
+\begin{equation}
+ \Xi(q)=
+ \sum_{\substack{\Gamma_{\rm in}\text{ finite}\\
+        P_\ell\cap P_{\ell'}=\varnothing\ (\ell\ne\ell')\\
+        \bigsqcup_{\ell\in\Gamma_{\rm in}}J_\ell=D(q)}}
+                     \prod_{\ell\in\Gamma_{\rm in}}k_\ell(q).
+ \label{eq:incoming-covering-selection}
+\end{equation}
+Each selected $k_\ell$ enters the component integrand with its
+complete support, record, protectors and compatibility tests.
+Its inventory edges are selected input primary edges, so it
+meets a compulsory core factor.  The local status constraints
+ensure that each bad input edge is supplied exactly once.
+These weights are kept as measurable factors with supremum
+bounds; they are not differentiated directly.
+
+At fixed sector data, the finite-range Gaussian satisfies
+\begin{equation}
+ \E_{\gamma_{C_s}}[FG]
+   =\E_{\gamma_{C_s}}[F]\E_{\gamma_{C_s}}[G]
+ \quad\text{if}\quad
+ (C_s)_{xy}=0\ \text{for every Gaussian read }x\text{ of }F
+                         \text{ and }y\text{ of }G.
+ \label{eq:finite-range-factorization}
+\end{equation}
+Complete supports include enough of the inverse windows and
+the surrounding neighborhoods that disjoint complete supports
+satisfy this condition.  Their frozen-spin and tag variables
+are also disjoint.  The local marginal construction ensures
+that these marginal integrals do not change when unrelated
+outside factors are removed.
+
+Join selected factors whose complete supports intersect.
+A connected component $\gamma$ defines an integrated polymer
+weight
+\begin{equation}
+ z_\gamma(V)
+   :=\int\prod_{a\in\gamma}F_a(V,Z,q_{\rm fr},\tau)
+                       \,d\nu_\gamma(Z,q_{\rm fr},\tau).
+ \label{eq:integrated-polymer-weight}
+\end{equation}
+Here the product includes selected incoming covering weights
+and any compulsory core factors, and
+$\nu_\gamma$ denotes the Gaussian marginal together with the
+frozen Haar and tag integrations for this component.  All
+compatibility and status indicators remain inside the integrand.
+This is an exact integral, not its Wick or Taylor approximation.
+Its label retains its complete support $P_\gamma$, its record,
+and its output inventory $J_\gamma$.  The old inventories in
+\eqref{eq:incoming-covering-selection} concern fine edges and
+are enforced inside the integral.  They are distinct from the
+output inventory, which concerns coarse edges.  Write
+\begin{equation}
+ D'(V)=\{E:|d_EV|>t_{j-1}\}.
+\end{equation}
+After the scalar and reference kinetic factors have been removed,
+the integrated expression is a sum of products of $z_\gamma$
+over disjoint supports, with inventories partitioning $D'(V)$.
+These are the connected reassembly steps of
+\cite[Section~5.4]{OpenAI-O4}, used in
+\cite[Section~5]{OpenAI-O3}.
+
+\paragraph{The regular logarithm and the new covering weights}
+Separate polymers with empty output inventory from those with
+nonempty inventory.  A component containing an incoming
+$k_\ell$ can belong to either class: bad input edges need not
+produce bad output edges.  The empty-inventory polymers have good
+output graph masks and smooth extensions to their graph domains.
+Under the joint-product and tree bounds of the preprint, their
+hard-core partition sum and its convergent Mayer logarithm are
+\begin{align}
+ Z_0(V)&=\sum_{\substack{\Gamma_0\text{ finite, pairwise disjoint}\\
+                         J_\gamma=\varnothing\ (\gamma\in\Gamma_0)}}
+                        \prod_{\gamma\in\Gamma_0}z_\gamma(V),\\
+ J(V):=\log Z_0(V)
+   &=\sum_{m\ge1}\frac1{m!}
+       \sum_{\gamma_1,\ldots,\gamma_m:\,J_{\gamma_i}=\varnothing}
+       \varphi^T(\gamma_1,\ldots,\gamma_m)
+                             \prod_{i=1}^m z_{\gamma_i}(V)
+     =\sum_i1_{X_i}(V)j_i(V),
+ \label{eq:regular-mayer-logarithm}
+\end{align}
+where the connected-graph coefficient is
+\begin{equation}
+ \varphi^T(\gamma_1,\ldots,\gamma_m)
+  =\sum_{G\text{ connected on }\{1,\ldots,m\}}
+       \prod_{\{i,k\}\in E(G)}
+         \bigl(-\mathbf1\{P_{\gamma_i}\cap P_{\gamma_k}
+                                      \ne\varnothing\}\bigr),
+ \qquad \varphi^T(\gamma_1)=1.
+ \label{eq:regular-mayer-coefficient}
+\end{equation}
+Repeated labels are allowed in this logarithmic expansion.
+Each connected cluster is assigned an output anchor, graph and
+complete record.  Its contribution to the action has sign
+$-j_i$, since the density contains $e^J$.
+
+For a fixed compatible family $\Gamma_+$ with nonempty
+inventories, the allowed background polymers must avoid
+$\bigcup_{\gamma\in\Gamma_+}P_\gamma$.
+Let $\psi_\chi$ denote a labelled Mayer-cluster contribution to
+$J$, including its combinatorial coefficient, and let
+$P_\chi$ be its complete support.  Removing the forbidden
+clusters gives the exact preliminary covering factor
+\begin{equation}
+ \Xi'_{\rm pre}(V)
+ =\sum_{\substack{\Gamma_+\text{ pairwise disjoint}\\
+          J_\gamma\ne\varnothing,\;
+          \bigsqcup_{\gamma\in\Gamma_+}J_\gamma=D'(V)}}
+    \prod_{\gamma\in\Gamma_+}z_\gamma(V)
+    \exp\!\left\{-\sum_{\chi:\,
+        P_\chi\cap(\bigcup_{\gamma\in\Gamma_+}P_\gamma)
+                            \ne\varnothing}\psi_\chi(V)\right\}.
+ \label{eq:seeded-background-correction}
+\end{equation}
+Here is an explicit choice of the preliminary covering labels.
+For each labelled background cluster define
+\begin{equation}
+ u_\chi(V):=e^{-\psi_\chi(V)}-1.
+ \label{eq:background-decoration-letter}
+\end{equation}
+A preliminary label $\ell=(A,B)$ consists of a nonempty finite
+set $A$ of nonempty-inventory polymer labels and a finite set
+$B$ of background-cluster labels, subject to the following rules:
+\begin{enumerate}
+\item The original polymers in $A$ are compatible:
+$P_\gamma\cap P_{\gamma'}=\varnothing$ for distinct
+$\gamma,\gamma'\in A$.
+\item Every $\chi\in B$ meets at least one polymer in $A$:
+$P_\chi\cap\bigcup_{\gamma\in A}P_\gamma\ne\varnothing$.
+\item The intersection graph on the tagged objects in
+$A\sqcup B$ is connected.  Two objects are joined when their
+complete supports intersect, including intersections between
+two background clusters.
+\end{enumerate}
+The empty choice $B=\varnothing$ is allowed; connectedness then
+forces $A$ to consist of a single polymer.  Define
+\begin{align}
+ k^{\rm pre}_\ell(V)
+   &:=\prod_{\gamma\in A}z_\gamma(V)
+                       \prod_{\chi\in B}u_\chi(V),\\
+ P^{\rm pre}_\ell
+   &:=\bigcup_{\gamma\in A}P_\gamma
+                     \cup\bigcup_{\chi\in B}P_\chi,
+ &J^{\rm pre}_\ell&:=\bigsqcup_{\gamma\in A}J_\gamma.
+ \label{eq:explicit-preliminary-cover-label}
+\end{align}
+The record retains all constituent records and their
+multiplicities.  In particular, $J^{\rm pre}_\ell$ is nonempty
+and $k^{\rm pre}_\ell(V)=0$ unless
+$J^{\rm pre}_\ell\subset D'(V)$.
+With this choice of labels the preliminary factor is exactly
+\begin{equation}
+ \Xi'_{\rm pre}(V)
+ =\sum_{\substack{\Gamma\text{ finite family of labels }\ell=(A,B)\\
+       P^{\rm pre}_\ell\cap P^{\rm pre}_{\ell'}=\varnothing
+                       \ (\ell\ne\ell')\\
+       \bigsqcup_{\ell\in\Gamma}J^{\rm pre}_\ell=D'(V)}}
+       \prod_{\ell\in\Gamma}k^{\rm pre}_\ell(V).
+ \label{eq:explicit-preliminary-covering}
+\end{equation}
+Indeed, expand the exponential in
+\eqref{eq:seeded-background-correction} as
+$\prod_{\chi\text{ meeting }\Gamma_+}(1+u_\chi)$.
+Each selection has a unique decomposition into the connected
+components just defined.  Conversely, a disjoint family of
+such components reconstructs that selection.  This proves the
+identity without an additional combinatorial coefficient.
+The sets $A,B$ are unordered, and every background-cluster
+label is selected at most once; repetitions of its constituent
+polymers have already been included in the Mayer coefficient
+\eqref{eq:regular-mayer-logarithm}.
+Labels with identical spatial supports can remain distinct.
+If they are subsequently grouped into a single label, its
+weight is the sum of their displayed product weights.
+
+For example, one background cluster meeting two disjoint
+polymers produces the single covering weight
+\begin{equation}
+ k^{\rm pre}_{(\{\gamma_1,\gamma_2\},\{\chi\})}(V)
+    =z_{\gamma_1}(V)z_{\gamma_2}(V)
+                         \bigl(e^{-\psi_\chi(V)}-1\bigr),
+ \qquad
+ J^{\rm pre}_{(\{\gamma_1,\gamma_2\},\{\chi\})}
+    =J_{\gamma_1}\sqcup J_{\gamma_2}.
+\end{equation}
+Thus a background correction can merge two covering components,
+even though it supplies no bad-edge inventory itself.
+In particular, $\Xi'_{\rm pre}=1$ when $D'(V)=\varnothing$.
+One does not take a logarithm of the mandatory covering gas.
+
+\paragraph{Extraction of $\mathbf P'$ and definition of $f'$}
+At this stage the exact density has the form
+\begin{equation}
+ \rho_{j-1}(V)
+  =e^{\mathfrak v_{\rm pre}|\Lambda'|-b\mathcal E'(V)}
+      e^{J(V)}\Xi'_{\rm pre}(V),
+ \qquad \mathcal E'=\mathcal E_{h+1,t_{j-1}}.
+ \label{eq:reassembled-preliminary-density}
+\end{equation}
+The new canonical list is obtained from the formal connected
+Wick calculation of Section~\ref{sec:perturbative-coupling},
+including the incoming canonical list:
+\begin{equation}
+ \mathbf P'=\mathcal C_h(\mathbf P),\qquad
+ P'_4=F_{2,1},\quad P'_6=F_{4,1},\qquad
+ b^-=b+\alpha+\frac\kappa b.
+ \label{eq:reassembled-canonical-output}
+\end{equation}
+The remaining slots and $\alpha,\kappa$ are defined by
+\eqref{eq:pert-slot-recursion} and \eqref{eq:beta-moments}.
+This coefficient calculation uses full bulk kernels and keeps
+formal orders through four.  By the preprint's canonical
+prescription it does not include the incoming $f$ or $\Xi$;
+their effects are assigned to the exact remainder, covering
+weights, bulk scalar and additional coupling correction.
+This explains the restriction to $f=0$, $\Xi=1$ in the formal
+coefficient calculation of Section~\ref{sec:perturbative-coupling};
+no such restriction is imposed on the exact integration here.
+
+The raw regular labels are the differences between the exact
+connected action terms $-j_i$ and these assigned scalar, kinetic
+and canonical terms.  They include the transported incoming
+errors, connected terms involving those errors, and regular
+contributions from incoming covering weights, as well as the
+higher-order terms and the discrepancy between the windowed,
+cutoff integrals and the full-kernel formal calculation.
+For example, the isolated linear response of an incoming error
+in the empty primary pattern is
+\begin{equation}
+ (\mathcal T f_X)(V)
+    =\E_{C_s}[\chi_X(q)f_X(q)],\qquad
+ q_x=\operatorname{Exp}_{T_x}
+       \bigl(\proj_{T_x^\perp}(\mu_x+gZ_x)\bigr),
+ \label{eq:incoming-error-transfer}
+\end{equation}
+where $\chi_X$ is the prepared smooth graph cutoff.
+The sign is positive because the action is the negative
+logarithm of the integral.  Higher connected responses are
+also included; $f'$ is not merely $\mathcal T f$.
+After assigning common masks
+and retaining their complements in the covering factor, this
+definition gives the exact identity
+\begin{equation}
+ \rho_{j-1}(V)
+ =e^{\mathfrak v^-|\Lambda'|-b^-\mathcal E'(V)}
+   \exp\!\left\{-\sum_\alpha1_{X'_\alpha}(V)
+                          \mathcal P'_\alpha(V;b^-)
+                 -\sum_i1_{X_i}(V)f_i^{\rm raw}(V)\right\}
+   \Xi'_{\rm raw}(V).
+ \label{eq:reassembled-raw-density}
+\end{equation}
+Thus $f^{\rm raw}$ is an exact remainder, not just the next
+homogeneous Taylor polynomial.
+
+Finally the regular errors must have zero aligned value and
+zero affine Hessian.  For a nonwinding raw label at $O$, set
+\begin{align}
+ v_i&=f_i^{\rm raw}((n)_Y),\qquad
+ \beta_i=\left.\frac{d^2}{d\theta^2}
+  f_i^{\rm raw}\bigl((\operatorname{Exp}_n
+               (\theta e(Y_1-O_1)))_Y\bigr)\right|_{\theta=0},\\
+ S_O^{\rm nn}(V)&=\frac14\sum_{|e'|_1=1}
+       |\proj_{V_O^\perp}V_{O+e'}|^2,\qquad
+ f_i^0=f_i^{\rm raw}-v_i-\beta_iS_O^{\rm nn},
+ \label{eq:raw-error-normalization}
+\end{align}
+where $n\in S^2$ and $e\in n^\perp$ is a unit vector.
+Symmetry makes $v_i$ and $\beta_i$ independent of these choices.
+Sum the bulk affine coefficients per anchor to obtain
+\begin{equation}
+ \Delta_j=\sum_{i\text{ anchored at }O}\beta_i,\qquad
+ b'=b^-+\Delta_j.
+ \label{eq:reassembled-exact-coupling}
+\end{equation}
+The bulk constant is adjusted by the aligned values.
+The final list $f'$ consists of the $f_i^0$, together with the
+regular labels for the kinetic reset and the change of canonical
+prefactors.  Before reinstating their masks, these corrections
+are
+\begin{align}
+ &\Delta_j\left(\sum_OS_O^{\rm nn}-\mathcal E'\right),\\
+ &-\Delta_jP'_4-\Delta_jP'_6
+       +\bigl((b^-)^{-1}-(b')^{-1}\bigr)J'_2.
+ \label{eq:reassembled-reset-corrections}
+\end{align}
+They are assigned to local lists with zero affine Hessian.
+The first expression is understood on the good-field region
+and distributed along the kinetic paths.  All mask complements
+created by these subtractions are opened as factors and joined
+to covering components, just as in
+\eqref{eq:seeded-background-correction}; these define the final
+$k'_\ell$ and hence $\Xi'$.
+Winding labels retain their period-dependent corrections instead
+of contributing to the bulk scalar or coupling.
+
+\paragraph{The final covering factor}
+More explicitly, let $c_\delta(V)$ be the local corrections to
+the logarithm of the density assigned to the covering factor
+during extraction and normalization.  Write $C_\delta$ for
+their complete supports and set
+\begin{equation}
+ v_\delta(V):=e^{c_\delta(V)}-1,\qquad
+ \Xi'(V)=\Xi'_{\rm pre}(V)\prod_\delta(1+v_\delta(V)).
+ \label{eq:final-covering-correction-product}
+\end{equation}
+For example, replacing an action term $1_Xa$ by $1_Ya$ with
+a stronger mask $1_Y\le1_X$ requires
+\begin{equation}
+ c_\delta=-(1_X-1_Y)a,\qquad
+ v_\delta=e^{-(1_X-1_Y)a}-1.
+ \label{eq:explicit-mask-correction-letter}
+\end{equation}
+The minus sign comes from the negative action in the density.
+Every such correction vanishes unless its support contains
+an endpoint of a bad output edge, with both endpoints included
+when the edge is queried.  Consequently, in any nonzero term
+of a complete cover it meets a preliminary covering support.
+
+Expand the product in
+\eqref{eq:final-covering-correction-product}.  A final label
+$\ell=(\mathcal A,\mathcal B)$ consists of a nonempty finite
+family $\mathcal A$ of compatible preliminary covering labels
+and a finite set $\mathcal B$ of correction labels.  Require
+each correction to meet a member of $\mathcal A$, and require
+the intersection graph on $\mathcal A\sqcup\mathcal B$ to be
+connected.  Define
+\begin{align}
+ k'_\ell(V)
+   &:=\prod_{\lambda\in\mathcal A}k^{\rm pre}_\lambda(V)
+                  \prod_{\delta\in\mathcal B}v_\delta(V),\\
+ P'_\ell
+   &:=\bigcup_{\lambda\in\mathcal A}P^{\rm pre}_\lambda
+                       \cup\bigcup_{\delta\in\mathcal B}C_\delta,
+ &J'_\ell&:=\bigsqcup_{\lambda\in\mathcal A}
+                                      J^{\rm pre}_\lambda.
+ \label{eq:explicit-final-cover-label}
+\end{align}
+All original compatibility conditions are retained inside a
+label.  If the construction enlarges supports, connected
+components are taken using the enlarged supports while the
+original compatibility conditions remain in the weights.
+As before, keeping the complete constituent list makes each
+weight a product; grouping such labels replaces that product
+by the sum over their constituent lists.
+The final expression is therefore
+\begin{equation}
+ \Xi'(V)
+ =\sum_{\substack{\Gamma\text{ finite family of final labels}\\
+       P'_\ell\cap P'_{\ell'}=\varnothing\ (\ell\ne\ell')\\
+       \bigsqcup_{\ell\in\Gamma}J'_\ell=D'(V)}}
+                          \prod_{\ell\in\Gamma}k'_\ell(V).
+ \label{eq:explicit-final-covering}
+\end{equation}
+The empty family has weight one.  All other labels have
+nonempty inventory, so this formula gives $\Xi'(V)=1$ whenever
+$D'(V)=\varnothing$.
+
+The result is \eqref{eq:density} at scale $j-1$, with
+$\mathbf P'$, $f'$, $\Xi'$ and $b'$ as just defined.
+For countable lists these operations are first performed with
+finite factor selections; the absolute summability estimates
+justify the limit and the required derivatives.
+The separation depends on the fixed anchor, mask and extraction
+conventions; it is not determined by a pointwise decomposition
+of a single effective potential alone.
+
+\subsubsection{Definition of the one-step map}
+\label{subsec:explicit-rg-map}
+
+The preceding construction can be collected into definitions
+of the output coordinates.
+%
+In that formulation
+the coefficient update and the remaining polymer activity are
+defined separately.  Here the remaining interaction is represented
+by both a regular action list $f$ and a mandatory covering list
+$\mathbf k=(k_\ell)_\ell$.
+The input to the local map is the labelled data
+\begin{equation}
+ \mathfrak d_j=(b,\mathbf P,f,\mathbf k),\qquad
+ \Xi=\operatorname{Cov}(\mathbf k),
+ \label{eq:rg-input-data}
+\end{equation}
+where $\operatorname{Cov}$ denotes the covering sum
+\eqref{eq:covering}.  The free history $h$, scale $j$, profiles,
+anchor assignments, graph enlargements and record conventions
+are fixed parameters of the map.  The function $\Xi(q)$ alone
+does not specify its labelled local representation.
+
+Write $z_\gamma[\mathfrak d_j]$ for the exact integral
+\eqref{eq:integrated-polymer-weight}, with the incoming factors
+\eqref{eq:incoming-action-factors} and
+\eqref{eq:incoming-covering-selection} included.
+Likewise, let $J[\mathfrak d_j]=\sum_i1_{X_i}j_i[\mathfrak d_j]$
+and $\psi_\chi[\mathfrak d_j]$ be its Mayer expansion
+\eqref{eq:regular-mayer-logarithm}.
+All operations below act on these labelled lists.
+The notation $[A]_X$ means the contribution assigned to the
+output regular label $X$ by the fixed anchor and graph rules,
+with exact terms and their formal Taylor counterparts grouped
+before subtraction.  It is not restriction of a global function
+to a spatial set.  Masks are restored after the smooth local
+formulas have been formed; each resulting logarithmic correction
+on a mask complement is retained as a label $c_\delta$ as in
+\eqref{eq:explicit-mask-correction-letter}.
+
+\begin{definition}[Canonical and raw regular maps]
+\label{def:rg-canonical-raw-map}
+Given $\mathfrak d_j$, define the next canonical coefficients by
+\begin{equation}
+ \mathbf P^+=\mathcal C_h(\mathbf P),\qquad
+ \alpha=\mathfrak a(F_{2,0}),\quad
+ \kappa=\mathfrak a(F_{4,-1}),\qquad
+ b^-=b+\alpha+\kappa/b,
+ \label{eq:rg-canonical-map}
+\end{equation}
+where the $F_{r,d}$ are the connected Wick coefficients with
+incoming list $\mathbf P$, and $\mathcal C_h$ is explicitly
+\eqref{eq:pert-slot-recursion}.  For a coupling $c$, write
+\begin{equation}
+ \mathcal W^{\rm can}_c(\mathbf P^+)
+   :=cP^+_4+I^+_2+cP^+_6+I^+_4+c^{-1}J^+_2.
+ \label{eq:rg-canonical-action}
+\end{equation}
+Let $c^{\rm pt}$ be the field-independent action density retained
+by the same formal calculation, and write
+$\mathcal E_{K'}^{\rm bulk}=\sum_OS_{K',O}$ for the unmasked
+kinetic action in the following formulas.
+The raw regular map is
+\begin{equation}
+ R_X[\mathfrak d_j]
+ :=\left[-J[\mathfrak d_j]-c^{\rm pt}|\Lambda'|
+          -(b^--b)\mathcal E_{K'}^{\rm bulk}
+          -\mathcal W^{\rm can}_{b^-}(\mathbf P^+)\right]_X.
+ \label{eq:rg-raw-regular-map}
+\end{equation}
+This subtraction is performed on common good graph domains,
+using the smooth kinetic densities and the prescribed completed
+canonical polynomials.  Its mask-complement corrections are
+part of the covering update.  Thus $R$ is the list
+$f^{\rm raw}$ in \eqref{eq:reassembled-raw-density}, including
+the exact contributions from $f$ and $\mathbf k$.
+\end{definition}
+
+\begin{definition}[Normalized regular map]
+\label{def:rg-regular-map}
+For each nonwinding raw label $i$ at $O$, define $v_i$ and
+$\beta_i$ from $R_i[\mathfrak d_j]$ by
+\eqref{eq:raw-error-normalization}, and set
+\begin{equation}
+ (\mathcal NR)_i=R_i-v_i-\beta_iS_O^{\rm nn}.
+\end{equation}
+For winding labels set $(\mathcal NR)_i=R_i$ and make no bulk
+extraction.  Summing the nonwinding bulk coefficients per anchor,
+define
+\begin{equation}
+ v_R=\sum_{i\text{ at }O}v_i,\qquad
+ \Delta=\sum_{i\text{ at }O}\beta_i,\qquad b^+=b^-+\Delta.
+ \label{eq:rg-exact-coefficient-map}
+\end{equation}
+The next regular list is
+\begin{equation}
+ f_X^+[\mathfrak d_j]
+ :=\left[\sum_i(\mathcal NR)_i
+       +\Delta\left(\sum_OS_O^{\rm nn}-\mathcal E_{K'}^{\rm bulk}\right)
+       +\mathcal W^{\rm can}_{b^-}(\mathbf P^+)
+        -\mathcal W^{\rm can}_{b^+}(\mathbf P^+)\right]_X.
+ \label{eq:rg-regular-map}
+\end{equation}
+The kinetic difference is assigned along its kinetic paths,
+and all mask complements are retained.  The last difference
+is exactly the canonical-prefactor correction in
+\eqref{eq:reassembled-reset-corrections}.
+If $\mathfrak v_{\rm pre}$ is the scalar density in
+\eqref{eq:reassembled-preliminary-density}, the output bulk
+scalar is
+\begin{equation}
+ \mathfrak v^+=\mathfrak v_{\rm pre}-c^{\rm pt}-v_R.
+\end{equation}
+Period-dependent discrepancies remain in winding labels, as
+in the normalization construction above.
+\end{definition}
+
+\begin{definition}[Covering map]
+\label{def:rg-covering-map}
+Let $c_\delta[\mathfrak d_j]$ be the logarithmic corrections
+produced by the assignments and mask changes in
+Definitions~\ref{def:rg-canonical-raw-map} and
+\ref{def:rg-regular-map}.
+An admissible connected decoration consists of finite sets
+$(A,B,D)$ with the following properties.  The nonempty set $A$
+contains compatible integrated polymers with nonempty output
+inventories.  The set $B$ contains background-cluster labels,
+each meeting a polymer in $A$.  The set $D$ contains correction
+labels $\delta$, each meeting a polymer in $A$.  The full
+intersection graph on $A\sqcup B\sqcup D$ is connected.
+All original compatibility tests are retained.  As above,
+a correction that meets no inventory-carrying polymer has zero
+weight in a complete cover, so the stated restriction loses
+no nonzero term.
+
+Let $\mathcal D_j(\ell)$ be the set of such decorations assigned
+to the output label $\ell$ by the fixed grouping convention.
+Define
+\begin{equation}
+ \begin{split}
+ k^+_\ell[\mathfrak d_j](V)
+ :=\sum_{(A,B,D)\in\mathcal D_j(\ell)}
+ &\prod_{\gamma\in A}z_\gamma[\mathfrak d_j](V)\,
+  \prod_{\chi\in B}\bigl(e^{-\psi_\chi[\mathfrak d_j](V)}-1\bigr)\\
+ &\times\prod_{\delta\in D}
+                    \bigl(e^{c_\delta[\mathfrak d_j](V)}-1\bigr).
+ \end{split}
+ \label{eq:rg-covering-weight-map}
+\end{equation}
+Each decoration has complete support and inventory
+\begin{equation}
+ P^+_\ell=\bigcup_{\gamma\in A}P_\gamma
+           \cup\bigcup_{\chi\in B}P_\chi
+           \cup\bigcup_{\delta\in D}C_\delta,
+ \qquad J^+_\ell=\bigsqcup_{\gamma\in A}J_\gamma,
+ \label{eq:rg-covering-record-map}
+\end{equation}
+with the required enlargements and constituent records retained.
+Grouping is permitted only with consistent recorded supports
+and inventories; if the complete decoration is itself the
+label, the sum in \eqref{eq:rg-covering-weight-map} has one term.
+Finally define
+\begin{equation}
+ \Xi^+[\mathfrak d_j](V)
+ :=\operatorname{Cov}(\mathbf k^+[\mathfrak d_j])(V)
+ =\sum_{\substack{\Gamma\text{ finite, disjoint complete supports}\\
+          \bigsqcup_{\ell\in\Gamma}J^+_\ell=D'(V)}}
+                        \prod_{\ell\in\Gamma}k^+_\ell[\mathfrak d_j](V).
+ \label{eq:rg-covering-map}
+\end{equation}
+These are the two connected regroupings
+\eqref{eq:explicit-preliminary-cover-label} and
+\eqref{eq:explicit-final-cover-label} combined into one formula.
+\end{definition}
+
+These definitions specify the map \eqref{eq:full-labelled-rg-map}.
+Product expansion, Gaussian factorization and the exact
+subtractions prove \eqref{eq:rg-density-intertwining} for the
+operator \eqref{eq:exact-block-density-operator}.
+\fi
 
 \subsection{Estimates}
 
