@@ -49,10 +49,10 @@
 \begin{document}
 \maketitle
 \abstract{The goal is to summarize the introduction of the block spin
-transform, the fluctuation integral with nonlinear coordinates,
+transformation, the fluctuation integral with nonlinear coordinates,
 and the calculation of the 1-loop beta function.}
 
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \tableofcontents
 
 %Status:
@@ -61,14 +61,15 @@ and the calculation of the 1-loop beta function.}
 %\end{itemize}
 
 \newpage
-\section{Background reading}
+\section{Preliminaries}
+
+\subsection{Background reading}
 
 \begin{itemize}
 \item 
 The construction is a rigorous version of Polyakov's background field method with intrinsic spins on the sphere
 \cite[Section~2.2]{MR1122810}.
 The analogous computation for 4d Yang-Mills is \cite[Section~2.3]{MR1122810}.
-
 
 A very readable heuristic outline can be found in \cite[Section~4.3]{Tong-StatisticalFieldTheory}.
 
@@ -81,16 +82,35 @@ not lattice regularization.
 \item 
 Useful material for the Gaussian block spin calculus is in \cite{MR588686}.
 
-
 \item
 The extraction and localization step is organized roughly following
 \cite{MR3332939}, see also \cite{MR3969983}.
+\end{itemize}
 
 
+\subsection{Terminology}
+
+Not implemented yet:
+
+\begin{itemize}
+\item
+In \cite{OpenAI-O4,OpenAI-O3}, the fine field is denoted $q_x \in S^2$. Use $\sigma_x \in S^2$?
+\item
+In \cite{OpenAI-O4,OpenAI-O3}, the block spin field is denoted $V$. Use $\Sigma_x$ (corresponding to $\sigma_x$)
+and $\Phi_x$ corresponding to the linear field $\phi_x$?
+\item
+The scale runs from the UV scale $j=N$ backwards to $j=0$. Use $j=-N$ to $j=0$?
+\item
+The Gaussian kinetic terms are denoted $K_h$ where $h$ parametrizes the history, i.e.,
+the number of steps from the UV scale: Thus $h=N-j$. Use $K_j$ instead of $K_h$?
+\item
+The coupling constant is denoted $b_j$ and the approximate one $H_j$. Use $\bar b_j$ for approximate one?
+\item
+Blocks are denoted $Y$. Use $B$ (and $\mathcal B$ for the set of blocks)?
 \end{itemize}
 
 \newpage
-\section{Block spin transforms}
+\section{Block spin transformations}
 \label{sec:block-gauss}
 
 This explains roughly \cite[Section~3.2]{OpenAI-O3}. See also \cite{MR588686}.
@@ -101,10 +121,10 @@ Let $d:\R^\Lambda\to\R^E$ be the discrete gradient and $d^*:\R^E\to\R^\Lambda$ i
 
 
 
-\subsection{Nonlinear block spin transforms}
-\label{subsec:nonlinear-block-transform}
+\subsection{Nonlinear block spin transformations}
+\label{subsec:nonlinear-block-transformation}
 
-The construction uses `soft' block spin transforms defined in terms of a penalization parameter $a>0$
+The construction uses `soft' block spin transformations defined in terms of a penalization parameter $a>0$
 (which will actually be set to $a=1$).
 For a block $Y \subset \Lambda$, the linear block average of $\phi: \Lambda \to \R$ is defined by
 \begin{equation}
@@ -122,7 +142,7 @@ The nonlinear block spin average $\widehat m_Y(q)$ of a spin configuration $q: \
 \end{equation}
 where the tags $\tau_Y$ are independent and
 $\mathbb P(\tau_Y=x)=w_Y(x)$.
-For incoming coupling $b>0$, the block spin transform uses the
+For incoming coupling $b>0$, the block spin transformation uses the
 normalized probability kernel
 \begin{equation} \label{eq:nl-block-average}
 \mathcal B_b(q, dV)
@@ -143,10 +163,10 @@ a measure on block configurations $V:\Lambda'\to S^2$,
 where $Y\in\Lambda'$ are the blocks of the original lattice.
 
 
-\subsection{Gaussian block spin transforms}
+\subsection{Gaussian block spin transformations}
 
 For Gaussian measures and using the linear block average $Q\phi$ is instead of $\widehat m$,
-the block spin transform is an explicit recursion for the kinetic term. This recursion was analyzed in
+the block spin transformation is an explicit recursion for the kinetic term. This recursion was analyzed in
 \cite{MR588686} (with hard rather than soft average).
 
 For the initial Gaussian measure, the kinetic term is given by the Laplacian on $\Lambda$ \cite[above (3.4)]{OpenAI-O3}:
@@ -210,12 +230,8 @@ for $K_{h+1}$.
 
 
 Note that $K_h$ is not finite range when $h \neq \varnothing$.
-A sequence of block spin transformations is called \emph{history}
+A sequence of block spin transformationations is called \emph{history}
 and the corresponding kinetic term $K_h$.
-
-
-\subsection{Covariance estimates}
-\label{subsec:free-covariance-estimates}
 
 For the estimates, we use square blocks of side $L$ on
 $\mathbb Z^2$ and a fixed smooth averaging profile $\chi$, as in
@@ -240,18 +256,24 @@ Take $L$ to be a sufficiently large integer. The normalization denominator satis
  \qquad (L\to\infty).
  \label{eq:block-weight-normalization}
 \end{equation}
-The weights have zero centred first moment,
-$\max_x w_Y(x)\le c_\chi L^{-2}$, and their discrete derivatives
-of order $k$ have $\ell^1$ norm at most $c_{\chi,k}L^{-k}$.
+%
+The weights satisfy
+\begin{equation}
+  \sum_{x\in Y} w_Y(x)x = c_Y,
+\end{equation}
+and the scaling estimates
+\begin{equation}
+  \|\nabla^k w_Y\|_{\ell_\infty} \le c_{\chi,k} L^{-2-k}.
+\end{equation}
 The constants do not depend on $L$ or the history (number of steps).
 
 \begin{proposition}
 \label{prop:uniform-covariance-estimates}
 Fix $a>0$.
 Let $K=K_h$ be the bulk kinetic term obtained from $d^*d$ by
-any finite history of square block transformations
+any finite history of square block transformationations
 with the same weights \eqref{eq:smooth-block-weights}.
-Every transformation in the history uses the same block side $L$,
+Every transformationation in the history uses the same block side $L$,
 measured in the lattice units of that step.
 Set
 \begin{equation}
@@ -275,43 +297,7 @@ for all $z,r,s\in\mathbb Z^2$,
 \end{align}
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-The uniform ellipticity, normalization $K_h(p)=|p|^2+O(|p|^4)$
-and exponential kernel bounds of \cite[Section~4.2]{OpenAI-O3},
-together with the rapid Fourier decay of the sampled weights,
-give by the one-cell Fourier inversion formula
-\begin{equation}
- C_{xy}=G_L(x-y)+R_{h,L}(x,y),\qquad
- G_L=(d^*d+L^{-2}\Id)^{-1},\qquad
- \sup_{h,L,x,y}|R_{h,L}(x,y)|<\infty.
- \label{eq:free-massive-comparison}
-\end{equation}
-Indeed, inversion of the rank-one observation term cancels the
-principal Fourier pole, and after subtracting $G_L$ the remaining
-alias sums are uniformly summable; the three estimates then follow from
-$G_L(0)=(\log L)/(2\pi)+O(1)$,
-$|G_L(r)-G_L(0)|\le c\log(2+|r|)$, and
-$G_L\ge0$, $\sum_rG_L(r)=L^2$, using the exponential moments
-of $K_h$ for the second estimate and $\max w_x\le c_\chi L^{-2}$
-for the third.  The diagonal asymptotic follows by comparing the
-Fourier integral of $G_L$ with the annular integral
-\begin{equation}
- \int_{1/L\leq |p|\leq1}
-       \frac{d^2p}{(2\pi)^2|p|^2}
-   =\frac1{2\pi}\int_{1/L}^1\frac{dr}{r}
-   =\frac{\log L}{2\pi}.
- \label{eq:geom-shell-log}
-\end{equation}
-The mass regularizes momenta below $L^{-1}$; that region and
-the difference between the lattice integrand and the annular
-integrand contribute only $O(1)$.  This comparison concerns
-$G_L$, not an exact scalar Fourier representation of $C$,
-which is only block-translation invariant.
-Finally, uniform ellipticity and comparison with the massless
-lattice Green function bound the variance of an increment
-over $r$ by a constant times $|r|^2$; Cauchy--Schwarz then gives
-\eqref{eq:free-covariance-increments}.
-\end{proof}
+A proof sketch is given in Appendix~\ref{app:gaussian-covariance-estimates}.
 
 
 \subsection{Lifting the energy}
@@ -543,7 +529,7 @@ term.  Write \eqref{eq:density} as
  \rho_j(q)=e^{\mathfrak v_j|\Lambda_j|}
           e^{-b\mathcal E_{h,t}(q)}G_j(q).
 \end{equation}
-The block transformation integrates this against the block spin
+The block transformationation integrates this against the block spin
 kernel whose exponential part is
 \begin{equation}
  e^{-\frac{ba}{2}\|V-\widehat m(q)\|^2}.
@@ -877,7 +863,7 @@ from physical spins, the same covariance follows from
  \proj_{(Rq_o)^\perp}(Rq_x)
  =R\proj_{q_o^\perp}q_x.
 \end{equation}
-Thus a simultaneous global transformation of the spin configuration
+Thus a simultaneous global transformationation of the spin configuration
 leaves each invariant polynomial unchanged. 
 \end{proof}
 
@@ -934,7 +920,7 @@ is different.
 
 
 \newpage
-\section{Parametrization of the renormalized action and norms}
+\section{Parametrization and norms}
 \label{sec:coordinates}
 
 The renormalized action or rather its exponential (the `retained density') is parametrized in \cite[(3.29)]{OpenAI-O3}.
@@ -951,9 +937,9 @@ Its representation is
  \end{aligned}
  \label{eq:density}
 \end{equation}
-The right-hand side is parametrized by $(b, \mathbf P, f, \mathbf k)$ and will be denoted
+The right-hand side is parametrized by $(\mathfrak v, b, \mathbf P, f, \mathbf k)$ and will be denoted
 \begin{equation}
-  e^{\mathfrak v |\Lambda_j|} \operatorname{Dens}_j(b,\mathbf P, f, \mathbf k). 
+  e^{\mathfrak v |\Lambda_j|} \operatorname{Dens}_j(b,\mathbf P, f, \mathbf k) (q). 
 \end{equation}
 The different terms describe:
 \begin{itemize}
@@ -1836,7 +1822,7 @@ The term $\mathcal L$ is the defect between the linear and normalized block aver
 For a globally $O(3)$-invariant input interaction $\mathcal W$,
 the output density and the raw effective interaction $\mathcal W''$
 are invariant under global
-$O(3)$ transformations of the spins.
+$O(3)$ transformationations of the spins.
 The connected Taylor coefficients inherit this invariance. 
 \end{proposition}
 
@@ -1918,6 +1904,7 @@ internal lines.  The cumulants retain only connected diagrams.
 
 
 \subsection{Block spin anchoring}
+\label{subsec:block-spin-anchoring}
 
 
 The incoming terms have anchors $o\in\Lambda$.
@@ -1933,7 +1920,7 @@ Set
  \sum_O G_{\Gamma,O}(V)=G_\Gamma(V).
 \end{equation}
 % Each assigned copy retains the same complete support. 
-The permitted-anchor sets transform with the diagram, so equal
+The permitted-anchor sets transformation with the diagram, so equal
 distribution commutes with translations and lattice rotations.
 Write $\mathcal W''_O$ for the sum of the contributions assigned
 to $O$.  We introduce this assignment before the coefficient
@@ -3275,14 +3262,19 @@ terms of the actual density are separate requirements.
 
 \subsection{Statement}
 The aim is to define a one-step renormalization group map on labelled
-coordinates, with the sequence of Gaussian block spin transforms 
+coordinates, with the sequence of Gaussian block spin transformations 
 and the scale-dependent cutoff parameters fixed:
 \begin{equation}
- \mathfrak R_j:\ (b,\mathbf P,f,\mathbf k)
+%  \mathfrak R_j
+ \Phi_j
+ :\ (b,\mathbf P,f,\mathbf k)
        \longmapsto(b^+,\mathbf P^+,f^+,\mathbf k^+),
- \qquad (b^+,\mathbf P^+,f^+,\Xi^+)
+   \label{eq:full-labelled-rg-map}
+\end{equation}
+where
+\begin{equation}
+ (b^+,\mathbf P^+,f^+,\Xi^+)
        =(b_{j-1},\mathbf P_{j-1},f_{j-1},\Xi_{j-1}).
- \label{eq:full-labelled-rg-map}
 \end{equation}
 The density with respect to the product measure on $(S^2)^{\Lambda_j}$ is 
 parametrized in \eqref{eq:density}:
@@ -3295,7 +3287,7 @@ The block-spin integration operator $\mathsf B_j$ acts
 on densities relative to product normalized area measure.
 It is induced by the probability kernel
 \eqref{eq:nl-block-average} of
-Section~\ref{subsec:nonlinear-block-transform}:
+Section~\ref{subsec:nonlinear-block-transformation}:
 \begin{equation}
  (\mathsf B_j\rho)(V)
  :=\int_{(S^2)^{\Lambda_j}}\rho(q)\,
@@ -3315,7 +3307,7 @@ The required identity for the coordinate map is
        (b^+,\mathbf P^+,f^+,\mathbf k^+).
  \label{eq:rg-density-intertwining}
 \end{equation}
-Here $\delta\mathfrak v_j$ is the scalar generated by this step,
+Here $\delta\mathfrak v_j$ is the scalar partition function renormalization generated by this step,
 which depends on $(b,\mathbf P,f,\mathbf k)$ but not on the incoming scalar $\mathfrak v$.
 The latter is tracked separately by
 \begin{equation}
@@ -3329,7 +3321,8 @@ The latter is tracked separately by
 
 \begin{theorem}
 \label{thm:rg-step}
-There are $\sigma>0$, a large integer $L$, finite constants $B_i$ defining the norm \eqref{eq:combined-canonical-norm}, an exponent $P_0$, and
+There is a large integer $L$, 
+norm parameters $\sigma>0$ and $B_i>0$ in the norm \eqref{eq:combined-canonical-norm}, an exponent $P_0$, and
 $H_0<\infty$ with the following property.  For $H\ge H_0$, set
 \begin{align}
  \gamma&=\frac{\log L}{2\pi},& H_j&=H+\gamma j,&
@@ -3362,9 +3355,18 @@ and \eqref{eq:cover-bound} for $\mathbf k$, suppose
    \|\mathbf k\|_{\mathrm{cov},j}\le w_j.
  \label{eq:closure-input-bounds}
 \end{equation}
-Then there exist outgoing labelled data
-$(b^+,\mathbf P^+,f^+,\mathbf k^+)$ and a finite scalar
-$\delta\mathfrak v_j$ satisfying \eqref{eq:rg-density-intertwining}.
+Then there exist outgoing renormalization group coordinates
+$(b^+,\mathbf P^+,f^+,\mathbf k^+)$ and $\delta\mathfrak v_j$
+satisfying \eqref{eq:rg-density-intertwining}.
+By symmtry, $P_5^+=I_3^+=0$, and all bounds hold at the next scale:
+\begin{equation}
+   \|\mathbf P^+\|_{\mathrm{can}}\le1,
+   \qquad
+  \|f^+\|_{\mathrm{reg},j-1}\le\delta_{j-1},
+   \qquad
+   \|\mathbf k^+\|_{\mathrm{cov},j-1}\le w_{j-1}.
+ \label{eq:closure-output-bounds}
+\end{equation}
 Moreover, $\mathbf P^+$ and $b^+$ are essentially determined by perturbation theory:
 \begin{equation}
  \mathbf P^+=\mathcal C_h(\mathbf P),\qquad
@@ -3374,21 +3376,11 @@ Moreover, $\mathbf P^+$ and $b^+$ are essentially determined by perturbation the
 with
 \begin{equation}
  |\alpha_h(\mathbf P)|+|\kappa_h(\mathbf P)|\le C_L,
- \quad |\Delta_j|\le C_LH_j^{-1.05},
+ \quad |\Delta_j|\le C_LH_j^{-1.05}.
  \label{eq:closure-coupling-bound}
-\end{equation}
-and $P_5^+=I_3^+=0$ and all bounds hold at the next scale:
-\begin{equation}
-   \|\mathbf P^+\|_{\mathrm{can}}\le1,
-   \qquad
-  \|f^+\|_{\mathrm{reg},j-1}\le\delta_{j-1},
-   \qquad
-   \|\mathbf k^+\|_{\mathrm{cov},j-1}\le w_{j-1}.
- \label{eq:closure-output-bounds}
 \end{equation}
 \end{theorem}
 
-The primary reference is \cite[Section~5.1]{OpenAI-O3}, stated in our notation.
 
 
 
@@ -3420,9 +3412,11 @@ the form \eqref{eq:density} at the next scale.
 %
 % Frozen spins and tags are not  and integrated or summed afterwards.
 
-\subsection{Truncation of the Gaussian covariance}
+\subsection{Finite-range truncation of the Gaussian covariance}
 
-The untruncated covariance is $A^{-1}$. The truncated finite range covariance is defined by
+The untruncated covariance is $A^{-1}$
+where $A=...$.
+The truncated finite range covariance is defined by
 \begin{equation}
   C_s = \frac12 (\Pi_0+\Pi_0^*), \qquad (\Pi_0)_{yx} = 1_{y\in\Omega_x} (A_{\Omega_x}^{-1})_{yx}
   .
@@ -3466,18 +3460,440 @@ The finite-range Gaussian satisfies
   \label{eq:finite-range-factorization}
 \end{equation}
 
+\commentrb{Undigested material in the following subsections commented out.}
+
+\subsection{Anchor and graph assignments}
+\label{subsec:anchor-graph-assignments}
+
+\iffalse
+The reassembly below assigns connected output contributions to
+labelled coarse graphs.  We specify the geometric conventions
+before defining their weights.  The requirements are those of
+\cite[Section~3.3 and Section~5]{OpenAI-O3}; the preprint does
+not prescribe a unique minimal graph or a unique set of
+permitted anchors for every connected contribution.
+An assignment is fixed from the construction record, including
+its geometric statuses, rather than chosen anew from the values
+of the fluctuation variables during integration.
+
+\paragraph{Coarse anchors}
+Use the equal-distribution convention of
+Section~\ref{subsec:block-spin-anchoring}.  For a connected
+contribution $G_\chi(V)$, choose a nonempty finite set
+$A_\chi$ of permitted coarse sites in its complete support and
+record, and define
+\begin{equation}
+ G_{\chi,O}(V)
+   =\frac{\mathbf1_{\{O\in A_\chi\}}}{|A_\chi|}G_\chi(V),
+ \qquad \sum_O G_{\chi,O}(V)=G_\chi(V).
+ \label{eq:output-anchor-assignment}
+\end{equation}
+Every copy retains the same complete support and construction
+record.  For a lattice symmetry $g$, the convention must satisfy
+\begin{equation}
+ A_{g\chi}=gA_\chi.
+ \label{eq:output-anchor-equivariance}
+\end{equation}
+Thus a symmetry that exchanges candidate sites is handled by
+distributing the term, rather than selecting one site by an
+absolute ordering of lattice positions.  The isolated transfer
+of an incoming error $f_X$ has the prescribed singleton choice
+\begin{equation}
+ A_\chi=\{\pi(o_X)\},
+ \label{eq:transferred-error-anchor}
+\end{equation}
+where $\pi$ maps a fine site to its containing coarse block.
+For a packet with several recorded input origins, one possible
+additional convention is to use their distinct coarse
+projections, retaining all symmetry-related origins in the
+record.  This is an admissible choice when these sites belong
+to the common output support; it is not asserted to be the
+unique choice made by the preprint.  In particular the same
+choice must be used for an exact contribution and its formal
+counterpart in the canonical subtraction.
+
+\paragraph{Graphs and complete records}
+Start with the union of the constituent complete records of
+$\chi$, retaining repeated uses of paths.  The record includes
+every numerical argument, queried edge or site, eligibility
+and absent-status test, and inverse or covariance window used
+to construct the term.  Project this record to the coarse
+lattice and enlarge it by the fixed neighborhoods required
+by the output stencils.  Choose a connected nearest-neighbor
+graph $X_{\chi,O}$ covering these coarse reads and paths and
+containing $O$.  The complete support also retains the reads
+of any newly imposed mask; it is not just the set of arguments
+visible in the final formula for $G_{\chi,O}$.
+
+Path choices and graph enlargements must commute with the
+lattice symmetries.  For example, when a projected joining
+path requires a coordinate-order choice, both coordinate-order
+paths may be retained as one record when a symmetry exchanges
+them.  Use the existing record connections, rather than adding
+paths between every pair of sites.  On a torus retain lifted
+displacements and winding information before folding the
+graph.  Loads account for all these operations: for a
+transferred record of load $s$, the convention is
+\begin{equation}
+ \frac{4s}{L}\le s^+\le D_*(1+s/L),
+ \qquad |P^+|\le C\mathfrak m_{j-1}^2s^+,
+ \qquad \operatorname{length}(\mathrm{record}^+)
+                         \le C\mathfrak m_{j-1}s^+.
+ \label{eq:output-record-assignment}
+\end{equation}
+For a connected collection, first join its constituent records
+with load bounded by a fixed multiple of the sum of their
+loads.  Graphs are therefore chosen together with their
+records and loads, not merely as sets containing the displayed
+spin arguments.
+
+\paragraph{Common domains and mask corrections}
+The preprint uses more specific enlargements for the terms
+that enter the contraction and Taylor estimates.  An isolated
+transferred error with $s_X\le L^{1/4}$ is placed in a complete
+available good-output ball, containing the required stencils,
+of radius a fixed multiple of $\mathfrak m_{j-1}$ after
+projection.  Terms through perturbative order four have at
+most four origins; they are grouped at an anchor and assigned
+a common good-output ball containing all their reads.
+The radius multipliers are fixed before choosing $L$ large.
+These are the prescriptions in \cite[Sections~5.6--5.7]{OpenAI-O3};
+long or winding records retain their full record rather than
+being forced into such a small ball.
+
+If symmetry-related terms have different graph masks, strengthen
+them to one common graph mask.  For an original graph $X$ and
+an enlarged graph $Y$ with $1_Y\le1_X$, the exact identity is
+\begin{equation}
+ e^{-1_XG}
+   =e^{-1_YG}\bigl(1+u_{X\to Y}\bigr),
+ \qquad u_{X\to Y}=e^{-(1_X-1_Y)G}-1.
+ \label{eq:assignment-mask-correction}
+\end{equation}
+Only evaluate $G$ where its original mask is active.  A nonzero
+correction requires a failed edge test of the stronger graph;
+its support includes the resulting bad output edge, and the
+correction is retained in the covering gas.  Consequently a
+graph enlargement is accompanied by an exact correction, not
+by deletion of the off-mask contribution.
+
+These conventions concern anchored regular and canonical
+terms.  Covering labels retain complete supports and nonempty
+inventories and need no distinguished anchor.  Different
+admissible assignments can change the labelled activities and
+their decomposition into slots; their exact reconstructed
+density is unchanged when the coordinate reexpressions and
+mask corrections are retained.  The estimates also require
+the uniform record bounds above.  Once an assignment is fixed,
+it is used consistently in extraction, normalization and
+reassembly at every step.
+\fi
+
+\subsection{Preparation of the local factors}
+\label{subsec:local-factor-preparation}
+
+\iffalse
+Fix the incoming $(b,\mathbf P,f,\mathbf k)$ and an admissible
+anchor and graph assignment as in
+Section~\ref{subsec:anchor-graph-assignments}.
+We specify the local factors used in
+Section~\ref{subsec:explicit-output-activities}, following
+\cite[Sections~5.2--5.4]{OpenAI-O3} and
+\cite[Section~5.3]{OpenAI-O4}.  The profile functions and the
+assignments described below are fixed conventions of the map.
+%The preparation of the factors and the estimates
+%for their integrals are separate parts of the construction.
+%Smooth formulas are evaluated on their good graph domains;
+%their masks are restored with the corrections described below.
+
+\paragraph{Sector profiles and ownership}
+Write $g=b^{-1/2}$, $t=t_j$, $p=p_j$ and $M=\mathfrak m_j$.
+Fix a smooth function $\vartheta:\R\to[0,1]$ equal to one on
+$(-\infty,0]$ and zero on $[1,\infty)$, and set
+\begin{align}
+ \chi_{a,b}(z)&=\vartheta\left(
+                  \frac{|z|^2-a^2}{b^2-a^2}\right)
+                  \quad(0<a<b),\\
+ G_e(q)&=\chi_{t/4,t/2}(d_eq),\qquad
+ G_Y(q,V,\tau)=\chi_{Wt,2Wt}(V_Y-\widehat m_Y(q,\tau)).
+ \label{eq:preparation-profiles}
+\end{align}
+Here $W$ is a fixed sufficiently large constant.  For the finite
+index set $\mathcal D$ of edge and observation profiles, insert
+the exact partition
+\begin{equation}
+ 1=\sum_{\mathfrak s\subset\mathcal D}
+       \prod_{a\in\mathfrak s}(1-G_a)
+       \prod_{a\in\mathcal D\setminus\mathfrak s}G_a.
+ \label{eq:preparation-sector-partition}
+\end{equation}
+A selected complement is a seed; every true bad output edge is
+also a mandatory seed.  Join seeds whose radius-$50M$
+neighborhoods intersect.  For a resulting component $c$, write
+$P_c$ for its seed anchors and $N_r(P_c)$ for their closed
+$r$-neighborhood in fine-lattice units.  Freeze the spins in
+$N_{3M}(P_c)$.  Assign numerical energy rows in $N_{5M}(P_c)$,
+stationary squares in $N_{8M}(P_c)$, and default profiles in
+$N_{14M}(P_c)$ to $c$.  Assign leading determinant changes in
+$N_{3M+R}(P_c)$, where $R$ is the inverse-window radius.
+The truncated local compositions have range less than $M/100$.
+These assignments are unique and do not duplicate a numerical
+row.  The pattern, frozen set, selected rows and queried output
+statuses remain fixed during the Gaussian integration.
+
+For each pattern expand the incoming covering sum as in
+\eqref{eq:covering}, retaining disjoint complete supports and
+the inventory constraint.  Equivalently, each true bad input
+edge is supplied exactly once by a selected $k_\ell$; a selected
+input primary edge not supplied this way retains
+$\mathbf1_{\{|d_eq|\le t\}}$.  Nonprimary edge defaults already
+imply $|d_eq|\le t/2$.  Thus the inventory tests can be assigned
+locally without changing the incoming covering sum.
+
+\paragraph{Compulsory core factors}
+Let $L_i$ denote the signed energy rows of the input kinetic
+energy plus the observation energy minus the output kinetic
+energy, before multiplication by $b$.  These are the
+$\mathcal F,\mathcal B,\mathcal C,\mathcal U,\mathcal N,
+\mathcal Z$ rows displayed in \cite[Section~5.2]{OpenAI-O3}.
+Select the $\mathcal F,\mathcal B$ rows farther than $2.5M$
+from every seed for affine Gaussian completion.  Denote their
+affine rows by $D_i\xi+F_i$, as in
+Proposition~\ref{prop:background-expect}.  The normalized auxiliary
+scalar Gaussian also contributes its squares.  With
+$v_x=T_x\cdot\xi_x$ on nonfrozen sites, define
+\begin{equation}
+ L_i^{\rm amb}=L_i+\tfrac12|(Dv)_i|^2
+       \quad\hbox{on selected rows},\qquad
+ L_i^{\rm amb}=L_i\quad\hbox{otherwise}.
+ \label{eq:preparation-ambient-rows}
+\end{equation}
+If $J_c$ is the set
+of energy rows assigned to $c$, $J_c^{\rm sel}$ its selected
+rows, and $S_c$ its assigned stationary rows, define
+\begin{align}
+ K_c(\xi)&=\sum_{i\in J_c}L_i^{\rm amb}(\xi,V)
+       -\frac12\sum_{i\in J_c^{\rm sel}}|D_i\xi+F_i|^2,
+ &H_c&=\frac12\sum_{i\in S_c}|(D\mu_s+F)_i|^2,\\
+ B_c&=\mathcal P_c\mathcal I_c\mathcal A_c\,N_c
+                           e^{-b(K_c+H_c)}.
+ \label{eq:preparation-core}
+\end{align}
+Here $\mathcal P_c$ is the product of its primary profiles and
+assigned defaults; $\mathcal I_c$ contains the local inventory
+and output-status tests.  The product $\mathcal A_c$ consists
+of attached chart protectors and alignment profiles, equal to
+one on the original sector.  A chart protector is smooth,
+equals one for intrinsic angle at most $\pi/2$, and is supported
+strictly inside angle $\pi$.  It stays attached to its factor.
+All these profiles are evaluated on physical tangent angles
+$u_x=\proj_{T_x^\perp}(\mu_s+gZ)_x$, not on the auxiliary normal
+Gaussian coordinate.
+
+The normalization factor $N_c$ is explicit as well.  With
+$\mathcal F_c$ the frozen sites of $c$, $J(0)=1/(4\pi)$ and
+$h_\circ(x)$ the empty-pattern value at the same fine-site phase,
+set
+\begin{align}
+ h_x&=-\int_0^\infty\left((1+a_0)^{-1}
+                   -(A_{\Omega_x}+a_0)^{-1}_{xx}\right)\,da_0,\\
+ N_c&=\bigl((2\pi g^2)J(0)\bigr)^{-|\mathcal F_c|}
+ \exp\left\{
+   \sum_{\substack{x\ {
+m nonfrozen}\\x\in N_{3M+R}(P_c)}}
+                      (h_x-h_\circ(x))
+       -\sum_{x\in\mathcal F_c}h_\circ(x)\right\}.
+ \label{eq:preparation-core-normalization}
+\end{align}
+The coefficient in $h_x$ is one for $S^2$: the normalized
+auxiliary scalar Gaussian cancels one of the three ambient
+colors.  Residual determinant chains are kept separately.
+Each $B_c$ is compulsory; it is not expanded as $1+(B_c-1)$.
+
+\paragraph{Optional local factors}
+On nonfrozen sites substitute $\xi=\mu_s+gZ$ and
+$q_x=\Exp_{T_x}u_x$; frozen spins retain their Haar variables.
+The following prescriptions define the optional letters $F_a$.
+All cutoff replacements agree with the original expressions
+on the full sector product, before any optional factors are
+expanded.
+\begin{enumerate}
+\item For an unassigned selected energy row define its residual
+exponent, and for an unassigned stationary row its exponent, by
+\begin{equation}
+ U_i=-b\left(L_i^{\rm amb}(\xi,V)-\tfrac12|D_i\xi+F_i|^2\right),
+ \qquad U_i^{\rm stat}=-\tfrac b2|(D\mu_s+F)_i|^2.
+ \label{eq:preparation-row-exponents}
+\end{equation}
+An unselected unassigned signed energy row has exponent $-bL_i$.
+Extend each row on its prescribed smooth mean branch and use
+angular plateaus containing its full-sector values.  Write
+$\widehat U_i$ for this cutoff extension.  Its letter and its
+ordinary/tail decomposition are
+\begin{align}
+ F_i&=e^{\widehat U_i}-1,\qquad
+ \Theta_i(Z)=\prod_{x\in I_i}\chi_{p,2p}(Z_x),\\
+ F_i^{\rm ord}&=\Theta_i F_i,\qquad
+ F_i^{\rm tail}=(1-\Theta_i)F_i,\qquad
+ 1+F_i=1+F_i^{\rm ord}+F_i^{\rm tail}.
+ \label{eq:preparation-row-letters}
+\end{align}
+Here $I_i$ contains all Gaussian coordinates used by the row.
+The two letters are alternatives from one parent factor; they
+cannot both be selected.  A tail letter forces $|Z_x|\ge p$
+for some $x\in I_i$.  The normal Gaussian coordinate remains
+unrestricted in the original integral.
+
+\item For an incoming canonical term or regular error write
+$a_X=\mathcal P_\alpha$ (with $X=X_\alpha$) or $a_X=f_X$,
+including the displayed power of $b$ in a canonical term.
+If its entire projected graph is farther than $14M$ from all
+seeds, define
+\begin{equation}
+ \rho_X(q)=\prod_{e\in E_X}\chi_{t/2,2t}(d_eq),\qquad
+ F_X^{\rm remote}=e^{-\rho_X a_X}-1.
+ \label{eq:preparation-remote-letter}
+\end{equation}
+The product $\rho_Xa_X$ is extended by zero outside its domain;
+this is smooth since $a_X$ is defined through gradients $4t$.
+On the full remote sector all these edges satisfy
+$|d_eq|\le t/2$, so $\rho_X=1_X=1$.  For a nonremote term use
+\begin{equation}
+ F_X^{\rm near}
+   =\chi_{{\rm att},X}\left(e^{-1_Xa_X}-1\right),
+ \label{eq:preparation-near-letter}
+\end{equation}
+where $\chi_{{\rm att},X}$ is the product of its protectors
+and alignment profiles.  The masked exponential is one off
+its graph mask, without evaluating $a_X$ there.  In particular
+the prescription is $1+\chi_{{\rm att},X}(e^{-1_Xa_X}-1)$,
+not an expansion of $\chi_{{\rm att},X}e^{-1_Xa_X}$, which
+would introduce an unwanted order-one failure letter.
+
+\item A kinetic truncation tail is opened by the same rule
+$F_a=e^{U_a}-1$, retaining both paths and every mask query.
+Input evaluations use the preceding smooth or protected
+prescription.  In an output-empty extension, output statuses
+are fixed to no flag, clipping is replaced by the identity,
+and good output masks by one.  Otherwise their actual fixed
+statuses remain attached.
+
+\item For each inverse or determinant chain use its exact
+chain exponent.  In particular
+\begin{equation}
+ F_\alpha^{\rm rat}=e^{Q_\alpha}-1,
+ \qquad F_\alpha^{\rm det}=e^{d_\alpha}-1,
+ \label{eq:preparation-chain-letters}
+\end{equation}
+where $Q_\alpha$ is from \eqref{eq:ratio-factors} and
+$\sum_\alpha d_\alpha$ is the residual logarithmic determinant
+after the leading window terms in
+\eqref{eq:preparation-core-normalization} have been extracted.
+More explicitly, define $E_{a_0}=(A+a_0)\Pi_{a_0}-\Id$ using
+the column-window inverse of Section~\ref{sec:background-field}.
+Then the scalar exponents $d_\alpha$ are the individual closed
+paths obtained by expanding the traces in
+\begin{equation}
+ \sum_\alpha d_\alpha
+ =\sum_{m\ge1}(-1)^m\int_0^\infty
+                         \tr(\Pi_{a_0}E_{a_0}^m)\,da_0
+    +\frac32\sum_{m\ge1}\frac{(-1)^{m+1}}m\tr(E_s^m).
+ \label{eq:preparation-determinant-chains}
+\end{equation}
+For example, a path in the first trace has weight
+$(-1)^m\int_0^\infty(\Pi_{a_0})_{x_0x_1}
+(E_{a_0})_{x_1x_2}\cdots(E_{a_0})_{x_mx_0}\,da_0$;
+the sums range over all intermediate sites and all $m\ge1$.
+The factor $3/2$ in the second series is the ambient Gaussian
+factor, whereas the leading $\log\det A$ has coefficient $-1$.
+These are the convergent expansions of
+\cite[Section~5.3]{OpenAI-O3}; each chain retains all its
+windows and endpoints, not just the Gaussian endpoints in
+\eqref{eq:envelope}.
+
+\item The spherical Jacobian gives the explicit letter
+\begin{equation}
+ F_x^{\rm Jac}=\chi_x(u_x)
+        \left(\frac{\sin|u_x|}{|u_x|}-1\right),
+ \label{eq:preparation-jacobian-letter}
+\end{equation}
+with the continuous value at zero.  The angular cutoff
+$\chi_x$ equals one on all full-sector values and is supported
+in $|u_x|\le C_Lt$ with a sufficiently large fixed $C_L$.
+The constant $J(0)$ has already been extracted.
+
+\item An unassigned default profile $G_a$ gives the signed
+failure letter $F_a^{\rm fail}=G_a-1$.  The same rule applies
+to a global chart profile equal to one through angle $\pi/4$
+and zero from $\pi/3$.  For a remote observation default use
+the smooth expression
+\begin{equation}
+ \widetilde G_Y
+  =\chi_0(|m_Y|)\chi_{Wt,2Wt}(V_Y-m_Y/|m_Y|),
+ \qquad F_Y^{\rm fail}=\widetilde G_Y-1,
+ \label{eq:preparation-observation-letter}
+\end{equation}
+where $\chi_0=0$ below $2/3$ and $\chi_0=1$ above $3/4$;
+the normalized mean is evaluated only on this branch.
+It agrees with the original observation default on the sector.
+
+\item A selected incoming covering label contributes
+\begin{equation}
+ F_\ell^{\rm cov}=\chi_{{\rm att},\ell}\,k_\ell(q).
+ \label{eq:preparation-covering-letter}
+\end{equation}
+Its inventory tests are retained in the cores.  It is compulsory
+once that label is selected in the incoming covering sum;
+its merely measurable spin dependence is not differentiated.
+\end{enumerate}
+
+\paragraph{Exact expansion and complete supports}
+For a fixed sector and a fixed compatible incoming covering
+selection $\Gamma_{\rm in}$, the prepared integrand, after
+the scalar and reference kinetic factors have been extracted,
+has the form
+\begin{equation}
+ \prod_c B_c\prod_{\ell\in\Gamma_{\rm in}}F_\ell^{\rm cov}
+ \prod_{a\in\mathcal O}\left(1+\sum_{\lambda\in\mathcal L_a}
+                                  F_{a,\lambda}\right)
+ =\sum_{\substack{A\subset\mathcal O\\
+                         \lambda_a\in\mathcal L_a\ (a\in A)}}
+   \prod_c B_c\prod_{\ell\in\Gamma_{\rm in}}F_\ell^{\rm cov}
+                     \prod_{a\in A}F_{a,\lambda_a}.
+ \label{eq:preparation-exact-expansion}
+\end{equation}
+Here $\mathcal O$ indexes optional parent factors and
+$\mathcal L_a$ their alternative letters (usually a singleton,
+or the ordinary and tail choices).  Sum also over the sectors
+in \eqref{eq:preparation-sector-partition} and over
+$\Gamma_{\rm in}$.  The identity is first understood for finite
+chain cutoffs and then by the convergent bounds of the preprint.
+The geometric pattern is never recomputed after opening a
+default.  Thus a smooth remote replacement need not equal its
+hard-masked version in each expanded summand: equality holds
+for the full sector product, and the failure letters retain
+the terms required for this equality.
+
+Attach to every letter its numerical arguments, all mask and
+status queries, chart protectors, inverse windows, and path
+records.  Enlarge Gaussian read sets by the finite covariance
+range when forming complete supports, so disjoint supports
+give \eqref{eq:finite-range-factorization}.  Join selected
+letters, compulsory cores and covering factors when these
+supports intersect.  This defines the connected selections
+used in Section~\ref{subsec:explicit-output-activities},
+including their sector and parent-factor labels.
+\fi
 
 \subsection{Explicit formulas for the outgoing activities}
 \label{subsec:explicit-output-activities}
 
 \iffalse
-Fix the incoming labelled data $(b,\mathbf P,f,\mathbf k)$,
-the prepared local factors, and the anchor and graph assignments.
-The formulas below describe the reassembly once these choices
-have been made.  The preparation of the factors and the estimates
-for their integrals are separate parts of the construction.
-Smooth formulas are evaluated on their good graph domains;
-their masks are restored with the corrections described below.
+Use the anchor and graph assignments of
+Section~\ref{subsec:anchor-graph-assignments} and the local
+factors prepared in Section~\ref{subsec:local-factor-preparation}.
+We now integrate their connected selections and reassemble
+the resulting weights into the outgoing activities.
 
 \paragraph{Integrated polymers and raw regular packets}
 Let $\gamma$ record a connected selection of prepared factors.
@@ -3498,8 +3914,18 @@ All compatibility and status conditions remain in the integrand.
 The label retains a complete support $P_\gamma$ and an output
 bad-edge inventory $J_\gamma$.
 
-For a background cluster $\chi=(\gamma_1,\ldots,\gamma_m)$
-with all $J_{\gamma_r}=\varnothing$, define
+Apply Lemma~\ref{lem:hard-core-mayer} in Appendix~\ref{app:mayer-expansion}
+at fixed $V$ to the
+output-empty labels
+$\mathfrak P_0=\{\gamma:J_\gamma=\varnothing\}$ with weights
+$z_\gamma(V)$ from \eqref{eq:explicit-update-polymer}.
+The required hypothesis is the bound
+\eqref{eq:mayer-convergence-condition}, or its sufficient
+form \eqref{eq:mayer-site-condition}, on these integrated
+weights.  It is supplied by the joint integration and support
+estimates, not by the combinatorial identity alone.
+For a background cluster $\chi=(\gamma_1,\ldots,\gamma_m)
+\in\mathfrak P_0^m$, the summand is therefore
 \begin{equation}
  \psi_\chi(V)=\frac1{m!}
  \left[\sum_{\substack{G\text{ connected}\\V(G)=\{1,\ldots,m\}}}
@@ -3510,9 +3936,16 @@ with all $J_{\gamma_r}=\varnothing$, define
  \label{eq:explicit-update-cluster}
 \end{equation}
 For $m=1$ the graph coefficient is one; repeated polymer labels
-are allowed.  This is a contribution to the logarithm of the
-background partition sum, so its action contribution is
-$-\psi_\chi$.
+are allowed.  In particular the background partition sum is
+\begin{equation}
+ Z_0(V)=\sum_{\substack{\Gamma\subset\mathfrak P_0\ {\rm finite}\\
+             P_\gamma\cap P_\eta=\varnothing\ (\gamma\ne\eta)}}
+                     \prod_{\gamma\in\Gamma}z_\gamma(V)
+       =\exp\left\{\sum_{m\ge1}
+                     \sum_{\chi\in\mathfrak P_0^m}\psi_\chi(V)\right\}.
+ \label{eq:explicit-update-background-partition}
+\end{equation}
+Thus each $\psi_\chi$ contributes $-\psi_\chi$ to the action.
 
 Use \eqref{eq:pert-slot-recursion} to compute
 $\mathbf P^+=\mathcal C_h(\mathbf P)$ and set
@@ -3692,6 +4125,11 @@ All further local logarithmic corrections $c_\delta$ from
 restoring kinetic masks are retained as $u_\delta=e^{c_\delta}-1$.
 Their complete supports contain the queried bad-edge endpoints.
 
+For a fixed family of output-seeded polymers, apply
+\eqref{eq:mayer-excluded-support} with $S$ the union of their
+complete supports.  After extracting $Z_0$, each forbidden
+background cluster therefore contributes $e^{-\psi_\chi}$;
+opening it gives the letter $e^{-\psi_\chi}-1$ below.
 An outgoing covering label can now be the complete decoration
 $\ell=(A,B,D)$: $A$ is a nonempty compatible set of integrated
 polymers with nonempty output inventories; $B$ is a set of
@@ -3728,9 +4166,10 @@ The final covering factor is
  \label{eq:explicit-update-covering-sum}
 \end{equation}
 These are convergent cluster formulas under the estimates of
-the preprint.  They leave the prepared-factor construction and
-the exact-to-formal packet matching explicit as prerequisites;
-they do not identify activities from their spatial supports alone.
+the preprint.  The local letters are specified above; the
+exact-to-formal packet matching uses the fixed canonical
+extraction prescription.  Activities retain their full labels
+and are not identified from their spatial supports alone.
 \fi
 
 \subsection{Fluctuation integral}
@@ -4311,11 +4750,172 @@ subtractions prove \eqref{eq:rg-density-intertwining} for the
 operator \eqref{eq:exact-block-density-operator}.
 \fi
 
-\subsection{Proof of the estimates in Theorem~\ref{thm:rg-step}}
+\subsection{Estimates}
 
-The next-scale kernels $f_X$ and $k_\ell$ as well as $\mathcal P_\alpha$
-must be estimated in terms of the previous scale ones.
 
+
+\newpage
+\section{Flow of the renormalization group}
+
+\newpage
+\appendix
+
+\section{Gaussian covariance estimates}
+\label{app:gaussian-covariance-estimates}
+
+\begin{proof}[Proof sketch of Proposition~\ref{prop:uniform-covariance-estimates}]
+The uniform ellipticity, normalization $K_h(p)=|p|^2+O(|p|^4)$
+and exponential kernel bounds of \cite[Section~4.2]{OpenAI-O3},
+together with the rapid Fourier decay of the sampled weights,
+give by the one-cell Fourier inversion formula
+\begin{equation}
+ C_{xy}=G_L(x-y)+R_{h,L}(x,y),\qquad
+ G_L=(d^*d+L^{-2}\Id)^{-1},\qquad
+ \sup_{h,L,x,y}|R_{h,L}(x,y)|<\infty.
+ \label{eq:free-massive-comparison}
+\end{equation}
+Indeed, inversion of the rank-one observation term cancels the
+principal Fourier pole, and after subtracting $G_L$ the remaining
+alias sums are uniformly summable; the three estimates then follow from
+$G_L(0)=(\log L)/(2\pi)+O(1)$,
+$|G_L(r)-G_L(0)|\le c\log(2+|r|)$, and
+$G_L\ge0$, $\sum_rG_L(r)=L^2$, using the exponential moments
+of $K_h$ for the second estimate and $\max w_x\le c_\chi L^{-2}$
+for the third.  The diagonal asymptotic follows by comparing the
+Fourier integral of $G_L$ with the annular integral
+\begin{equation}
+ \int_{1/L\leq |p|\leq1}
+       \frac{d^2p}{(2\pi)^2|p|^2}
+   =\frac1{2\pi}\int_{1/L}^1\frac{dr}{r}
+   =\frac{\log L}{2\pi}.
+ \label{eq:geom-shell-log}
+\end{equation}
+The mass regularizes momenta below $L^{-1}$; that region and
+the difference between the lattice integrand and the annular
+integrand contribute only $O(1)$.  This comparison concerns
+$G_L$, not an exact scalar Fourier representation of $C$,
+which is only block-translation invariant.
+Finally, uniform ellipticity and comparison with the massless
+lattice Green function bound the variance of an increment
+over $r$ by a constant times $|r|^2$; Cauchy--Schwarz then gives
+\eqref{eq:free-covariance-increments}.
+\end{proof}
+
+
+
+
+\newpage
+\section{Mayer expansion}
+\label{app:mayer-expansion}
+
+\begin{lemma}[Hard-core Mayer expansion]
+\label{lem:hard-core-mayer}
+Let $\mathfrak P$ be a finite or countable set of polymer labels,
+each with a nonempty finite support $P_\gamma$ and a complex
+weight $z_\gamma$.  Declare $\gamma\not\sim\eta$ when
+$P_\gamma\cap P_\eta\ne\varnothing$, including
+$\gamma\not\sim\gamma$.  Suppose there are numbers
+$a_\gamma\ge0$ such that
+\begin{equation}
+ \sum_{\eta:\eta\not\sim\gamma}|z_\eta|e^{a_\eta}
+       \le a_\gamma\quad(\gamma\in\mathfrak P),
+ \qquad \sum_{\gamma\in\mathfrak P}|z_\gamma|e^{a_\gamma}<\infty.
+ \label{eq:mayer-convergence-condition}
+\end{equation}
+For an ordered tuple $(\gamma_1,\ldots,\gamma_m)$ define
+\begin{equation}
+ \varphi^T(\gamma_1,\ldots,\gamma_m)
+  =\sum_{\substack{G\ {\rm connected}\ {\rm on}\ \{1,\ldots,m\}}}
+       \prod_{\{r,s\}\in E(G)}
+                    \bigl(-\mathbf1_{\{\gamma_r\not\sim\gamma_s\}}\bigr),
+ \qquad \varphi^T(\gamma)=1.
+ \label{eq:mayer-ursell-coefficient}
+\end{equation}
+Then the hard-core partition sum is nonzero and satisfies
+\begin{align}
+ Z(z)&=\sum_{\substack{\Gamma\subset\mathfrak P\ {\rm finite}\\
+                  \gamma\sim\eta\ (\gamma\ne\eta\in\Gamma)}}
+                          \prod_{\gamma\in\Gamma}z_\gamma,\\
+ \log Z(z)&=\sum_{m\ge1}\frac1{m!}
+       \sum_{(\gamma_1,\ldots,\gamma_m)\in\mathfrak P^m}
+         \varphi^T(\gamma_1,\ldots,\gamma_m)
+                              \prod_{r=1}^m z_{\gamma_r}.
+ \label{eq:mayer-logarithm}
+\end{align}
+The empty family contributes one to $Z$.  The logarithm is the
+branch continued from $Z(0)=1$ along $z\mapsto tz$,
+$0\le t\le1$.  The tuples in the logarithm may repeat labels.
+The series is absolutely convergent, with the rooted bound
+\begin{equation}
+ \sum_{n\ge0}\frac1{n!}
+   \sum_{(\gamma_1,\ldots,\gamma_n)\in\mathfrak P^n}
+    |\varphi^T(\gamma_0,\gamma_1,\ldots,\gamma_n)|
+                           \prod_{r=1}^n|z_{\gamma_r}|
+       \le e^{a_{\gamma_0}}.
+ \label{eq:mayer-rooted-bound}
+\end{equation}
+For a set of sites $S$, let $Z_{S^c}$ be the same partition
+sum with only polymers satisfying $P_\gamma\cap S=\varnothing$.
+Writing $P_\chi=\bigcup_rP_{\gamma_r}$ and
+$\psi_\chi=(m!)^{-1}\varphi^T(\chi)\prod_rz_{\gamma_r}$,
+one also has the absolutely convergent identity
+\begin{equation}
+ \frac{Z_{S^c}}{Z}
+   =\exp\left\{-\sum_{\chi:P_\chi\cap S\ne\varnothing}
+                                      \psi_\chi\right\}.
+ \label{eq:mayer-excluded-support}
+\end{equation}
+In particular, on a finite lattice a sufficient condition for
+\eqref{eq:mayer-convergence-condition} is
+\begin{equation}
+ |P_\gamma|\le c_{\rm supp}s_\gamma,\qquad s_\gamma\ge1,
+ \qquad \sup_x\sum_{\gamma:x\in P_\gamma}
+                   |z_\gamma|e^{s_\gamma}\le\varepsilon,
+ \qquad c_{\rm supp}\varepsilon\le1;
+ \label{eq:mayer-site-condition}
+\end{equation}
+one can then take $a_\gamma=s_\gamma$.
+\end{lemma}
+
+\begin{proof}
+For a finite list, rewrite the partition sum using ordered
+tuples and the compatibility product
+$\prod_{r<s}(1-\mathbf1_{\{\gamma_r\not\sim\gamma_s\}})$,
+with the factorial $1/m!$.  Self-incompatibility removes
+repeated labels from the partition sum.  Expanding this product
+gives all graphs; decomposing a graph into connected components
+gives \eqref{eq:mayer-logarithm} as a formal power-series identity.
+
+For hard-core incompatibility, the absolute value of the
+connected-graph coefficient is bounded by the number of
+incompatibility spanning trees.  Indeed, order the edges and
+partition connected graphs by their minimum spanning tree;
+the alternating sum over the optional edges in each class
+is zero or has absolute value one.  The rooted tree sum obeys
+the bound
+\begin{equation}
+ T_{N+1}(\gamma)
+   =\exp\left\{\sum_{\eta:\eta\not\sim\gamma}
+                             |z_\eta|T_N(\eta)\right\}
+   \le e^{a_\gamma},\qquad T_0(\gamma)=1,
+ \label{eq:mayer-tree-recursion}
+\end{equation}
+by induction using \eqref{eq:mayer-convergence-condition}.
+Increasing the depth $N$ proves \eqref{eq:mayer-rooted-bound}.
+Consequently the absolute logarithmic sum is bounded by
+$\sum_\gamma|z_\gamma|e^{a_\gamma}$; the formal identity
+therefore gives $Z=\exp(\sum_\chi\psi_\chi)$, first near zero
+and then throughout $|t|\le1$ by convergence.  Finite-list
+approximation proves the countable case.  Restricting to
+polymers avoiding $S$ deletes exactly the clusters meeting $S$,
+which proves \eqref{eq:mayer-excluded-support}.  Finally the
+left side of the first condition in
+\eqref{eq:mayer-convergence-condition} is at most
+$|P_\gamma|\varepsilon\le s_\gamma$ under
+\eqref{eq:mayer-site-condition}; finite volume gives the second
+condition.  This is the tree argument used in
+\cite[Section~5.4]{OpenAI-O4}.
+\end{proof}
 
 \newpage
 \bibliographystyle{plain}
