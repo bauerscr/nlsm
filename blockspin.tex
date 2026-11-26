@@ -1050,7 +1050,8 @@ The contribution is
   \exp\left\{-\sum_X 1_X(q) f_X(q) \right\},
 \end{equation}
 where each $X$ is a labelled graph in $\Z^2$ (labelled means that same graph can appear multiple times)
-with vertex set $V(X)$, edges $E(X)$, together with a selected anchor $o = o(X) \in V(X)$.
+with vertex set $V_X$, edges $E_X$, together with a selected anchor $o = o_X \in V_X$
+and additional data such as the load $s_X$ and (add).
 %
 The activities $f_X$ depend only on the spins in the vertex set
 of $X$.  At scale $j$, the norm is
@@ -3466,6 +3467,272 @@ The finite-range Gaussian satisfies
 \end{equation}
 
 
+\subsection{Explicit formulas for the outgoing activities}
+\label{subsec:explicit-output-activities}
+
+\iffalse
+Fix the incoming labelled data $(b,\mathbf P,f,\mathbf k)$,
+the prepared local factors, and the anchor and graph assignments.
+The formulas below describe the reassembly once these choices
+have been made.  The preparation of the factors and the estimates
+for their integrals are separate parts of the construction.
+Smooth formulas are evaluated on their good graph domains;
+their masks are restored with the corrections described below.
+
+\paragraph{Integrated polymers and raw regular packets}
+Let $\gamma$ record a connected selection of prepared factors.
+Its exact integrated weight is
+\begin{equation}
+ z_\gamma(V)
+   =\int\prod_{a\in\gamma}F_a(V,Z,q_{\rm fr},\tau)
+                          \,d\nu_\gamma(Z,q_{\rm fr},\tau).
+ \label{eq:explicit-update-polymer}
+\end{equation}
+Here $\nu_\gamma$ includes the Gaussian marginal with covariance
+$C_s$, frozen-spin Haar integrations and tag averages.
+The factors include the nonlinear and Gaussian-ratio corrections
+from \eqref{eq:main}, the prepared versions of
+$e^{-1_{X_\alpha}\mathcal P_\alpha}-1$ and $e^{-1_Xf_X}-1$,
+and any selected core factors and incoming covering weights.
+All compatibility and status conditions remain in the integrand.
+The label retains a complete support $P_\gamma$ and an output
+bad-edge inventory $J_\gamma$.
+
+For a background cluster $\chi=(\gamma_1,\ldots,\gamma_m)$
+with all $J_{\gamma_r}=\varnothing$, define
+\begin{equation}
+ \psi_\chi(V)=\frac1{m!}
+ \left[\sum_{\substack{G\text{ connected}\\V(G)=\{1,\ldots,m\}}}
+   \prod_{\{r,s\}\in E(G)}
+    \bigl(-\mathbf1\{P_{\gamma_r}\cap P_{\gamma_s}
+                                      \ne\varnothing\}\bigr)\right]
+                  \prod_{r=1}^m z_{\gamma_r}(V).
+ \label{eq:explicit-update-cluster}
+\end{equation}
+For $m=1$ the graph coefficient is one; repeated polymer labels
+are allowed.  This is a contribution to the logarithm of the
+background partition sum, so its action contribution is
+$-\psi_\chi$.
+
+Use \eqref{eq:pert-slot-recursion} to compute
+$\mathbf P^+=\mathcal C_h(\mathbf P)$ and set
+$b^-=b+\alpha+\kappa/b$, with $\alpha,\kappa$ from
+\eqref{eq:beta-moments}.  Write
+\begin{equation}
+ \mathcal W_c^{\rm can}(\mathbf P^+)
+   =cP_4^++I_2^++cP_6^++I_4^++c^{-1}J_2^+.
+ \label{eq:explicit-update-canonical-action}
+\end{equation}
+Group exact clusters and their formal counterparts into common
+packets $i$, with anchor $O_i$, graph $X_i$ and full record.
+On a packet's graph domain use the smooth extensions
+$\psi_\chi^{\rm sm}$ with output statuses fixed to good.
+They agree with the masked contributions on the common good
+mask; any difference introduced by strengthening that mask is
+retained as a covering correction.  The smooth raw remainders are
+\begin{equation}
+ R_i(V)=-\sum_{\chi\in\mathcal C_i}\psi_\chi^{\rm sm}(V)-A_i(V).
+ \label{eq:explicit-update-raw-packet}
+\end{equation}
+The assigned counterterms $A_i$ are the completed scalar,
+kinetic and canonical contributions; in the bulk their sum is
+\begin{equation}
+ \sum_iA_i
+  =c^{\rm pt}|\Lambda'|
+     +(b^--b)\mathcal E_{K'}^{\rm bulk}
+     +\mathcal W_{b^-}^{\rm can}(\mathbf P^+),
+ \qquad
+ \mathcal E_{K'}^{\rm bulk}:=\sum_OS_{K',O}.
+ \label{eq:explicit-update-counterterms}
+\end{equation}
+Anchor-assignment weights are included in the packet contributions.
+The grouping must pair exact terms with their prescribed formal
+counterparts; the summed identity alone does not determine the
+packets or imply their smallness.
+
+\paragraph{Affine subtraction using localization}
+For each nonwinding packet, take its full spatial symmetry orbit
+so that $\Loc_{K'}$ is defined.  With $O=O_i$, write
+\begin{equation}
+ v_i=\Tay_0R_i,\qquad
+ \Loc_{K'}R_i=\beta_iS_{K',O},\qquad
+ \mathcal N_{K'}R_i=(1-\Tay_0-\Loc_{K'})R_i.
+ \label{eq:explicit-update-loc-normalization}
+\end{equation}
+Here $R_i$ is treated as an anchored density, and the operators
+are those of Section~\ref{sec:extraction-localization}.
+For an explicit derivative formula, choose the anchor spin
+$n=e_3$, set $\eta_O=0$, and define
+\begin{align}
+ V_Y(\eta)&=(\eta_Y^1,\eta_Y^2,\sqrt{1-|\eta_Y|^2}),
+ &\widetilde R_i(\eta)&=R_i(V(\eta)),\\
+ v_i&=\widetilde R_i(0),&
+ \beta_i&=\sum_{Y,Z}(Y_1-O_1)(Z_1-O_1)
+       \frac{\partial^2\widetilde R_i}
+       {\partial\eta_Y^1\partial\eta_Z^1}(0).
+ \label{eq:explicit-update-affine-derivative}
+\end{align}
+The sums run over the packet's spin arguments.  Global spin
+invariance makes the result independent of the chosen tangent
+frame and anchor spin.  Summing the bulk coefficients per anchor,
+set
+\begin{equation}
+ \Delta=\sum_{i\text{ at }O}\beta_i,\qquad b^+=b^-+\Delta.
+\end{equation}
+Winding packets are retained without a constant or affine
+subtraction and do not enter this bulk sum.
+
+To relate this to the preprint's local normalization, set
+\begin{equation}
+ S_O^{\rm nn}(V)=\frac14\sum_{|e|_1=1}
+                      \bigl[1-(V_O\cdot V_{O+e})^2\bigr].
+ \label{eq:explicit-update-nearest-density}
+\end{equation}
+For each nonwinding packet,
+\begin{equation}
+ R_i-v_i-\beta_iS_{O_i}^{\rm nn}
+ =\mathcal N_{K'}R_i
+       +\beta_i(S_{K',O_i}-S_{O_i}^{\rm nn}).
+\end{equation}
+Therefore the nearest-neighbor subtraction and the kinetic reset
+combine exactly, as unmasked bulk actions:
+\begin{equation}
+ \sum_i(R_i-v_i-\beta_iS_{O_i}^{\rm nn})
+  +\Delta\left(\sum_OS_O^{\rm nn}-\mathcal E_{K'}^{\rm bulk}\right)
+       =\sum_i\mathcal N_{K'}R_i.
+ \label{eq:explicit-update-reset-cancellation}
+\end{equation}
+The sums in this identity concern nonwinding bulk packets.
+Thus the smooth regular output, before distributing its terms
+over masked labels, is
+\begin{equation}
+ \mathcal F^+
+  =\sum_{i\text{ nonwinding}}(1-\Tay_0-\Loc_{K'})R_i
+     +\sum_{i\text{ winding}}R_i
+     +\mathcal W_{b^-}^{\rm can}(\mathbf P^+)
+      -\mathcal W_{b^+}^{\rm can}(\mathbf P^+).
+ \label{eq:explicit-update-regular-loc}
+\end{equation}
+The full kinetic densities produced by $\Loc_{K'}$ must still
+be decomposed into local packets; they cannot be assigned a
+finite support without that decomposition and its masks.
+
+\paragraph{An explicit bulk decomposition of the kinetic reset}
+Write $K'(r)=K'_{0r}$ for $r\in\mathbb Z^2$ and let $\mathcal C_4$ be the four lattice
+rotations.  One concrete decomposition is
+\begin{equation}
+ E_{O,r}(V)=-\frac{K'(r)}{16}
+               \sum_{\rho\in\mathcal C_4}|V_{O+\rho r}-V_O|^2,
+ \qquad a_r=-\frac{K'(r)|r|^2}{4}.
+ \label{eq:explicit-update-kinetic-packets}
+\end{equation}
+Translation and lattice-rotation invariance, $K'\mathbf1=0$,
+and $K'(p)=|p|^2+O(|p|^4)$ give
+\begin{equation}
+ \sum_{O,r}E_{O,r}=\mathcal E_{K'}^{\rm bulk},\qquad
+ \mathfrak a(E_{O,r})=a_r,\qquad \sum_r a_r=1.
+\end{equation}
+Consequently the following labelled functions realize the
+kinetic-reset action:
+\begin{equation}
+ f^+_{(\mathrm{kin},O,r)}(V)
+ =\frac{\Delta K'(r)}{16}
+   \left\{\sum_{\rho\in\mathcal C_4}|V_{O+\rho r}-V_O|^2
+      -|r|^2\sum_{|e|_1=1}
+                   \bigl[1-(V_O\cdot V_{O+e})^2\bigr]\right\}.
+ \label{eq:explicit-update-kinetic-error}
+\end{equation}
+Each has zero aligned value and affine Hessian.  Together with
+these packets, a refined regular list consists of
+\begin{align}
+ f^+_{(\mathrm{rem},i)}
+   &=R_i-v_i-\beta_iS_{O_i}^{\rm nn}
+       &&\text{for nonwinding }i,\\
+ f^+_{(\mathrm{wind},i)}&=R_i
+       &&\text{for winding }i,\\
+ f^+_{(4,\alpha)}&=-\Delta p^+_{4,\alpha},\qquad
+ f^+_{(6,\alpha)}=-\Delta p^+_{6,\alpha},\qquad
+ f^+_{(2,\alpha)}=\frac{\Delta}{b^-b^+}j^+_{2,\alpha}.
+ \label{eq:explicit-update-regular-list}
+\end{align}
+Here $p^+_{4,\alpha},p^+_{6,\alpha},j^+_{2,\alpha}$ are
+individual canonical terms without coupling prefactors.
+Each new label retains its anchor, graph, record and load.
+The pair-kernel formula describes the bulk algebra; implementing
+it in the retained class also requires the prescribed path
+records, graph enlargements and corrections for the regulated
+kinetic masks.  The norm estimates do not follow from this
+algebraic identity alone.
+
+\paragraph{Explicit covering corrections}
+For a raw packet with mask $1_X$, normalization uses the identity
+\begin{equation}
+ e^{-1_XR_i}
+ =e^{-v_i-\beta_iS_O^{\rm nn}}
+  e^{-1_X(R_i-v_i-\beta_iS_O^{\rm nn})}
+  e^{(1-1_X)(v_i+\beta_iS_O^{\rm nn})}.
+ \label{eq:explicit-update-normalization-identity}
+\end{equation}
+It therefore creates the covering letter
+\begin{equation}
+ u_i^{\rm norm}(V)
+   =e^{(1-1_X(V))(v_i+\beta_iS_O^{\rm nn}(V))}-1.
+ \label{eq:explicit-update-normalization-letter}
+\end{equation}
+The identity is interpreted piecewise on and off the mask;
+it does not evaluate $R_i$ outside its domain.
+Likewise, replacing a masked action $1_Xa$ by $1_Ya$, with
+$1_Y\le1_X$, creates
+\begin{equation}
+ u^{\rm mask}(V)=e^{-(1_X(V)-1_Y(V))a(V)}-1.
+ \label{eq:explicit-update-mask-letter}
+\end{equation}
+The value of $a$ is used only where $1_X-1_Y\ne0$.
+All further local logarithmic corrections $c_\delta$ from
+restoring kinetic masks are retained as $u_\delta=e^{c_\delta}-1$.
+Their complete supports contain the queried bad-edge endpoints.
+
+An outgoing covering label can now be the complete decoration
+$\ell=(A,B,D)$: $A$ is a nonempty compatible set of integrated
+polymers with nonempty output inventories; $B$ is a set of
+background clusters; and $D$ is a set of correction letters.
+Every selected background cluster and correction meets a
+polymer in $A$, and the intersection graph of all selected
+complete supports is connected.  Original compatibility tests
+are retained if supports are enlarged.  Define
+\begin{align}
+ k^+_{(A,B,D)}(V)
+   &=\prod_{\gamma\in A}z_\gamma(V)
+       \prod_{\chi\in B}(e^{-\psi_\chi(V)}-1)
+       \prod_{\delta\in D}u_\delta(V),\\
+ P^+_{(A,B,D)}
+   &=\bigcup_{\gamma\in A}P_\gamma
+        \cup\bigcup_{\chi\in B}P_\chi
+        \cup\bigcup_{\delta\in D}P_\delta,\qquad
+ J^+_{(A,B,D)}=\bigsqcup_{\gamma\in A}J_\gamma.
+ \label{eq:explicit-update-covering-weight}
+\end{align}
+Here $\psi_\chi$ retains its graph mask, rather than the smooth
+extension used in \eqref{eq:explicit-update-raw-packet}.
+The sets are unordered and each letter is selected at most
+once, so there is no additional factorial in this formula.
+If refined labels are grouped, their product weights are summed.
+The final covering factor is
+\begin{equation}
+ \Xi^+(V)=
+ \sum_{\substack{\Gamma\text{ finite}\\
+       P^+_\ell\cap P^+_{\ell'}=\varnothing\ (\ell\ne\ell')\\
+       \bigsqcup_{\ell\in\Gamma}J^+_\ell=D'(V)}}
+           \prod_{\ell\in\Gamma}k^+_\ell(V),
+ \qquad D'(V)=\{E:|d_EV|>t_{j-1}\}.
+ \label{eq:explicit-update-covering-sum}
+\end{equation}
+These are convergent cluster formulas under the estimates of
+the preprint.  They leave the prepared-factor construction and
+the exact-to-formal packet matching explicit as prerequisites;
+they do not identify activities from their spatial supports alone.
+\fi
+
 \subsection{Fluctuation integral}
 \label{subsec:finite-range-reassembly}
 
@@ -4044,7 +4311,7 @@ subtractions prove \eqref{eq:rg-density-intertwining} for the
 operator \eqref{eq:exact-block-density-operator}.
 \fi
 
-\subsection{Estimates}
+\subsection{Proof of the estimates in Theorem~\ref{thm:rg-step}}
 
 The next-scale kernels $f_X$ and $k_\ell$ as well as $\mathcal P_\alpha$
 must be estimated in terms of the previous scale ones.
