@@ -16,6 +16,7 @@ The file blockspin.tex contains human-digested versions in progress of some of t
 
 Contributions are welcome; join Zulip channel for coordination.
 
+This README is mostly out of date; see blockspin.tex for more up to date notes.
 
 ## Papers
 
@@ -155,21 +156,4 @@ preparting for Nelson's 3/5 argument for rotational invariance in Section 10.
 - I think this will be used in Nelson's 3/5 estimate to prove rotational invariance
 
 ### Local observables and correlation functions (Section 9)
-
-
-## TODO
-
-### Concrete exercises to work out
-
-- Create a simple explicit version of the intrinsic-coordinates block spin transform (Lemma 5.2).
-- Formulate polymer geometry is more standard framework.
-- Can we formulate Section 5 as a "black box" theorem that takes an a configuration as defined
-in Section 3 to another such configuration at the next scale?
--
-
-### Questions to clarify
-
-- How does the nonlinear block spin transform get connected to the Gaussian one?
-- How precisely does the finite-range truncation of the fluctuation covariance get handled?
-- 
 

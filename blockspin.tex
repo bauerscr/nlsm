@@ -951,6 +951,10 @@ Its representation is
  \end{aligned}
  \label{eq:density}
 \end{equation}
+The right-hand side is parametrized by $(b, \mathbf P, f, \mathbf k)$ and will be denoted
+\begin{equation}
+  e^{\mathfrak v |\Lambda_j|} \operatorname{Dens}_j(b,\mathbf P, f, \mathbf k). 
+\end{equation}
 The different terms describe:
 \begin{itemize}
 \item $\mathfrak v$ is the partition function renormalization (a constant);
@@ -1048,14 +1052,18 @@ The contribution is
 where each $X$ is a labelled graph in $\Z^2$ (labelled means that same graph can appear multiple times)
 with vertex set $V(X)$, edges $E(X)$, together with a selected anchor $o = o(X) \in V(X)$.
 %
-The actitivies $f_X$ has support in the vertex set of $X$. The norm of
-the collection of activities is
+The activities $f_X$ depend only on the spins in the vertex set
+of $X$.  At scale $j$, the norm is
 \begin{equation}
-  \|f\| = \sup_o \sum_{X \ni o} \|f_X\|_X.
+ \|f\|_{\mathrm{reg},j}
+   :=\sup_o\sum_{X:\,o(X)=o}e^{64s_X}\|f_X\|_{X,j}.
+ \label{eq:error-list-norm}
 \end{equation}
-The brackets denote the scaled local $C^8$ norm given by
+Here $s_X$ is the load of the complete record of the label.
+The sum runs over labels assigned to $o$, rather than all
+graphs containing $o$.  The scaled local $C^8$ norm is
 \begin{equation}
- \|f_X\|_X
+ \|f_X\|_{X,j}
  =\sum_{r=0}^{8}
  \left[
    \sup_{q\in\mathcal U_{X}}
@@ -1064,7 +1072,7 @@ The brackets denote the scaled local $C^8$ norm given by
    \right],
  \label{eq:error-seminorm}
 \end{equation}
-where the small gradient spin domain $\mathcal U_X$ is given by
+where $t=t_j$ and the small gradient spin domain $\mathcal U_X$ is given by
 \begin{equation}
  \mathcal U_X
  =\left\{q\in(S^2)^{V(X)}:
@@ -1119,12 +1127,13 @@ In particular, if $D(q)=\varnothing$ (there are no large fields), then $\Xi(q)=1
 The size of the $k_\ell$ is measured in $L^\infty$ rather than $C^8$ as the small gradient
 polymer activities:
 \begin{equation}
- \|k\|
+ \|\mathbf k\|_{\mathrm{cov},j}
  = \sup_x\sum_{\ell:x\in P_\ell}
  e^{64s_\ell}\|k_\ell\|_\infty
  \label{eq:cover-bound}
 \end{equation}
-Eventually the condition imposed is that $\|k\| \le w=e^{-p^{1/4}}$
+At scale $j$, the condition imposed is
+$\|\mathbf k\|_{\mathrm{cov},j}\le w_j=e^{-p_j^{1/4}}$
 so that $k$ is nonperturbatively small.
 
 \subsection{Low-order irrelevant terms $\mathcal P$}
@@ -1263,6 +1272,30 @@ For a quadratic list, the corresponding contribution of $aQ_{r,s}$ is
                  +|r\cdot s|W_\sigma(3)\bigr\},
 \end{equation}
 summed over labels and with the same supremum over anchors.
+
+\begin{definition}[Combined canonical norm]
+\label{def:combined-canonical-norm}
+Fix positive caps $B_1,B_2,B_5,B_6,B_7$.  For a canonical
+coefficient list $\mathbf P=(P_4,I_2,0,0,P_6,I_4,J_2)$, define
+\begin{equation}
+ \|\mathbf P\|_{\mathrm{can}}
+ :=\max\left\{
+   \frac{\|P_4\|_\sigma}{B_1},
+   \frac{\|I_2\|_\sigma}{B_2},
+   \frac{\|P_6\|_\sigma}{B_5},
+   \frac{\|I_4\|_\sigma}{B_6},
+   \frac{\|J_2\|_\sigma}{B_7}\right\}.
+ \label{eq:combined-canonical-norm}
+\end{equation}
+Each slot uses the coefficient-list norm specified above,
+including compensation for the quadratic slots and excluding
+the displayed powers of $b$.
+The condition $\|\mathbf P\|_{\mathrm{can}}\le1$ is exactly
+the collection of the five individual cap bounds.
+The caps are chosen successively in the displayed slot order
+and then held fixed across scales, as in
+\cite[Section~3]{OpenAI-O3}.
+\end{definition}
 
 \subsubsection{Example}
 
@@ -3237,11 +3270,12 @@ orbit; estimates for the regular errors and the large-field
 terms of the actual density are separate requirements.
 
 \newpage
-\section{Finite range fluctuation integrals}
+\section{Single renormalization group step}
 
+\subsection{Statement}
 The aim is to define a one-step renormalization group map on labelled
 coordinates, with the sequence of Gaussian block spin transforms 
-and the scale-dependent cutoff parameters held fixed:
+and the scale-dependent cutoff parameters fixed:
 \begin{equation}
  \mathfrak R_j:\ (b,\mathbf P,f,\mathbf k)
        \longmapsto(b^+,\mathbf P^+,f^+,\mathbf k^+),
@@ -3249,12 +3283,14 @@ and the scale-dependent cutoff parameters held fixed:
        =(b_{j-1},\mathbf P_{j-1},f_{j-1},\Xi_{j-1}).
  \label{eq:full-labelled-rg-map}
 \end{equation}
-Here $\mathbf k=(k_\ell)_\ell$ is the labelled covering list
-and $\Xi^+$ is its output covering sum.  Denote the corresponding
-density \eqref{eq:density} by
-$\operatorname{Dens}_j(\mathfrak v,b,\mathbf P,f,\mathbf k)$.
+The density with respect to the product measure on $(S^2)^{\Lambda_j}$ is 
+parametrized in \eqref{eq:density}:
+\begin{equation}
+  \rho_j(q) = e^{\mathfrak v |\Lambda_j|}
+       \operatorname{Dens}_j(b,\mathbf P,f,\mathbf k)(q).
+\end{equation}
 %
-The exact block-spin integration operator $\mathsf B_j$ acts
+The block-spin integration operator $\mathsf B_j$ acts
 on densities relative to product normalized area measure.
 It is induced by the probability kernel
 \eqref{eq:nl-block-average} of
@@ -3272,15 +3308,97 @@ Section~\ref{subsec:nonlinear-block-transform}:
 The required identity for the coordinate map is
 \begin{equation}
  \mathsf B_j\operatorname{Dens}_j
-       (\mathfrak v,b,\mathbf P,f,\mathbf k)
- =\operatorname{Dens}_{j-1}
-       (\mathfrak v^+,b^+,\mathbf P^+,f^+,\mathbf k^+).
+       (b,\mathbf P,f,\mathbf k)
+ =e^{\delta\mathfrak v_j|\Lambda_{j-1}|}
+       \operatorname{Dens}_{j-1}
+       (b^+,\mathbf P^+,f^+,\mathbf k^+).
  \label{eq:rg-density-intertwining}
 \end{equation}
+Here $\delta\mathfrak v_j$ is the scalar generated by this step,
+which depends on $(b,\mathbf P,f,\mathbf k)$ but not on the incoming scalar $\mathfrak v$.
+The latter is tracked separately by
+\begin{equation}
+ \mathfrak v^+
+   =\frac{|\Lambda_j|}{|\Lambda_{j-1}|}\mathfrak v
+      +\delta\mathfrak v_j
+   =L^2 \mathfrak v
+      +\delta\mathfrak v_j.
+ \label{eq:bulk-scalar-recursion}
+\end{equation}
+
+\begin{theorem}
+\label{thm:rg-step}
+There are $\sigma>0$, a large integer $L$, finite constants $B_i$ defining the norm \eqref{eq:combined-canonical-norm}, an exponent $P_0$, and
+$H_0<\infty$ with the following property.  For $H\ge H_0$, set
+\begin{align}
+ \gamma&=\frac{\log L}{2\pi},& H_j&=H+\gamma j,&
+ p_j&=(\log H_j)^{P_0},\\
+ t_j&=H_j^{-1/2}p_j,&
+ \mathfrak m_j&=\lceil(\log H_j)^2\rceil,&
+ \delta_j&=H_j^{-2.05},\qquad w_j=e^{-p_j^{1/4}}.
+ \label{eq:closure-reference-scales}
+\end{align}
+% Consider a regular step from $j\ge1$ to $j-1$ on an admitted
+% finite torus, with free history $h$ and incoming labelled data
+% $(b,\mathbf P,f,\mathbf k)$.  Assume the support, record, mask,
+% symmetry and normalization requirements of the retained class
+% in \cite[Section~3]{OpenAI-O3}.  In particular, the nonwinding
+% regular errors have zero value and zero affine Hessian at
+% aligned configurations, the quadratic canonical slots are
+% compensated, and the covering labels have disjoint-support
+% compatibility and nonempty inventories as in \eqref{eq:covering}.
+% The periods are compatible with the blocking and satisfy the
+% preprint's mesoscopic size requirements at both layers.
 %
-We use the fluctuation integration of \cite[Section~5.4]{OpenAI-O4}.
+Suppose $P_5=I_3=0$.
+Using the norms \eqref{eq:combined-canonical-norm} for $\mathbf P$,
+\eqref{eq:error-list-norm} for $f$,
+and \eqref{eq:cover-bound} for $\mathbf k$, suppose
+\begin{equation}
+ \tfrac12H_j\le b\le2H_j,\qquad
+ \|\mathbf P\|_{\mathrm{can}}\le1,\qquad
+   \|f\|_{\mathrm{reg},j}\le\delta_j,\qquad
+   \|\mathbf k\|_{\mathrm{cov},j}\le w_j.
+ \label{eq:closure-input-bounds}
+\end{equation}
+Then there exist outgoing labelled data
+$(b^+,\mathbf P^+,f^+,\mathbf k^+)$ and a finite scalar
+$\delta\mathfrak v_j$ satisfying \eqref{eq:rg-density-intertwining}.
+Moreover, $\mathbf P^+$ and $b^+$ are essentially determined by perturbation theory:
+\begin{equation}
+ \mathbf P^+=\mathcal C_h(\mathbf P),\qquad
+ b^+=b+\alpha_h(\mathbf P)
+            +\frac{\kappa_h(\mathbf P)}b+\Delta_j,
+\end{equation}
+with
+\begin{equation}
+ |\alpha_h(\mathbf P)|+|\kappa_h(\mathbf P)|\le C_L,
+ \quad |\Delta_j|\le C_LH_j^{-1.05},
+ \label{eq:closure-coupling-bound}
+\end{equation}
+and $P_5^+=I_3^+=0$ and all bounds hold at the next scale:
+\begin{equation}
+   \|\mathbf P^+\|_{\mathrm{can}}\le1,
+   \qquad
+  \|f^+\|_{\mathrm{reg},j-1}\le\delta_{j-1},
+   \qquad
+   \|\mathbf k^+\|_{\mathrm{cov},j-1}\le w_{j-1}.
+ \label{eq:closure-output-bounds}
+\end{equation}
+\end{theorem}
+
+The primary reference is \cite[Section~5.1]{OpenAI-O3}, stated in our notation.
+
+
+
+\subsection{Setup}
+
+We apply the fluctuation-integral representation of
+Section~\ref{sec:background-field},
+Proposition~\ref{prop:background-expect}, and organize its output
+using the connected reassembly of \cite[Section~5.4]{OpenAI-O4}.
 Given the block spin field $V$,
-the background field $T$ is defined by
+the background field $T$ in Section~\ref{sec:background-field} is defined by
 \begin{equation}
   T_x = V_{[x]}
 \end{equation}
@@ -3294,20 +3412,12 @@ The remaining factor from the density \eqref{eq:density} is (where $\mathcal L$ 
  \right\}\Xi(q).
  \label{eq:remaining-factor}
 \end{equation}
-By Proposition~\ref{prop:background-expect}, we need to evaluate 
-\begin{equation}
-\E_{\gamma_C}\left[
- H(q(\mu+gZ))\,\mathcal J(\mu+gZ)
- \exp\!\left\{
- -\frac{\Delta(\mu+gZ)}{2g^2}
- +\frac12 Z^*(C^{-1}-A)Z
- -g^{-1}(h,Z)
- \right\}\right]
-\end{equation}
-and rearrange the result into the same form as \eqref{eq:density} at the next scale.
-Dependence on $V$ is suppressed.
+Substituting this $H$ into \eqref{eq:main} gives the Gaussian
+expectation and its prefactors.  The task here is to choose the
+finite-range covariance and rearrange that expression into
+the form \eqref{eq:density} at the next scale.
 %
-Frozen spins and tags are held fixed during the Gaussian integral and integrated or summed afterwards.
+% Frozen spins and tags are not  and integrated or summed afterwards.
 
 \subsection{Truncation of the Gaussian covariance}
 
@@ -3345,27 +3455,28 @@ with
  \label{eq:envelope}
 \end{equation}
 where $e_\alpha$ and $I_\alpha$ satisfy (...)
+%
+The finite-range Gaussian satisfies
+\begin{equation}
+ \E_{\gamma_{C_s}}[FG]
+   =\E_{\gamma_{C_s}}[F]\E_{\gamma_{C_s}}[G]
+ \quad\text{if}\quad
+ (C_s)_{xy}=0 \quad \text{for every $x,y \in (S_F,S_G)$.}
+  \label{eq:finite-range-factorization}
+\end{equation}
+
 
 \subsection{Fluctuation integral}
 \label{subsec:finite-range-reassembly}
 
-\iffalse
-Consider a general incoming density \eqref{eq:density}, with
-canonical coefficient list $\mathbf P$, regular-error list $f$,
-and covering weights $(k_\ell)_\ell$ defining $\Xi$.
-Assume the retained bounds and support conventions of the
-preprint.  The complete factor $H(q;V)$ in
-\eqref{eq:remaining-factor} is retained in the fluctuation
-integral.  The construction below defines the outgoing lists
-$\mathbf P'$, $f'$ and $(k'_\ell)_\ell$, hence $\Xi'$, at scale
-$j-1$.
-
+ \iffalse
 \paragraph{Local factors and their Gaussian integrals}
-Besides the incoming density factors, the integrand contains
-the nonlinear energy defect, the normalized block
-observation, the spherical Jacobian, and the Gaussian ratio
-\eqref{eq:ratio-factors}.  The determinant and stationary-square
-prefactors in \eqref{eq:main} must also be retained.
+
+% Besides the incoming density factors, the integrand contains
+% the nonlinear energy defect, the normalized block
+% observation, the spherical Jacobian, and the Gaussian ratio
+% \eqref{eq:ratio-factors}.  The determinant and stationary-square
+% prefactors in \eqref{eq:main} must also be retained.
 The preprint partitions into local sectors using smooth profiles
 and their complements.  Large-field sectors are collected into
 compulsory core factors; exterior exponential terms are expanded
@@ -3416,22 +3527,6 @@ meets a compulsory core factor.  The local status constraints
 ensure that each bad input edge is supplied exactly once.
 These weights are kept as measurable factors with supremum
 bounds; they are not differentiated directly.
-
-At fixed sector data, the finite-range Gaussian satisfies
-\begin{equation}
- \E_{\gamma_{C_s}}[FG]
-   =\E_{\gamma_{C_s}}[F]\E_{\gamma_{C_s}}[G]
- \quad\text{if}\quad
- (C_s)_{xy}=0\ \text{for every Gaussian read }x\text{ of }F
-                         \text{ and }y\text{ of }G.
- \label{eq:finite-range-factorization}
-\end{equation}
-Complete supports include enough of the inverse windows and
-the surrounding neighborhoods that disjoint complete supports
-satisfy this condition.  Their frozen-spin and tag variables
-are also disjoint.  The local marginal construction ensures
-that these marginal integrals do not change when unrelated
-outside factors are removed.
 
 Join selected factors whose complete supports intersect.
 A connected component $\gamma$ defines an integrated polymer
