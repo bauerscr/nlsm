@@ -1230,40 +1230,41 @@ Let $\mathcal X_j$ denote all possible graphs and $\mathcal A_j(X)=\{\alpha:X_\a
 % including its nearest-neighbor compensation, retains a common mask
 % and complete record.
 %
-Restricting to degree $n$, the polynomial interaction is
+Restricting to degree $n=4,6$, the polynomial interaction is
 \begin{equation}
  A_n(q)=\sum_\alpha 1_{X_\alpha}(q)\,a_\alpha
  T_\alpha\bigl(y_{o(\alpha)}(o(\alpha)+r_1^\alpha),\ldots,
                y_{o(\alpha)}(o(\alpha)+r_n^\alpha)\bigr).
 \end{equation}
-The kernels have exponential decay.
-With $W_\sigma(u)=e^{\sigma u}(1+u)^2$, the degree-four and -six norms are
+For a degree-two coefficient list, write
 \begin{equation}
- \|A_n\|_\sigma
- =\sup_o\sum_{\alpha\text{ at }o}
- |a_\alpha|W_\sigma\!\left(1+\sum_{i=1}^n|r_i|_1\right).
- \label{eq:canonical-coefficient-norm}
+ A_2(q)=\sum_\alpha 1_{X_\alpha}(q)\,a_\alpha
+                         Q_{r_\alpha,s_\alpha}(q),
+ \label{eq:quadratic-list-expansion}
 \end{equation}
-Here $A_n$ denotes the entire degree-$n$ coefficient list
+Let $A_n$ denotes the entire degree-$n$ coefficient list
 $(a_\alpha)_\alpha$, together with its labels.  Each label specifies
 an anchor $o_\alpha$, displacements $r_i^\alpha$, an invariant
 tensor $T_\alpha$, and support data. 
 
-Thus the norm sums the individual coefficients of $A_n$ with
-spatial weights.  For example, $A_4$ can stand for $P_4$ or $I_4$,
-and $A_6$ for $P_6$; the displayed powers of $b$ in the action are
-excluded.  
-For a quadratic list, the corresponding contribution of $aQ_{r,s}$ is
-\begin{equation}
- |a|\bigl\{W_\sigma(1+|r|_1+|s|_1)
-                 +|r\cdot s|W_\sigma(3)\bigr\},
-\end{equation}
-summed over labels and with the same supremum over anchors.
-
-\begin{definition}[Combined canonical norm]
+\begin{definition}
 \label{def:combined-canonical-norm}
-Fix positive caps $B_1,B_2,B_5,B_6,B_7$.  For a canonical
-coefficient list $\mathbf P=(P_4,I_2,0,0,P_6,I_4,J_2)$, define
+Let $W_\sigma(u)=e^{\sigma u}(1+u)^2$. Then the degree-four and -six norms are
+\begin{equation}
+ \|A_n\|_\sigma
+ =\sup_o\sum_{\alpha\text{ at }o}
+ |a_\alpha|W_\sigma\!\left(1+\sum_{i=1}^n|r_i|_1\right),
+ \label{eq:canonical-coefficient-norm}
+\end{equation}
+whereas the quadratic norm is
+\begin{equation}
+ \|A_2\|_\sigma
+ =\sup_o\sum_{\alpha:\,o_\alpha=o}|a_\alpha|
+   \left\{W_\sigma(1+|r_\alpha|_1+|s_\alpha|_1)
+       +|r_\alpha\cdot s_\alpha|W_\sigma(3)\right\}.
+ \label{eq:quadratic-coefficient-norm}
+\end{equation}
+Given positive parameters $B_i$, for $\mathbf P=(P_4,I_2,0,0,P_6,I_4,J_2)$, define
 \begin{equation}
  \|\mathbf P\|_{\mathrm{can}}
  :=\max\left\{
@@ -1274,15 +1275,13 @@ coefficient list $\mathbf P=(P_4,I_2,0,0,P_6,I_4,J_2)$, define
    \frac{\|J_2\|_\sigma}{B_7}\right\}.
  \label{eq:combined-canonical-norm}
 \end{equation}
-Each slot uses the coefficient-list norm specified above,
-including compensation for the quadratic slots and excluding
-the displayed powers of $b$.
-The condition $\|\mathbf P\|_{\mathrm{can}}\le1$ is exactly
-the collection of the five individual cap bounds.
-The caps are chosen successively in the displayed slot order
-and then held fixed across scales, as in
-\cite[Section~3]{OpenAI-O3}.
 \end{definition}
+
+Thus the norm sums the individual coefficients of $A_n$ with
+spatial weights.  For example, $A_4$ can stand for $P_4$ or $I_4$,
+and $A_6$ for $P_6$; the displayed powers of $b$ in the action are
+excluded.  
+
 
 \subsubsection{Example}
 
