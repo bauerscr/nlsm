@@ -1106,8 +1106,8 @@ The exact sum is
 \end{equation}
 The sum runs over:
 \begin{itemize}
-\item $P_\ell$ (the \emph{complete support}) is a set of lattices sites
-all spin arguments of $k_\ell$, including any indicator of cutoff factors in its construction.
+\item $P_\ell$ (the \emph{complete support}) is a set of lattice sites
+containing all spin arguments of $k_\ell$, including those of any cutoff indicators used in its construction.
 
 \item $J_\ell$ (the \emph{inventory}) is a set of large gradient edges
 (whose endpoints lie in $P_\ell$) contained in the large gradient set $D(q)$:
@@ -3411,7 +3411,7 @@ $\alpha=-\gamma+O(1)$, which is not enough.}
 We apply the fluctuation-integral representation of
 Section~\ref{sec:background-field},
 Proposition~\ref{prop:background-expect}, and organize its output
-using the exact connected reassembly invoked at the end of \cite[Section~5.4]{OpenAI-O3}.
+using the connected reassembly of \cite[Section~5.4]{OpenAI-O4}.
 Given the block spin field $V$,
 the background field $T$ in Section~\ref{sec:background-field} is defined by
 \begin{equation}
@@ -3491,7 +3491,7 @@ extraction, and normalization of the remaining actitivies.
 \label{subsec:local-factor-preparation}
 
 We arrange the integrand before integration, following
-\cite[Sections~5.2--5.4]{OpenAI-O3}.
+\cite[Sections~5.2--5.4]{OpenAI-O3} and \cite[Section~5.3]{OpenAI-O4}.
 %
 Write
 \begin{equation}
@@ -3574,7 +3574,12 @@ The intersections with $\Lambda_j$ mean that these are sets of fine-lattice site
 The joining relation above is the \emph{seed adjacency}.  It is
 used only to form the components $c$.  It is not a mask graph:
 its edges join anchors at $\ell^\infty$ distance up to $100M$,
-and the anchors need not be lattice sites.  When the core of $c$
+and the anchors need not be lattice sites.  The seeds themselves
+are edges or blocks; their anchors are the points of $\mathbb R^2$
+given by \eqref{eq:seed-anchor-positions}, namely edge midpoints
+and block centres, which lie in $(\tfrac12\Z)^2$ but in general
+not in $\Z^2$ (for even $L$ a block centre has both coordinates
+in $\Z+\tfrac12$).  When the core of $c$
 is given a label, its graph and record are built from
 nearest-neighbor joining paths as follows.  Round each anchor
 $a(s)$ to a fine-lattice site $\bar a(s)$ with
@@ -3591,8 +3596,8 @@ $M=\mathfrak m_j$, each tree edge costs load $O(1)$, and together
 with the cubes covering the reads of the core, all of which lie
 in its footprint $N_{50M}(P_c)$, the record of $c$ has load $O(s_c)$, where $s_c$ is the number of
 seeds in $c$.  This load, together with the positioning entropy
-$e^{Cs_c\log M}$, is paid by the core reserve $e^{-c_Lp^2s_c}$ of
-\cite[Lemma~5.4]{OpenAI-O3}: on the retained sector tests the
+$e^{Cs_c\log M}$, is paid by the core reserve of
+\cite[Lemma~5.2]{OpenAI-O4}: on the retained sector tests the
 assigned energy exceeds $ct^2$ per seed, that is at least
 $\tfrac c2p^2s_c$ after multiplication by $b\ge\tfrac12H_j$ (see
 \eqref{eq:closure-input-bounds}), and $p^2=(\log H_j)^{2P_0}$ dominates both
@@ -4789,8 +4794,8 @@ left side of the first condition in
 \eqref{eq:mayer-convergence-condition} is at most
 $|P_\gamma|\varepsilon\le s_\gamma$ under
 \eqref{eq:mayer-site-condition}; finite volume gives the second
-condition.  This is the tree argument behind the tree smallness condition
-used in \cite[Sections~5.4 and~5.7]{OpenAI-O3}.
+condition.  This is the tree argument used in
+\cite[Section~5.4]{OpenAI-O4}.
 \end{proof}
 
 \newpage

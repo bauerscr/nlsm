@@ -247,12 +247,27 @@ used by the argument is retained in the support record.
 \where{mask definition in \src{S}{194}; charging rule in \src{G4}{240};
 initialization in \src{Sh}{16}.}
 
-\item[Graph mask; open graph domain.]
-For a connected graph \(X\), the mask \(1_X\) requires
-\(r_e\le t_j\) on every edge of \(X\).  The larger open domain
-\(\mathcal U_{X,j}\) requires \(r_e<4t_j\) there and is where the
-regular function's derivatives are controlled.  The masked function
-is zero off its mask.
+\item[Mask graph; graph mask; open graph domain.]
+A mask graph \(X\) is a connected graph in \(\mathbb Z^2\) whose
+edges are nearest-neighbour bonds.  Its mask
+\(1_X(q)=\mathbf 1\{r_e\le t_j\ \text{for every edge } e\in X\}\)
+is one exactly when \(X\) contains no bad edge, so a masked term is
+switched on only where its whole graph is in the small-gradient
+region.  The graph of a label contains its anchor \(o\), its argument
+sites and the joining paths between them; along such a path each
+step changes the spin by at most \(t_j\), so
+\(|y_o(x)|\le t_j\) times the path length from \(o\) to \(x\).  This
+is what makes the tangent coordinates and the Taylor and polynomial
+estimates valid, even on a graph too large for one angular chart.
+The larger open domain \(\mathcal U_{X,j}\) requires \(r_e<4t_j\)
+on every edge of \(X\) and is where the regular function's
+derivatives are controlled.  The masked function is zero off its
+mask.  When the mask fails, an edge of \(X\) is a bad-edge witness
+and the contribution is carried by the covering gas instead.  A mask
+graph is not the complete support (the sites a term reads), nor the
+record (the cubes and paths that cover the support), nor the seed
+adjacency, whose edges join seed anchors up to \(\ell^\infty\)
+distance \(100M\).
 \where{\src{S}{267}, label \texttt{eq:setup-graph-domain}.}
 
 \item[Mask strengthening.]
