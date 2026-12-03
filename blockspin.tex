@@ -29,6 +29,7 @@
 \newcommand{\red}{\color{red}}
 
 \newcommand{\commentrb}[1]{\begin{quote}\textbf{Comment from RB:} #1 \end{quote}}
+\newcommand{\commentdb}[1]{\begin{quote}\textbf{Comment from DB:} #1 \end{quote}}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -1038,6 +1039,10 @@ The contribution is
 where each $X$ is a labelled graph in $\Z^2$ (labelled means that same graph can appear multiple times)
 with vertex set $V_X$, edges $E_X$, together with a selected anchor $o = o_X \in V_X$
 and additional data such as the load $s_X$ and (add).
+The edges are nearest-neighbor bonds, $E_X\subset\mathcal E_+$, so that the
+mask $\mathbf 1_X$ is defined edge by edge.  A \emph{joining path} is a
+nearest-neighbor path in $\Z^2$ (lifted, on a torus), and its length is
+its number of edges.
 %
 The activities $f_X$ depend only on the spins in the vertex set
 of $X$.  At scale $j$, the norm is
@@ -1161,7 +1166,7 @@ containing the anchor $o$ and the sites $o+r_i^\alpha$, with the
 joining paths, enlargements, and complete record $R_\alpha$ prescribed by its construction;
 %
 \item the complete support $S_\alpha$ is a set of vertices containing every spin
-argument and every site or edge contained in $X_\alpha$ and extended by the range of the finite-range covariances;
+argument, every site of $X_\alpha$ and both endpoints of every edge of $X_\alpha$, extended by the range of the finite-range covariances;
 \item
 the record $R_\alpha$ is a connected collection of cubes of radius
 $\mathfrak m_j=\lceil(\log H_j)^2\rceil$ and joining paths covering
@@ -3381,6 +3386,23 @@ with
 \end{equation}
 \end{theorem}
 
+\commentdb{The theorem assumes $\tfrac12H_j\le b\le2H_j$ in
+\eqref{eq:closure-input-bounds} but does not conclude
+$\tfrac12H_{j-1}\le b^+\le2H_{j-1}$, and the draft does not yet show
+that the coupling stays in this window from one scale to the next.
+With $|\alpha_h|\le C_L$ alone the errors $b_j-H_j$ can grow by $O(1)$
+per step.  In \cite{OpenAI-O3} this is handled separately:
+Theorem~5.1 (p.~39) says the step ``may be iterated when its new
+coupling belongs to $[H_{j-1}/2,2H_{j-1}]$; that admission is
+established separately by shooting in Section~6''.  The ingredients
+are (6.1), the exponential convergence $\alpha_h\to\alpha_\infty$
+(p.~56), Lemma~6.1 ($\alpha_\infty=-\gamma$), the summed bound
+(6.7) on $(b_j-H_j)-(b_k-H_k)$, and Proposition~6.2 (admitted
+trajectories with prescribed endpoint, $b_j=\vartheta_j+O_L(1)$,
+pp.~57--58).  Admission is defined in Section~12.1 (p.~95).  Our
+Proposition on the one-loop coefficient only gives
+$\alpha=-\gamma+O(1)$, which is not enough.}
+
 
 
 
@@ -3389,7 +3411,7 @@ with
 We apply the fluctuation-integral representation of
 Section~\ref{sec:background-field},
 Proposition~\ref{prop:background-expect}, and organize its output
-using the connected reassembly of \cite[Section~5.4]{OpenAI-O4}.
+using the exact connected reassembly invoked at the end of \cite[Section~5.4]{OpenAI-O3}.
 Given the block spin field $V$,
 the background field $T$ in Section~\ref{sec:background-field} is defined by
 \begin{equation}
@@ -3469,7 +3491,7 @@ extraction, and normalization of the remaining actitivies.
 \label{subsec:local-factor-preparation}
 
 We arrange the integrand before integration, following
-\cite[Sections~5.2--5.4]{OpenAI-O3} and \cite[Section~5.3]{OpenAI-O4}.
+\cite[Sections~5.2--5.4]{OpenAI-O3}.
 %
 Write
 \begin{equation}
@@ -3548,6 +3570,37 @@ sets are therefore
  \label{eq:preparation-frozen-sites}
 \end{equation}
 The intersections with $\Lambda_j$ mean that these are sets of fine-lattice sites.
+
+The joining relation above is the \emph{seed adjacency}.  It is
+used only to form the components $c$.  It is not a mask graph:
+its edges join anchors at $\ell^\infty$ distance up to $100M$,
+and the anchors need not be lattice sites.  When the core of $c$
+is given a label, its graph and record are built from
+nearest-neighbor joining paths as follows.  Round each anchor
+$a(s)$ to a fine-lattice site $\bar a(s)$ with
+$\|\bar a(s)-a(s)\|_\infty\le\tfrac12$, retaining all symmetric
+choices together when the rounding breaks a lattice symmetry.
+Fix a spanning tree of the seed adjacency on $c$.  For each tree
+edge $\{s,s'\}$, let $z$ be a lattice site nearest to
+$\tfrac12(a(s)+a(s'))$, and join $\bar a(s)$ to $z$ and $z$ to
+$\bar a(s')$ by monotone nearest-neighbor paths.  Each half lies
+in the coordinate box spanned by its endpoints, which has
+$\ell^\infty$ diameter at most $50M+1$; hence the whole path lies
+in $N_{50M+2}(P_c)$ and has length at most $200M+4$.  Since
+$M=\mathfrak m_j$, each tree edge costs load $O(1)$, and together
+with the cubes covering the reads of the core, all of which lie
+in its footprint $N_{50M}(P_c)$, the record of $c$ has load $O(s_c)$, where $s_c$ is the number of
+seeds in $c$.  This load, together with the positioning entropy
+$e^{Cs_c\log M}$, is paid by the core reserve $e^{-c_Lp^2s_c}$ of
+\cite[Lemma~5.4]{OpenAI-O3}: on the retained sector tests the
+assigned energy exceeds $ct^2$ per seed, that is at least
+$\tfrac c2p^2s_c$ after multiplication by $b\ge\tfrac12H_j$ (see
+\eqref{eq:closure-input-bounds}), and $p^2=(\log H_j)^{2P_0}$ dominates both
+the load weight $e^{64\cdot O(s_c)}$ and $\log M=O(\log\log H_j)$
+per seed.  These paths enter the record only: the core factor
+does not read the spins on them, so they are not added to its
+complete support, and the factorization over disjoint complete
+supports is unaffected.
 
 \commentrb{Undigested slop from here on.}
 
@@ -4736,8 +4789,8 @@ left side of the first condition in
 \eqref{eq:mayer-convergence-condition} is at most
 $|P_\gamma|\varepsilon\le s_\gamma$ under
 \eqref{eq:mayer-site-condition}; finite volume gives the second
-condition.  This is the tree argument used in
-\cite[Section~5.4]{OpenAI-O4}.
+condition.  This is the tree argument behind the tree smallness condition
+used in \cite[Sections~5.4 and~5.7]{OpenAI-O3}.
 \end{proof}
 
 \newpage
