@@ -2347,6 +2347,7 @@ The value of $\alpha_\infty$ is identified indirectly;
 $\kappa_\infty$ is not evaluated numerically.
 
 \begin{proposition}
+  \label{prop:explicit-one-loop}
   Assume the covariance estimates of Proposition~\ref{prop:uniform-covariance-estimates}
   and an upper bound on $\mathbf P$.
   Then the one-loop beta function coefficient defined in
@@ -3387,21 +3388,26 @@ with
 \end{theorem}
 
 \commentdb{The theorem assumes $\tfrac12H_j\le b\le2H_j$ in
-\eqref{eq:closure-input-bounds} but does not conclude
-$\tfrac12H_{j-1}\le b^+\le2H_{j-1}$, and the draft does not yet show
-that the coupling stays in this window from one scale to the next.
-With $|\alpha_h|\le C_L$ alone the errors $b_j-H_j$ can grow by $O(1)$
-per step.  In \cite{OpenAI-O3} this is handled separately:
-Theorem~5.1 (p.~39) says the step ``may be iterated when its new
-coupling belongs to $[H_{j-1}/2,2H_{j-1}]$; that admission is
-established separately by shooting in Section~6''.  The ingredients
-are (6.1), the exponential convergence $\alpha_h\to\alpha_\infty$
-(p.~56), Lemma~6.1 ($\alpha_\infty=-\gamma$), the summed bound
-(6.7) on $(b_j-H_j)-(b_k-H_k)$, and Proposition~6.2 (admitted
-trajectories with prescribed endpoint, $b_j=\vartheta_j+O_L(1)$,
-pp.~57--58).  Admission is defined in Section~12.1 (p.~95).  Our
-Proposition on the one-loop coefficient only gives
-$\alpha=-\gamma+O(1)$, which is not enough.}
+  \eqref{eq:closure-input-bounds} but does not conclude
+  $\tfrac12H_{j-1}\le b^+\le2H_{j-1}$, which means that we cannot yet
+  iterate this theorem.  In order to iterate this theorem we need the
+  cancellation of the $O(1)$ in \eqref{eq:geom-leading-log},
+  mentioned in Proposition~\ref{prop:explicit-one-loop}.
+
+  %  With $|\alpha_h|\le C_L$ alone the errors
+  % $b_j-H_j$ can grow by $O(1)$ per step.  In \cite{OpenAI-O3} this is
+  % handled separately: Theorem~5.1 (p.~39) says the step ``may be
+  % iterated when its new coupling belongs to $[H_{j-1}/2,2H_{j-1}]$;
+  % that admission is established separately by shooting in Section~6''.
+  % The ingredients are (6.1), the exponential convergence
+  % $\alpha_h\to\alpha_\infty$ (p.~56), Lemma~6.1
+  % ($\alpha_\infty=-\gamma$), the summed bound (6.7) on
+  % $(b_j-H_j)-(b_k-H_k)$, and Proposition~6.2 (admitted trajectories
+  % with prescribed endpoint, $b_j=\vartheta_j+O_L(1)$, pp.~57--58).
+  % Admission is defined in Section~12.1 (p.~95).  Our Proposition on
+  % the one-loop coefficient only gives $\alpha=-\gamma+O(1)$, which is
+  % not enough.
+}
 
 
 
