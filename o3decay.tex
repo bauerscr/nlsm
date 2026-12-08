@@ -271,7 +271,9 @@ For commuting rotations Lemmas~\ref{lem:hessian}, \ref{lem:rotation-event} and~\
 \paragraph{Idea of the proof of Proposition~\ref{lem:vanish}.}
 For a twist direction that attains~$h_{LR}$, the block identity~\eqref{eq:split} writes the drop~$\Delta=h_R-h_{LR}$ as the variance of the conditional current plus the mean deficit in the cell curvatures. If~$\Delta$ is small, the current is concentrated about its mean and the cell curvatures in that direction are close to~$h_R$ on average.
 
-Lemma~\ref{lem:twist-plane} selects a plane on which one component of the twist rotates at its largest angular speed. In that frame the two families of Lemma~\ref{lem:plane-rotations} have the same averaged conjugated twist, so their currents cancel. The difference of their angular velocities measures a Lie bracket. The generator of the chosen plane commutes with itself, and each of the~$n-2$ transverse directions contributes one, the same count that appears in Polyakov's one-loop stiffness calculation~\cite{polyakov}. Lemma~\ref{lem:current-response} bounds the response to both families on a common event. Subtracting the two responses bounds the stiffness by a multiple of~$\sqrt{\Delta}$ whenever the bracket is nonzero.
+Lemma~\ref{lem:plane-rotations} is the decisive nonabelian step. In the frame chosen by Lemma~\ref{lem:twist-plane}, it constructs two families of rotations with the same averaged conjugated twist in~\eqref{eq:phase-twist}. Since the conditional current is linear in the twist, subtracting the two phase averages cancels the current. By~\eqref{eq:phase-velocity}, the difference of the averaged angular velocities is proportional to~$|[J,B_p]|^2J$. By Lemma~\ref{lem:transverse-brackets}, the squared bracket norm is zero for~$p=2$ and one for each transverse direction. The same count of~$n-2$ directions appears in Polyakov's one-loop stiffness calculation~\cite{polyakov}. For~$n=2$ the angular velocity difference therefore vanishes as well.
+
+Lemma~\ref{lem:current-response} turns this cancellation into a stiffness estimate. For each~$p$ it controls both families on the same event, with error~$O_\beta(\sqrt{\Delta})+O_{\beta,n,R}(L^{-1/2})$ in~\eqref{eq:finite-rotation-response}. When~$[J,B_p]\ne0$, pairing the angular velocity difference with the twist leaves a positive multiple of~$h_R$ in~\eqref{eq:finite-stiffness-gain}, since~$A_d\cdot J$ has the lower bound~\eqref{eq:plane-coefficient}. For sufficiently large~$L$, squaring this estimate gives the lower bound~$\Delta\ge c_{\beta,n}h_R^2$ in~\eqref{eq:scale-decrease}.
 
 Fix~$n\ge2$ and integers~$R,L\ge1$. By compactness and continuity, choose pins, strengths and a unit twist~$A$ attaining~$h_{LR}$. To compute the drop~$\Delta=h_R-h_{LR}$ in~\eqref{eq:split}, compare each cell curvature with its upper bound at scale~$R$. For a cell with boundary spins~$\omega$, \eqref{eq:stiffness} gives~$B\cdot(H_c^\omega B)\le h_R|B|^2$ for every constant twist~$B$. The shortfall in direction~$B$ is~$B\cdot(M_c B)$, where
 \begin{equation}
@@ -281,7 +283,7 @@ Under a boundary rotation the twist~$g_c^TAg_c$ in~\eqref{eq:transform} can vary
 \begin{equation}
  d_\omega(U)=L^{-2}\sum_c U_c\cdot(M_c U_c)\,. \label{eq:cell-deficit}
 \end{equation}
-Set~$m=\E j_\omega(A)$. Since~$A\cdot(H_Q A)=h_{LR}$ and~$|A|=1$, subtracting~\eqref{eq:split} from~$h_R$ gives
+At fixed outer pins~$\tau$, bond strengths~$b$ and maximizing direction~$A$, set~$m=\E j_\omega(A)$. This expectation averages the internal grid spins in~$\omega$ under their marginal law in the untwisted Gibbs measure on~$Q_{LR}$. By~\eqref{eq:conditional-current} and the tower property, $m=\E[\E[X_Q(A)\mid\omega]]=\E X_Q(A)$. Since~$A\cdot(H_Q A)=h_{LR}$ and~$|A|=1$, subtracting~\eqref{eq:split} from~$h_R$ gives
 \begin{equation}
  Y_\omega=(j_\omega(A)-m)^2+d_\omega(A)\,,\qquad
  \E Y_\omega=\Var j_\omega(A)+\E d_\omega(A)=\Delta\,.
@@ -289,9 +291,10 @@ Set~$m=\E j_\omega(A)$. Since~$A\cdot(H_Q A)=h_{LR}$ and~$|A|=1$, subtracting~\e
 \end{equation}
 
 \begin{lemma}[Choice of rotation plane]\label{lem:twist-plane}
-For~$n\ge2$, let~$A\in\so(n)^2$ be a unit twist and put~$k=\lfloor n/2\rfloor$. There are a coordinate~$d\in\{1,2\}$ and an orthonormal spin frame in which~$J=J_{12}$ satisfies
+For~$n\ge2$, let~$A=(A_1,A_2)$ be a unit twist with~$A_1,A_2\in\so(n)$ and put~$k=\lfloor n/2\rfloor$. One can choose a spatial direction~$d\in\{1,2\}$ and an orthonormal spin frame so that the component~$A_d$ and the plane generator~$J=J_{12}\in\so(n)$ satisfy
 \begin{equation}
- \alpha=A_d\cdot J=\|A_d\|_{\mathrm{op}}\ge\frac{|A_d|}{\sqrt{k}}\ge\frac1{\sqrt{2k}}\,.
+ \alpha=A_d\cdot J=\tfrac12\operatorname{tr}(A_d^T J)
+ =\|A_d\|_{\mathrm{op}}\ge\frac{|A_d|}{\sqrt{k}}\ge\frac1{\sqrt{2k}}\,.
  \label{eq:plane-coefficient}
 \end{equation}
 \end{lemma}
@@ -315,26 +318,53 @@ Let~$n\ge2$. In any orthonormal frame of~$\R^n$, set~$J=J_{12}$ and~$B_p=J_{1p}$
 For~$p=2$ one has~$B_2=J$, so~$[J,B_2]=0$. For~$3\le p\le n$, matrix multiplication gives~$[J,B_p]=J_{2p}$ and~$[B_p,J_{2p}]=J$. Each~$J_{2p}$ has norm one, so these~$n-2$ indices each contribute one to the sum.
 \end{proof}
 
-Fix a nonzero~$\theta\in C_c^\infty(D)$ with~$\|\theta\|_\infty\le1/2$, the same in every dimension.
-
 \begin{lemma}[Phase averages of plane rotations]\label{lem:plane-rotations}
-Fix~$d\in\{1,2\}$, $2\le p\le n$ and an orthonormal spin frame. Let~$J=J_{12}$, $B_p=J_{1p}$ and~$\gamma_p=|[J,B_p]|^2$ as in~\eqref{eq:transverse-count}. For~$\ell=0,1,2,3$ set~$\phi_\ell^\pm(z)=\pm z_d+\ell\pi/2$ and define
+Let~$\theta\in C^1(D;\R)$. Write~$z=(z_1,z_2)\in D=(0,1)^2$ for the spatial point and choose a coordinate direction~$d\in\{1,2\}$. Fix an orthonormal spin frame and~$2\le p\le n$. Let~$J=J_{12}$, $B_p=J_{1p}$ and~$\gamma_p=|[J,B_p]|^2$ as in~\eqref{eq:transverse-count}. The coordinate~$z_d$ determines the phase~$\phi_\ell^\pm(z)=\pm z_d+\ell\pi/2$ for~$\ell=0,1,2,3$. With rotation angle~$\theta(z)$, set
 \begin{equation}
- N_\ell^\pm=e^{\phi_\ell^\pm J}B_p e^{-\phi_\ell^\pm J}\,,\qquad
- g_\ell^\pm=\exp(\theta N_\ell^\pm)\in\SO(n)\,.
+ N_\ell^\pm(z)=e^{\phi_\ell^\pm(z)J}B_p e^{-\phi_\ell^\pm(z)J}\,,\qquad
+ g_\ell^\pm(z)=\exp\bigl(\theta(z)N_\ell^\pm(z)\bigr)\in\SO(n)\,.
  \label{eq:axis-rotations}
 \end{equation}
-For every constant twist~$T\in\so(n)^2$ and~$\mu=1,2$ the phase averages satisfy, pointwise on~$D$,
+For every constant twist~$T\in\so(n)^2$, the two phase averages of the conjugated twist agree at each fixed~$z$,
+\begin{subequations}\label{eq:axis-average}
 \begin{equation}
- \begin{aligned}
  \frac14\sum_{\ell=0}^3(g_\ell^+)^T T g_\ell^+
- &=\frac14\sum_{\ell=0}^3(g_\ell^-)^T T g_\ell^-\,,\\
- \frac14\sum_{\ell=0}^3\bigl((\partial_\mu g_\ell^+)(g_\ell^+)^T-(\partial_\mu g_\ell^-)(g_\ell^-)^T\bigr)
- &=2(1-\cos\theta)\gamma_p J\,\mathbf1_{\{\mu=d\}}\,.
- \end{aligned}
- \label{eq:axis-average}
+ =\frac14\sum_{\ell=0}^3(g_\ell^-)^T T g_\ell^-\,.
+ \label{eq:phase-twist}
 \end{equation}
+The corresponding angular velocities satisfy, for~$\mu=1,2$,
+\begin{equation}
+ \frac14\sum_{\ell=0}^3\bigl((\partial_\mu g_\ell^+)(g_\ell^+)^T-(\partial_\mu g_\ell^-)(g_\ell^-)^T\bigr)
+ =2(1-\cos\theta)\gamma_p J\,\mathbf1_{\{\mu=d\}}\,.
+ \label{eq:phase-velocity}
+\end{equation}
+\end{subequations}
 \end{lemma}
+
+\begin{figure}[H]
+ \centering
+ \begin{tikzpicture}[font=\footnotesize]
+  \foreach \turn/\panelShift/\familySign in {1/0/+, -1/5/-} {
+   \begin{scope}[xshift=\panelShift cm]
+    \draw[black!50,->] (-1.22,0) -- (1.3,0) node[right] {$B_p$};
+    \draw[black!50,->] (0,-1.22) -- (0,1.3) node[above] {$[J,B_p]$};
+    \draw[black!30] (0,0) circle[radius=1cm];
+    \pgfmathsetmacro{\phaseAngle}{\turn*30}
+    \draw[densely dashed,black!55] (\phaseAngle:1)
+     -- ({\phaseAngle+90}:1) -- ({\phaseAngle+180}:1) -- ({\phaseAngle+270}:1) -- cycle;
+    \foreach \ellIndex in {0,1,2,3} {
+     \pgfmathsetmacro{\pointAngle}{\phaseAngle+90*\ellIndex}
+     \draw[-stealth,thick] (\pointAngle:1) arc[start angle=\pointAngle,delta angle={\turn*23},radius=1cm];
+     \fill (\pointAngle:1) circle[radius=1.7pt];
+    }
+    \node[anchor=west,inner sep=1pt] at (\phaseAngle:1.13) {$N_0^{\familySign}$};
+    \node at (0,-1.55) {$\phi_\ell^{\familySign}=\familySign z_d+\ell\pi/2$};
+   \end{scope}
+  }
+ \end{tikzpicture}
+ \caption{For~$p>2$ the four generators~$N_\ell^\pm$ form a square, shown at~$z_d=\pi/6$. The arrows follow increasing~$z_d$. Both squares have mean zero and the same second moments, giving equal averages of the conjugated twist. The opposite senses of rotation give mean angular velocities~$+(1-\cos\theta)J$ and~$-(1-\cos\theta)J$ in direction~$d$. For~$p=2$ all generators equal~$J$.}
+ \label{fig:phase-averages}
+\end{figure}
 
 \begin{proof}
 Write~$\phi=\phi_\ell^\pm$, $N=N_\ell^\pm$ and~$g=e^{\theta N}$. For a unit plane generator~$N$, the operator~$\operatorname{ad}_N X=[N,X]$ satisfies~$\operatorname{ad}_N^3=-\operatorname{ad}_N$. Indeed, in a frame with~$N=J_{12}$ it sends~$J_{1j}$ to~$J_{2j}$ and~$J_{2j}$ to~$-J_{1j}$ for~$j>2$, and vanishes on the remaining basis elements. Exponentiating gives the first identity below. For the second, differentiating~$g=e^{\phi J}e^{\theta B_p}e^{-\phi J}$ gives~$(\partial_\mu g)g^T=N\,\partial_\mu\theta+(J-gJg^T)\partial_\mu\phi$. Conjugating~\eqref{eq:transverse-count} by~$e^{\phi J}$ gives~$[N,[J,N]]=\gamma_p J$. Thus
@@ -346,8 +376,12 @@ Write~$\phi=\phi_\ell^\pm$, $N=N_\ell^\pm$ and~$g=e^{\theta N}$. For a unit plan
  \end{aligned}
  \label{eq:angular-velocity}
 \end{equation}
-For~$p=2$ one has~$N=J$ for both signs. For~$p>2$ one has~$N=B_p\cos\phi+[J,B_p]\sin\phi$. In particular~$(\partial_\mu g)g^T\in\operatorname{span}\{J,B_p,[J,B_p]\}$. For either sign the four pairs~$(\cos\phi,\sin\phi)$ have mean zero and second-moment matrix~$\Id/2$. The first line of~\eqref{eq:angular-velocity} is quadratic in~$N$, so its two phase averages agree for every~$T$. In the second line the two means of~$N$ agree and both means of~$[J,N]$ vanish. Only the last term contributes to their difference, since~$\partial_\mu\phi_\ell^\pm=\pm\mathbf1_{\{\mu=d\}}$. This proves~\eqref{eq:axis-average}.
+For~$p=2$ one has~$N=J$ for both signs. For~$p>2$ one has~$N=B_p\cos\phi+[J,B_p]\sin\phi$, as shown in Figure~\ref{fig:phase-averages}. In particular~$(\partial_\mu g)g^T\in\operatorname{span}\{J,B_p,[J,B_p]\}$. For either sign the four pairs~$(\cos\phi,\sin\phi)$ have mean zero and second-moment matrix~$\Id/2$. The first line of~\eqref{eq:angular-velocity} is quadratic in~$N$, so its two phase averages agree for every~$T$, proving~\eqref{eq:phase-twist}. In the second line the two means of~$N$ agree and both means of~$[J,N]$ vanish. Only the last term contributes to their difference, since~$\partial_\mu\phi_\ell^\pm=\pm\mathbf1_{\{\mu=d\}}$. This proves~\eqref{eq:phase-velocity}.
 \end{proof}
+
+In the lattice application, an interior site~$x\in Q_S$ corresponds to~$z=x/S\in D$. Fix a nonzero~$\theta\in C_c^\infty(D)$ with~$\|\theta\|_\infty\le1/2$, the same in every dimension. Then~$g_\ell^\pm$ equals~$\Id$ near~$\partial D$ and extends by~$\Id$ to the boundary, preserving the outer pins.
+
+To compare the current~$j_{g\omega}(A)$ at rotated pins with the mean~$m=\E j_\omega(A)$ at the original pins, use~\eqref{eq:transform}. In the original cell variables the twist becomes~$g^TAg$, and the spatial variation of~$g$ contributes a term involving the cell Hessians~$H_c^\omega$. Replacing each~$H_c^\omega$ by~$h_R\Id$ gives the integral in~\eqref{eq:finite-rotation-response}. The left-hand side is the absolute difference between this approximation to~$j_{g\omega}(A)$ and~$m$.
 
 \begin{lemma}[Current response to the plane rotations]\label{lem:current-response}
 Take maximizing data as in~\eqref{eq:one-step-deficit} and choose~$d$ and the frame for~$A$ by Lemma~\ref{lem:twist-plane}. There is a constant~$K_\beta\ge1$ depending only on~$\beta$ and the fixed~$\theta$. For each~$p$ and all sufficiently large~$L$, with probability at least~$1/2$ all eight rotations~$g=g_\ell^\pm$ in~\eqref{eq:axis-rotations} simultaneously satisfy
@@ -377,7 +411,7 @@ There are only two choices of~$d$ and eight phases for each. Thus one~$M_\beta\g
 \end{equation}
 By Markov's inequality, \eqref{eq:one-step-deficit} and~\eqref{eq:rotation-event}, the probability that~$Y_{g\omega}>K_\beta\Delta$ is at most~$M_\beta K_\beta^{-1/2}$. This holds also for~$\Delta=0$, since then~$Y_\omega=0$ almost surely. The probability that~$d_\omega(g^T\partial g)>K_\beta$ is at most~$M_\beta/K_\beta$. Summing over the eight rotations at this fixed~$p$ gives total exceptional probability at most~$16M_\beta K_\beta^{-1/2}=1/2$.
 
-On the complementary event, $|j_{g\omega}(A)-m|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\partial g)\le K_\beta$ for every profile. Moreover, \eqref{eq:matrix-transform} and~$d_{g\omega}(A)\le K_\beta\Delta$ give~$d_\omega(g^TAg)\le K_\beta\Delta+C_{\beta,n,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c$ gives
+On the complementary event~$E_p$, $|j_{g\omega}(A)-m|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\partial g)\le K_\beta$ for every profile. Moreover, \eqref{eq:matrix-transform} and~$d_{g\omega}(A)\le K_\beta\Delta$ give~$d_\omega(g^TAg)\le K_\beta\Delta+C_{\beta,n,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c$ gives
 \begin{equation}
  \begin{aligned}
  \left|L^{-2}\sum_c(g_c^TAg_c)\cdot M_c\bigl(g_c^T\partial g(z_c)\bigr)\right|
@@ -386,29 +420,79 @@ On the complementary event, $|j_{g\omega}(A)-m|\le\sqrt{K_\beta\Delta}$ and~$d_\
  \end{aligned}
  \label{eq:mixed-deficit}
 \end{equation}
-Invariance of the trace under conjugation gives the pointwise identity
+To recover the integral, use invariance of the trace under conjugation,
+\begin{subequations}
 \begin{equation}
  (g^TAg)\cdot(g^T\partial g)=\sum_{\mu=1}^2(\partial_\mu g)g^T\cdot A_\mu
  =(\partial g)g^T\cdot A\,.
 \end{equation}
-The cell-centre Riemann sum for this scalar field has error~$O(L^{-1})$. Substituting~$H_c^\omega=h_R\Id-M_c$ in~\eqref{eq:transform} and using~$\sqrt{K_\beta}+K_\beta\le2K_\beta$ now gives~\eqref{eq:finite-rotation-response}.
+The cell-centre Riemann sum for this scalar field has error~$O(L^{-1})$. Thus~\eqref{eq:transform} with~$H_c^\omega=h_R\Id-M_c$ gives
+\begin{equation}
+ \begin{aligned}
+ &j_\omega(g^TAg)-m+h_R\int_D(\partial g)g^T\cdot A\,dz\\
+ &\qquad=j_{g\omega}(A)-m
+   +L^{-2}\sum_c(g_c^TAg_c)\cdot M_c\bigl(g_c^T\partial g(z_c)\bigr)
+   +O_{\beta,n,R}(L^{-1})\,.
+ \end{aligned}
+ \label{eq:rotated-current-decomposition}
+\end{equation}
+\end{subequations}
+On~$E_p$ the first difference on the right is bounded in absolute value by~$\sqrt{K_\beta\Delta}$. Applying~\eqref{eq:mixed-deficit} to the sum and using~$\sqrt{K_\beta}+K_\beta\le2K_\beta$ proves~\eqref{eq:finite-rotation-response}.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{lem:vanish}]
-Fix~$n\ge2$ and~$R$. For each sufficiently large~$L$, apply Lemma~\ref{lem:twist-plane} to the maximizing twist at side~$LR$. For each~$p$, apply Lemma~\ref{lem:current-response} to the two phase families of Lemma~\ref{lem:plane-rotations} in this frame. On their common event, average~\eqref{eq:finite-rotation-response} within each family and subtract. By linearity of~$j_\omega$ and the first identity in~\eqref{eq:axis-average}, the currents cancel. Pairing the second identity with~$A_d$ gives the factor~$2\gamma_p\alpha$. Both sides of the resulting bound are deterministic and the event has positive probability. Hence
+Fix~$n\ge2$, $R$ and a sufficiently large~$L$. Choose the frame for the maximizing twist~$A$ by Lemma~\ref{lem:twist-plane}. Fix~$2\le p\le n$ and write~$\varepsilon=\pm1$ for the sign of the rotations~$g_\ell^\varepsilon$ in Lemma~\ref{lem:plane-rotations}. By Lemma~\ref{lem:current-response}, there is an event~$E_p$ with~$\Prb(E_p)\ge1/2$ on which, simultaneously for~$\ell=0,1,2,3$ and both signs,
+\begin{subequations}
 \begin{equation}
+ \begin{aligned}
+ r_\ell^\varepsilon
+ &=j_\omega\bigl((g_\ell^\varepsilon)^T A g_\ell^\varepsilon\bigr)-m
+   +h_R\int_D(\partial g_\ell^\varepsilon)(g_\ell^\varepsilon)^T\cdot A\,dz\,,\\
+ |r_\ell^\varepsilon|&\le 2K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
+ \end{aligned}
+\end{equation}
+For~$\omega\in E_p$, linearity of~$j_\omega$, identity~\eqref{eq:phase-twist} with~$T=A$, and~$\sum_{\ell,\varepsilon}\varepsilon=0$ give the first line below. The second follows from~\eqref{eq:phase-velocity}.
+\begin{equation}
+ \begin{aligned}
+ \frac14\sum_{\ell,\varepsilon}\varepsilon r_\ell^\varepsilon
+ &=j_\omega\!\left(\underbrace{\frac14\sum_{\ell,\varepsilon}
+      \varepsilon(g_\ell^\varepsilon)^T A g_\ell^\varepsilon}_{=\,0\ \text{by }\eqref{eq:phase-twist}}\right)
+   +h_R\int_D\frac14\sum_{\ell,\varepsilon}
+      \varepsilon(\partial g_\ell^\varepsilon)(g_\ell^\varepsilon)^T\cdot A\,dz\\
+ &=2h_R\gamma_p(J\cdot A_d)\int_D(1-\cos\theta)\,dz\,.
+ \end{aligned}
+\end{equation}
+Hence, with~$\alpha=J\cdot A_d$,
+\begin{equation}
+ \begin{aligned}
  2h_R\alpha\gamma_p\int_D(1-\cos\theta)\,dz
- \le 4K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
+ &\le\frac14\sum_{\ell,\varepsilon}|r_\ell^\varepsilon|
+ \le 4K_\beta\sqrt{\Delta}+2C_{\beta,n,R}L^{-1/2}\,.
+ \end{aligned}
  \label{eq:finite-stiffness-gain}
 \end{equation}
-With~$K_\beta$ from~\eqref{eq:rotation-threshold}, define
-\begin{equation}
+\end{subequations}
+The two ends of~\eqref{eq:finite-stiffness-gain} are deterministic, so~$\Prb(E_p)>0$ suffices for each~$p$. With~$K_\beta$ from~\eqref{eq:rotation-threshold}, set
+\begin{subequations}
+\begin{equation}\label{eq:gain-constant}
  I_\theta=\int_D(1-\cos\theta)\,dz\,,\qquad
  a_\beta=\frac{I_\theta^2}{32K_\beta^2}\,,\qquad
  c_{\beta,n}=\frac{a_\beta}{k(n-1)}\sum_{p=2}^n |[J,B_p]|^2\,.
- \label{eq:gain-constant}
 \end{equation}
-The integrand is positive wherever~$\theta\ne0$, since~$|\theta|\le1/2$. Thus~$I_\theta>0$, and~$1\le K_\beta<\infty$ gives~$a_\beta>0$ independently of~$n,R$. If~$h_R>0$, enlarge~$L_0(\beta,n,R)$ so the error in~\eqref{eq:finite-stiffness-gain} is at most~$h_R I_\theta/\sqrt{2k}$. For~$\gamma_p=1$, \eqref{eq:plane-coefficient} now gives~$h_R I_\theta/\sqrt{2k}\le4K_\beta\sqrt{\Delta}$. Squaring and using~$\Delta\ge0$ for~$\gamma_p=0$ gives~$\Delta\ge(a_\beta/k)\gamma_p h_R^2$ for every~$p$. This also holds when~$h_R=0$. Summing over~$p=2,\ldots,n$ counts the same drop~$\Delta$ exactly~$n-1$ times on the left and~$n-2$ nonzero brackets on the right, giving~\eqref{eq:scale-decrease}. Any single nonzero bracket gives the stronger coefficient~$a_\beta/k$. For~$n=2$ every~$\gamma_p$ is zero and~\eqref{eq:block-bound} gives the recursion for every~$L\ge1$.
+Since~$\theta$ is nonzero and~$|\theta|\le1/2$, one has~$I_\theta>0$ and hence~$a_\beta>0$ independently of~$n,R$. For~$h_R>0$, choose~$L_0$ so that~$2C_{\beta,n,R}L^{-1/2}\le h_R I_\theta/\sqrt{2k}$ for~$L\ge L_0$. By~\eqref{eq:plane-coefficient} and~\eqref{eq:finite-stiffness-gain},
+\begin{equation}
+ \gamma_p=1 \quad\Longrightarrow\quad
+ 4K_\beta\sqrt{\Delta}\ge \frac{h_R I_\theta}{\sqrt{2k}}
+ \quad\Longrightarrow\quad \Delta\ge\frac{a_\beta}{k}h_R^2\,.
+\end{equation}
+Since~$\Delta\ge0$ by~\eqref{eq:block-bound}, the bound~$\Delta\ge (a_\beta/k)\gamma_p h_R^2$ also holds if~$h_R=0$ or~$\gamma_p=0$. Thus
+\begin{equation}
+ \Delta=\frac1{n-1}\sum_{p=2}^n\Delta
+ \ge\frac{a_\beta h_R^2}{k(n-1)}\sum_{p=2}^n\gamma_p
+ =c_{\beta,n}h_R^2\,.
+\end{equation}
+\end{subequations}
+By~\eqref{eq:transverse-count} this is~\eqref{eq:scale-decrease}. A single nonzero bracket gives the stronger coefficient~$a_\beta/k$. For~$n=2$ all~$\gamma_p=0$, and~\eqref{eq:block-bound} applies for every~$L\ge1$.
 
 Starting from~$R_0=R$, choose~$R_{j+1}=2^{m_j}R_j$ with~$m_j\ge1$ and~$2^{m_j}\ge L_0(\beta,n,R_j)$. The sequence~$h_{R_j}$ decreases to a limit~$h\ge0$, and~\eqref{eq:scale-decrease} gives~$c_{\beta,n}h^2=0$. By~\eqref{eq:block-bound} the full sequence~$h_{2^jR}$ is nonincreasing and contains this subsequence. Hence
 \begin{equation}
@@ -429,7 +513,7 @@ Choose~$d$ and the frame by applying Lemma~\ref{lem:twist-plane} to the limiting
  j_\omega(g^TA_jg)-m_j=-h_*\int_D (\partial g)g^T\cdot A\,dz+o_{\Prb}(1)\,.
  \label{eq:limit}
 \end{equation}
-At each~$p$ the first identity in~\eqref{eq:axis-average} applies to~$A_j$, so the currents cancel for every~$j$. Subtract the two phase averages in~\eqref{eq:limit} and sum over~$p$. By~\eqref{eq:transverse-count} and~\eqref{eq:axis-average},
+For each~$p$, the signed average~$\frac14\sum_{\ell,\varepsilon}\varepsilon\,j_\omega((g_\ell^\varepsilon)^T A_j g_\ell^\varepsilon)$ vanishes by~\eqref{eq:phase-twist} with~$T=A_j$. Equations~\eqref{eq:limit}, \eqref{eq:phase-velocity} and~\eqref{eq:transverse-count} therefore give
 \begin{equation}
  2h_*\alpha I_\theta\sum_{p=2}^n\gamma_p=2(n-2)h_*\alpha I_\theta=0\,.
  \label{eq:stiffness-cancellation}
