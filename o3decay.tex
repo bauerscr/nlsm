@@ -2,6 +2,7 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{tikz,float}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -13,7 +14,8 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \newcommand{\sphere}{\mathbb S}
-\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\so}{\mathfrak{so}}
 \newcommand{\Id}{\mathrm{Id}}
 
 \title{Exponential spin decay in the planar $O(n)$ model}
@@ -46,47 +48,53 @@ The same estimate holds in every subsequential free-boundary limit.
 % This gives the mass bound in~\eqref{eq:mass-rate}, proportional to~$1/s(\beta)$. Conditioning on the last~$n-3$ spin coordinates gives the same rate for every~$n\ge3$.
 
 
-Fix the boundary spins~$\tau$ of~$Q=Q_S=\{0,\ldots,S\}^2$, with~$q_x\in\sphere^2$. Let~$E(Q)$ be its edge set, with each edge~$e=x\to y$ oriented in the positive coordinate direction~$\mu(e)\in\{1,2\}$. Set~$w_e=b_e/2$ on edges tangent to the boundary and~$w_e=b_e$ elsewhere.
+Fix~$n\ge2$ and the boundary spins~$\tau$ of~$Q=Q_S=\{0,\ldots,S\}^2$, with~$q_x\in\sphere^{n-1}$. Let~$E(Q)$ be its nearest-neighbour edges, each oriented in the positive coordinate direction~$\mu(e)\in\{1,2\}$. Set~$w_e=b_e/2$ on edges tangent to the boundary and~$w_e=b_e$ elsewhere.
 
-Write~$[a]v=a\times v$. Rotating~$q_y$ by~$\exp([a])$ gives the bond energy per unit weight
+On~$\so(n)$ use the Lie bracket~$[X,Y]=XY-YX$ and the inner product~$X\cdot Y=\tfrac12\operatorname{tr}(X^TY)$. In any orthonormal frame~$(e_i)$ put~$J_{ij}=e_je_i^T-e_ie_j^T$. The matrices~$J_{ij}$ with~$i<j$ form an orthonormal basis. The bond energy per unit weight under a rotation~$\exp(X)$ is
 \begin{equation}
- v_e(a)=-q_x\cdot\exp([a])q_y\,.
+ v_e(X)=-q_x^T\exp(X)q_y\qquad(e=x\to y)\,.
  \label{eq:bond-energy}
 \end{equation}
-A twist~$T=(T_e)_{e\in E(Q)}$ assigns an arbitrary vector in~$\R^3$ to each edge. On~$e=x\to y$ it rotates~$q_y$ by~$\exp([T_e]/S)$, giving the action~$V_T=\sum_e w_e v_e(T_e/S)$. Set~$V=V_0$. With~$\nu$ the normalized area measure on~$\sphere^2$, the renormalized potential on the edge space~$(\R^3)^{E(Q)}$ is
+A twist~$T=(T_e)_{e\in E(Q)}$ assigns an arbitrary matrix~$T_e\in\so(n)$ to each edge. Rotating~$q_y$ by~$\exp(T_e/S)$ gives the action~$V_T=\sum_e w_e v_e(T_e/S)$. Set~$V=V_0$. With~$\nu$ the normalized area measure on~$\sphere^{n-1}$, the renormalized potential on the edge space~$\so(n)^{E(Q)}$ is
 \begin{equation}
  F_Q^\tau(T)=-\log Z_Q^\tau(T)
  =-\log\int e^{-V_T}\prod_{x\in Q\setminus\partial Q}d\nu(q_x)\,.
  \label{eq:renormalized-potential}
 \end{equation}
-The Hessian~$\mathcal H_Q=D^2F_Q^\tau(0)$ is a bilinear form on~$(\R^3)^{E(Q)}$. A constant twist~$A\in(\R^3)^2$ assigns~$A_e=A_{\mu(e)}$ to each edge. Let~$H_Q$ be the matrix of~$\mathcal H_Q$ restricted to constant twists, with the inner product~$A\cdot B=\sum_{\mu=1}^2A_\mu\cdot B_\mu$. For an integer~$R\ge1$, define the spin stiffness by
+The Hessian~$\mathcal H_Q=D^2F_Q^\tau(0)$ is a bilinear form on~$\so(n)^{E(Q)}$. A constant twist~$A=(A_1,A_2)\in\so(n)^2$ assigns~$A_e=A_{\mu(e)}$ to each edge. Let~$H_Q$ be the matrix of~$\mathcal H_Q$ restricted to constant twists, with inner product~$A\cdot B=\sum_{\mu=1}^2A_\mu\cdot B_\mu$. For an integer~$R\ge1$, define the spin stiffness by
 \begin{equation}
- h_R=\sup_{\substack{\text{pins on }\partial Q_R\\0\le b_e\le\beta}}\lambda_{\max}(H_{Q_R})\,.
+ h_R^{(n)}=\sup_{\substack{\text{pins on }\partial Q_R\\0\le b_e\le\beta}}\lambda_{\max}(H_{Q_R})\,.
  \label{eq:stiffness}
 \end{equation}
 
 \begin{proposition}\label{lem:vanish}
-Fix~$0\le\beta<\infty$. There is a constant~$c_\beta>0$, given in~\eqref{eq:gain-constant}, such that for every integer~$R\ge1$ there is an integer~$L_0(\beta,R)\ge2$ for which
+Fix~$0\le\beta<\infty$. There is a constant~$a_\beta>0$, given in~\eqref{eq:gain-constant}, such that for all integers~$n\ge2$ and~$R\ge1$ there is an integer~$L_0(\beta,n,R)$ for which all integers~$L\ge L_0(\beta,n,R)$ satisfy
 \begin{equation}
- 0\le h_R\le\beta\,,\qquad h_{LR}\le h_R-c_\beta h_R^2
- \quad\text{for all integers } L\ge L_0(\beta,R)\,.
+ \begin{gathered}
+ 0\le h_R^{(n)}\le\beta,\qquad
+ h_{LR}^{(n)}\le h_R^{(n)}-c_{\beta,n}\bigl(h_R^{(n)}\bigr)^2,\\
+ c_{\beta,n}=\frac{a_\beta}{\lfloor n/2\rfloor}\,\frac{n-2}{n-1}\,.
+ \end{gathered}
  \label{eq:scale-decrease}
 \end{equation}
-In particular,
+For~$n=2$ one may take~$L_0=1$. For every~$n\ge2$ the recursion implies
 \begin{equation}
- \inf_{R\ge1}h_R=0\,.
+ (n-2)\inf_{R\ge1}h_R^{(n)}=0\,.
  \label{eq:step}
 \end{equation}
+In particular the stiffness has infimum zero for~$n>2$. In that case one may also take~$c_{\beta,n}=a_\beta/\lfloor n/2\rfloor$ in the recursion.
 \end{proposition}
+
+For~$\beta>0$, every coefficient valid at all scales in~\eqref{eq:scale-decrease} satisfies~$c_{\beta,n}\le1/\beta$. Indeed, $h_1^{(n)}=\beta$ by~\eqref{eq:stiffness-range}, so taking~$R=1$ gives~$0\le h_L^{(n)}\le\beta-c_{\beta,n}\beta^2$. This rules out~$c_{\beta,n}=a_\beta(n-2)$ with~$a_\beta>0$ independent of~$n$.
 
 \section{Proof of Proposition~\ref{lem:vanish}: Renormalization of the stiffness}
 
-Lemma~\ref{lem:hessian} gives the first bound in Proposition~\ref{lem:vanish}. The scale decrease uses the current bound of Lemma~\ref{lem:compact}, the change of measure in Lemma~\ref{lem:rotation-event} and the rotation identities of Lemma~\ref{lem:transform}.
+Fix~$n\ge2$ and write~$h_R=h_R^{(n)}$ throughout this section. Lemma~\ref{lem:hessian} bounds~$h_R$ and the block identity~\eqref{eq:split} gives monotonicity. Lemma~\ref{lem:twist-plane} selects a rotation plane, and Lemma~\ref{lem:transverse-brackets} counts its~$n-2$ nonzero transverse brackets. For the rotations of Lemma~\ref{lem:plane-rotations}, Lemma~\ref{lem:current-response} uses Lemmas~\ref{lem:compact}--\ref{lem:transform} to estimate the change in current.
 
 Fix the bond strengths~$b$ and set~$q_x=\tau_x$ on~$\partial Q$. At~$T=0$, the law~$\Prb$ of the interior spins has density~$e^{-V(q)}/Z_Q^\tau(0)$ relative to~$\prod_{x\in Q\setminus\partial Q}d\nu(q_x)$. For a bounded observable~$f$, write~$\E[f]=\int f(q)\,d\Prb(q)$. Variances and covariances are taken under the same law.
 
 \begin{lemma}\label{lem:hessian}
-Let~$Q=Q_S$ with integer~$S\ge1$, arbitrary boundary pins and~$0\le b_e\le\beta$. For all edge fields~$U,W\in(\R^3)^{E(Q)}$, the Hessian of the renormalized potential at zero twist is
+Let~$Q=Q_S$ with integer~$S\ge1$, arbitrary boundary pins and~$0\le b_e\le\beta$. For all edge fields~$U,W\in\so(n)^{E(Q)}$, the Hessian of the renormalized potential at zero twist is
 \begin{equation}
  \mathcal H_Q(U,W)=D^2F_Q^\tau(0)[U,W]
  =S^{-2}\E\sum_e w_e U_e\cdot K_eW_e-\Cov(X_Q(U),X_Q(W))\,.
@@ -94,102 +102,137 @@ Let~$Q=Q_S$ with integer~$S\ge1$, arbitrary boundary pins and~$0\le b_e\le\beta$
 \end{equation}
 Here the bond derivatives and the current are
 \begin{align}
- s_e&=\nabla v_e(0)=q_x\times q_y\,,\\
- K_e&=\nabla^2v_e(0)=(q_x\cdot q_y)\Id-\tfrac12(q_xq_y^T+q_yq_x^T)\,,\\
+ s_e&=\nabla v_e(0)=q_yq_x^T-q_xq_y^T\,,\label{eq:bond-current-matrix}\\
+ X\cdot K_eY&=D^2v_e(0)[X,Y]=-\tfrac12 q_x^T(XY+YX)q_y\qquad(X,Y\in\so(n))\,,\label{eq:bond-second-matrix}\\
  X_Q(U)&=\left.\frac{d}{dt}V_{tU}\right|_{t=0}
  =S^{-1}\sum_e w_e s_e\cdot U_e\,. \label{eq:current}
 \end{align}
 With~$\|U\|_\infty=\max_{e\in E(Q)}|U_e|$, the stiffness and the Hessian satisfy
 \begin{align}
- 0&\le h_S\le\beta\,, \label{eq:stiffness-range}\\
+ 0&\le h_S\le h_1=\beta\,, \label{eq:stiffness-range}\\
  |\mathcal H_Q(U,W)|&\le (2\beta+4\beta^2S^2)\|U\|_\infty\|W\|_\infty\,. \label{eq:hessian-bound}
 \end{align}
 \end{lemma}
 
 \begin{proof}
-Differentiating~\eqref{eq:renormalized-potential} twice gives~\eqref{eq:hessian}. The mean second variation comes from differentiating the current, and the negative covariance from differentiating the Gibbs density. Expanding~$\exp([a])$ to second order gives the bond derivatives since~$-q_x\cdot[a]q_y=a\cdot(q_x\times q_y)$ and~$[a]^2=aa^T-|a|^2\Id$. Summing the first variations gives~\eqref{eq:current}.
+Differentiating~\eqref{eq:renormalized-potential} twice gives~\eqref{eq:hessian}. The mean second variation comes from differentiating the current, and the negative covariance from differentiating the Gibbs density. Expanding~$\exp(tX+sY)$ to second order gives~\eqref{eq:bond-current-matrix} and~\eqref{eq:bond-second-matrix}, since~$s_e\cdot X=-q_x^TXq_y$. Summing the first variations gives~\eqref{eq:current}.
 
-For unit~$a$, $a\cdot K_ea$ is the scalar product of the projections of~$q_x,q_y$ onto~$a^\perp$, so~$\|K_e\|\le1$. The weights sum to at most~$\beta S^2$ in each coordinate direction. For a constant twist~$A$, dropping the variance in~\eqref{eq:hessian} gives~$\mathcal H_Q(A,A)\le\beta|A|^2$. Taking all couplings zero gives~$H_Q=0$, proving~\eqref{eq:stiffness-range}. For arbitrary~$U$, $|s_e|\le1$ gives~$|X_Q(U)|\le2\beta S\|U\|_\infty$. Cauchy--Schwarz for the covariance in~\eqref{eq:hessian} now yields~\eqref{eq:hessian-bound}.
+The singular values of a real skew matrix occur in equal pairs apart from zeros, so~$\|X\|_{\mathrm{op}}\le|X|$. Thus~\eqref{eq:bond-second-matrix} gives~$\|K_e\|\le1$. The weights sum to at most~$\beta S^2$ in each coordinate direction. Dropping the variance in~\eqref{eq:hessian} gives~$\mathcal H_Q(A,A)\le\beta|A|^2$ for constant~$A$. Taking all couplings zero gives~$h_S\ge0$. On~$Q_1$ pin all four spins to~$e_1$, take~$b_e=\beta$ and twist by~$A=(J_{12},0)$. Each of the two horizontal bonds has weight~$\beta/2$, so~$F_{Q_1}^\tau(tA)-F_{Q_1}^\tau(0)=\beta(1-\cos t)$. Its second derivative at zero is~$\beta$, proving~\eqref{eq:stiffness-range}.
+
+For arbitrary~$U$, the identity~$|s_e|^2=1-(q_x\cdot q_y)^2$ gives~$|X_Q(U)|\le2\beta S\|U\|_\infty$. Cauchy--Schwarz in~\eqref{eq:hessian} now yields~\eqref{eq:hessian-bound}.
 \end{proof}
 
-For a fixed-axis twist whose bond angles are differences of site angles, rotating the spins by those site angles transfers the twist to the boundary pins.
-For tests on the rescaled unit square~$D=(0,1)^2$, we identify a smooth field~$U=(U_1,U_2)$ on~$\overline D$ with its edge values~$U_e=U_{\mu(e)}((x+y)/(2S))$ at the midpoints of the edges~$e=x\to y$.
+For tests on~$D=(0,1)^2$ sample~$U_e=U_{\mu(e)}((x+y)/(2S))$ at the midpoint of~$e=x\to y$. Write~$[\so(n),\so(n)]$ for the linear span of Lie brackets in~$\so(n)$.
 
 \begin{lemma}[Second moment of the current]\label{lem:compact}
-For every~$U\in C^\infty_c(D;(\R^3)^2)$ there is a constant~$C_{\beta,U}<\infty$ such that, uniformly in~$S$, the boundary pins and the strengths~$0\le b_e\le\beta$,
+Let~$U\in C_c^\infty(D;\so(n)^2)$. Suppose that for some~$F\in C_c^\infty(D;\so(n))$ both components of~$U-\nabla F$ take values in~$[\so(n),\so(n)]$. Uniformly in~$S$, the boundary pins and~$0\le b_e\le\beta$,
 \begin{equation}
  \E\bigl[X_Q(U)^2\bigr]\le C_{\beta,U}\,.
  \label{eq:current-moment}
 \end{equation}
+The hypothesis includes every compactly supported smooth test for~$n>2$ and every compactly supported gradient for~$n=2$.
 \end{lemma}
 
 \begin{lemma}[Change of measure under rotations]\label{lem:rotation-event}
-For a smooth map~$g:\overline D\to\SO$, set~$(gq)_x=g(x/S)q_x$. With the Euclidean operator norm on matrices, suppose that for some~$\eta>0$,
+Let~$g:\overline D\to\SO(n)$ be smooth and put~$(gq)_x=g(x/S)q_x$. Suppose that for some~$\eta>0$,
 \begin{equation}
  g(z)=\Id\quad\text{if }\operatorname{dist}(z,\partial D)<\eta\,,\qquad
  \max_{z\in\overline D}\|g(z)-\Id\|_{\mathrm{op}}\le\tfrac12\,.
  \label{eq:rotation-neighborhood}
 \end{equation}
-Then there is a constant~$C_{\beta,g}<\infty$, uniform in~$S$, the boundary pins and the strengths~$0\le b_e\le\beta$, such that for every event~$E$,
+For every event~$E$, uniformly in~$S$, the boundary pins and~$0\le b_e\le\beta$,
 \begin{equation}
- \Prb(gq\in E)\le C_{\beta,g}\Prb(q\in E)^{1/8}\,.
+ \Prb(gq\in E)\le C_{\beta,g}\Prb(q\in E)^{1/2}\,.
  \label{eq:rotation-event}
 \end{equation}
 \end{lemma}
 
-Both proofs use a change of variables about one fixed axis. For a unit vector~$a$ and~$f\in C^\infty_c(D)$ write~$f_x=f(x/S)$, $q_x^{tf}=\exp(tf_x[a])q_x$, and~$D_fV=\partial_t V(q^{tf})|_{t=0}$. Set~$E(f)=\sum_e(f_y-f_x)^2$. The~$2S(S+1)$ edges have rescaled length~$1/S$, so~$E(f)\le4\|\nabla f\|_\infty^2$. Differentiation along the rotation gives
+Both estimates start with a single generator~$B\in\so(n)$ of norm one. For~$f\in C_c^\infty(D)$ write~$f_x=f(x/S)$, $q_x^{tf}=\exp(tf_xB)q_x$ and~$D_fV=\partial_t V(q^{tf})|_{t=0}$. Set~$E(f)=\sum_e(f_y-f_x)^2\le4\|\nabla f\|_\infty^2$. The relative rotation on~$e$ is~$\exp(t(f_y-f_x)B)$. Since~$\|B\|_{\mathrm{op}}\le1$,
 \begin{align}
- D_fV&=\sum_e w_e(a\cdot s_e)(f_y-f_x)\,, \label{eq:angle-derivative}\\
- |D_f^2V|&\le\beta E(f)\,.
+ D_fV&=\sum_e w_e(B\cdot s_e)(f_y-f_x)\,, \label{eq:angle-derivative}\\
+ \left|\partial_t^2 V(q^{tf})\right|&\le\beta E(f)\,.
 \end{align}
 Taylor's inequality for~$V(q^{-tf})$ and invariance of product area give
 \begin{equation}
  \E e^{tD_fV}\le e^{\beta t^2E(f)/2}\,.
  \label{eq:score}
 \end{equation}
-The law of~$q^f$ has density~$L_f(q)=e^{V(q)-V(q^{-f})}$ relative to~$\Prb$. Changing variables by~$q\mapsto q^f$, then using the second derivative bound and~\eqref{eq:score}, gives
+The density of~$q^f$ relative to~$\Prb$ is~$L_f(q)=e^{V(q)-V(q^{-f})}$. Changing variables by~$q\mapsto q^f$ and applying~\eqref{eq:score} with~$t=p-1$ gives, for~$p>1$,
 \begin{equation}
- \E L_f^2=\E e^{V(q^f)-V(q)}
- \le e^{\beta E(f)/2}\E e^{D_fV}\le e^{\beta E(f)}\,.
+ \E L_f^p=\E e^{(p-1)(V(q^f)-V(q))}
+ \le e^{\beta(p-1)E(f)/2}\E e^{(p-1)D_fV}
+ \le e^{\beta p(p-1)E(f)/2}\,.
  \label{eq:axis-density}
 \end{equation}
 
 \begin{proof}[Proof of Lemma~\ref{lem:rotation-event}]
-For one fixed axis, Cauchy--Schwarz and~\eqref{eq:axis-density} give
+For one generator, H\"older's inequality and~\eqref{eq:axis-density} give
 \begin{equation}
- \Prb(q^f\in E)=\E[L_f\mathbf1_E]
- \le e^{\beta E(f)/2}\Prb(q\in E)^{1/2}\,. \label{eq:one-axis-event}
+ \Prb(q^f\in E)\le e^{\beta(p-1)E(f)/2}\Prb(q\in E)^{1-1/p}\,. \label{eq:one-axis-event}
 \end{equation}
-
-Write~$R_i(t)=\exp(t[e_i])$ for rotation about the $i$th coordinate axis. By~\eqref{eq:rotation-neighborhood}, $g_{11},g_{33}\ge1/2$ and~$|g_{31}|\le1/2$. Define the angles pointwise by
+To factor~$g$, fix an order on the pairs~$i<j$. The differential at zero of~$(t_{ij})\mapsto\prod_{i<j}\exp(t_{ij}J_{ij})$ sends the coordinate vectors to the basis~$(J_{ij})$. It has a smooth local inverse at~$\Id$. By~\eqref{eq:rotation-neighborhood} the logarithm series converges for~$g$ and gives a smooth~$\log g$ that vanishes near~$\partial D$. It is skew-symmetric since~$(\log g)^T=\log(g^{-1})=-\log g$. Choose an integer~$s$ so large that~$\exp((\log g)/s)$ lies in this chart on~$\overline D$. The inverse gives smooth compactly supported angles~$f_{ij}$ with
 \begin{equation}
- f_1=\arctan\frac{g_{32}}{g_{33}}\,,\qquad
- f_2=-\arcsin g_{31}\,,\qquad
- f_3=\arctan\frac{g_{21}}{g_{11}}\,.
+ \exp((\log g)/s)=\prod_{i<j}\exp(f_{ij}J_{ij})\,,\qquad
+ g=\left(\prod_{i<j}\exp(f_{ij}J_{ij})\right)^s\,.
  \label{eq:axis-angles}
 \end{equation}
-The principal branches give smooth angles that vanish wherever~$g=\Id$. Put~$G_i=R_i(f_i)$. The first column of~$g$ is~$G_3G_2e_1$, so~$G_2^{-1}G_3^{-1}g=R_1(t)$ for some angle~$t$ at each point. The last two entries in the last row of~$G_3G_2R_1(t)$ are~$\cos f_2\,(\sin t,\cos t)$. Thus~$R_1(t)=G_1$ and~$g=G_3G_2G_1$.
-
-Set~$C_i=\exp(2\beta\|\nabla f_i\|_\infty^2)$. Apply~\eqref{eq:one-axis-event} to the events~$(G_3G_2)^{-1}E$, $G_3^{-1}E$ and~$E$, in that order. This gives
+For any such factorization into~$m$ plane rotations with angles~$f_1,\ldots,f_m$, apply~\eqref{eq:one-axis-event} successively to the inverse images of~$E$ under the remaining factors. Take~$p=2m$, so that~$(1-1/p)^m\ge1-m/p=1/2$. This gives
 \begin{equation}
- \begin{aligned}
- \Prb(gq\in E)&=\Prb(G_3G_2G_1q\in E)\le C_1\Prb(G_3G_2q\in E)^{1/2}\\
- &\le C_1 C_2^{1/2}\Prb(G_3q\in E)^{1/4}\\
- &\le C_1 C_2^{1/2}C_3^{1/4}\Prb(q\in E)^{1/8}\,.
- \end{aligned}\qedhere
+ \Prb(gq\in E)\le
+ \exp\!\left(\frac{\beta(2m-1)}2\sum_{j=1}^m E(f_j)\right)\Prb(q\in E)^{1/2}\,.
+ \label{eq:factor-event}
 \end{equation}
+For a fixed list of angles this bound is independent of the ambient dimension.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:compact}]
-By linearity it suffices to consider a field with sole nonzero component~$U_\mu=h(a\times b)$, where~$h\in C_c^\infty(D)$ and~$a,b$ are orthonormal. The direction~$a\times b$ is generated by the commutator~$[a][b]-[b][a]=[a\times b]$. Choose~$\chi\in C^\infty_c(D)$ equal to~$z_\mu$ near~$\operatorname{supp}h$. Let~$Y=D_\chi V$ for rotations about~$b$. For rotations about~$a$ with angle~$f=\arcsin(h/N)$, where~$N>2\|h\|_\infty+1$, one has
+For a gradient component~$B\nabla f$, midpoint sampling gives~$X_Q(B\nabla f)=D_fV+O_{\beta,f}(S^{-1})$ since~$f_y-f_x=S^{-1}\partial_{\mu(e)}f((x+y)/(2S))+O_f(S^{-3})$. Equation~\eqref{eq:score} bounds its second moment. Expanding~$F$ in the basis~$(J_{ij})$ deals with~$\nabla F$.
+
+For distinct~$i,j,k$, put~$B=J_{ik}$ and~$C=J_{jk}$. Matrix multiplication gives~$[B,C]=J_{ij}$ and~$[B,[B,C]]=-C$. Thus every basis element is a bracket when a third index exists, while~$[\so(2),\so(2)]=0$. It suffices to bound a field with sole nonzero component~$U_\mu=h[B,C]$. Choose~$\chi\in C_c^\infty(D)$ equal to~$z_\mu$ near~$\operatorname{supp}h$, and let~$Y=D_\chi V$ for the generator~$C$. Rotate about~$B$ with angle~$f=\arcsin(h/N)$, where~$N>2\|h\|_\infty+1$. Then
 \begin{equation}
  Y(q^{-f})-Y(q^f)=2X_Q(U)/N+O_{\beta,f,\chi}(1)\,.
  \label{eq:transverse-current}
 \end{equation}
-Indeed the midpoint rotations give~$2\sin(f)(a\times b)\cdot s_e$ up to~$O(S^{-1})$ per bond, weighted by~$w_e(\chi_y-\chi_x)=O(S^{-1})$. On~$\operatorname{supp}h$, $\chi_y-\chi_x=\mathbf1_{\{\mu(e)=\mu\}}/S$ for large~$S$. By~\eqref{eq:score} applied to~$\chi$ about~$b$, $\|Y\|_4$ is uniformly bounded. Cauchy--Schwarz gives~$\E|Y(q^{\pm f})|^2=\E[L_{\pm f}Y^2]\le\|L_{\pm f}\|_2\|Y\|_4^2$. The density bound~\eqref{eq:axis-density} and~\eqref{eq:transverse-current} now give~\eqref{eq:current-moment}. For bounded~$S$ use~$|X_Q(U)|\le2\beta S\|U\|_\infty$.
+Indeed, for the midpoint angle~$t$ the difference of the conjugated generators is~$e^{tB}Ce^{-tB}-e^{-tB}Ce^{tB}=2\sin(t)[B,C]$. Replacing endpoint angles by~$t$ costs~$O_f(S^{-1})$ per bond before multiplication by~$w_e(\chi_y-\chi_x)=O_{\beta,\chi}(S^{-1})$. At midpoints in~$\operatorname{supp}h$ one has~$\chi_y-\chi_x=\mathbf1_{\{\mu(e)=\mu\}}/S$ for large~$S$. This proves~\eqref{eq:transverse-current}. By~\eqref{eq:score} the fourth moment of~$Y$ is bounded, and~$\E|Y(q^{\pm f})|^2\le\|L_{\pm f}\|_2\|Y\|_4^2$ is bounded by~\eqref{eq:axis-density}. For bounded~$S$ use~$|X_Q(U)|\le2\beta S\|U\|_\infty$. These bounds depend only on~$\beta$ and the scalar profiles for each basis component. Summing the components proves~\eqref{eq:current-moment}.
 \end{proof}
 
-Set~$S=LR$ and tile~$Q_S$ by squares~$c$ of side~$R$. Given their boundary spins~$\omega$, the interiors are independent, with cell expectations~$\E_c$ and stiffnesses~$H_c^\omega$. Write~$U_c=U(z_c)$ at the rescaled cell centre. With the original edge values and cell normalization~$R^{-1}$, the conditional current is
+Set~$S=LR$ and tile~$Q_S$ by~$L^2$ squares~$c$ of side~$R$. Write~$\omega=(q_x)_{x\in\bigcup_c\partial c}$ for the spins on the grid formed by the cell sides. A site in~$Q_S$ lies on this grid exactly when at least one of its coordinates is a multiple of~$R$ (Figure~\ref{fig:cell-grid}). On~$\partial Q_S$ these spins equal the prescribed pins~$\tau$. Conditional on~$\omega$, the spins in distinct cell interiors are independent, with cell expectations~$\E_c$ and stiffnesses~$H_c^\omega$.
+
+\begin{figure}[H]
+ \centering
+ \begin{tikzpicture}[x=3.8mm,y=3.8mm,font=\footnotesize,
+   outer spin/.style={rectangle,fill=black,inner sep=0pt,minimum size=3.4pt},
+   grid spin/.style={circle,fill=black,inner sep=0pt,minimum size=3.8pt},
+   interior spin/.style={circle,draw,fill=white,line width=.45pt,inner sep=0pt,minimum size=3pt}]
+  \fill[black!10] (0,3) rectangle (3,6);
+  \foreach \i in {1,2,4,5}
+   \draw[black!25,line width=.3pt] (\i,0)--(\i,6) (0,\i)--(6,\i);
+  \draw[line width=.6pt] (0,0) rectangle (6,6) (0,3)--(6,3) (3,0)--(3,6);
+  \foreach \i in {0,...,6} {
+   \node[outer spin] at (\i,0) {};
+   \node[outer spin] at (\i,6) {};
+  }
+  \foreach \i in {1,...,5} {
+   \node[outer spin] at (0,\i) {};
+   \node[outer spin] at (6,\i) {};
+  }
+  \foreach \i in {1,2,4,5} {
+   \node[grid spin] at (\i,3) {};
+   \node[grid spin] at (3,\i) {};
+   \foreach \j in {1,2,4,5}
+    \node[interior spin] at (\i,\j) {};
+  }
+  \node[grid spin] at (3,3) {};
+  \node at (1.5,4.5) {$c$};
+  \node[outer spin,label=right:{outer pin~$\tau_x$}] at (8,4.6) {};
+  \node[grid spin,label=right:{internal boundary spin~$\omega_x$}] at (8,3) {};
+  \node[interior spin,label=right:{cell-interior spin~$q_x$}] at (8,1.4) {};
+ \end{tikzpicture}
+ \caption{The grid for~$L=2$ and~$R=3$, with~$c$ shaded. Filled symbols mark the spins in~$\omega$.}
+ \label{fig:cell-grid}
+\end{figure}
+
+Write~$U_c=U(z_c)$ at the rescaled cell centre. With the original edge values and cell normalization~$R^{-1}$, the conditional current is
 \begin{equation}
  j_\omega(U)=\E[X_Q(U)\mid\omega]=L^{-1}\sum_c\E_c X_c(U)\,.
  \label{eq:conditional-current}
@@ -199,155 +242,214 @@ At twist~$tA$, integrating~$\exp[-\sum_c F_c^\omega(tA/L)]$ over the internal bo
  A\cdot(H_Q A)&=L^{-2}\sum_c\E\bigl[A\cdot(H_c^\omega A)\bigr]-\Var j_\omega(A)\,, \label{eq:split}\\
  h_{LR}&\le h_R\,. \label{eq:block-bound}
 \end{align}
-The variance in~\eqref{eq:split} is nonnegative for every twist direction. Taking the supremum gives~\eqref{eq:block-bound} also for the scalar angle twists of the planar~$O(2)$ model, whose rotation group~$\mathrm{SO}(2)$ is abelian.
+The variance in~\eqref{eq:split} is nonnegative in every twist direction, so~\eqref{eq:block-bound} holds for every~$n\ge2$ and every integer~$L\ge1$.
 
 \begin{lemma}\label{lem:transform}
-For smooth~$g:\overline D\to\SO$, define the angular velocity~$\Lambda_\mu(g)\in\R^3$ in the original spin coordinates by~$[\Lambda_\mu(g)]=(\partial_\mu g)g^T$. Write~$\Lambda(g)=(\Lambda_1(g),\Lambda_2(g))$ and~$g_c=g(z_c)$. For a constant twist~$A$,
+For smooth~$g:\overline D\to\SO(n)$ write~$\partial g=(\partial_1g,\partial_2g)$ and~$g_c=g(z_c)$. The angular velocity in direction~$\mu$ is~$(\partial_\mu g)g^T$ in the original spin coordinates and~$g^T\partial_\mu g$ in the moving frame. Both are skew-symmetric. Matrix multiplication on pairs acts componentwise. For a constant twist~$A$,
 \begin{align}
- j_{g\omega}(A)&=j_\omega(g^TA)+L^{-2}\sum_c (g_c^TA)\cdot H_c^\omega\bigl(g_c^T\Lambda(g)_c\bigr)+O(L^{-1})\,, \label{eq:transform}\\
- A\cdot(H_c^{g\omega} A)&=(g_c^TA)\cdot H_c^\omega(g_c^TA)+O(L^{-1})\,. \label{eq:matrix-transform}
+ j_{g\omega}(A)&=j_\omega(g^TAg)+L^{-2}\sum_c (g_c^TAg_c)\cdot H_c^\omega\bigl(g_c^T\partial g(z_c)\bigr)+O(L^{-1})\,, \label{eq:transform}\\
+ A\cdot(H_c^{g\omega} A)&=(g_c^TAg_c)\cdot H_c^\omega(g_c^TAg_c)+O(L^{-1})\,. \label{eq:matrix-transform}
 \end{align}
-For~$|A|\le1$ the error constants depend only on~$\beta,R$ and a bound on~$\|g\|_{C^2}$.
+For~$|A|\le1$ the error constants depend only on~$\beta,n,R$ and a bound on~$\|g\|_{C^2}$.
 \end{lemma}
-
-In the planar~$O(2)$ model, write~$g=\exp(fJ)$ for a rotation of angle~$f$ with generator~$J$. Since~$g^T(A_\mu J)g=A_\mu J$, the transformed twist in Lemma~\ref{lem:transform} is~$A$ and~$\Lambda_\mu(g)=\partial_\mu f$ in scalar coordinates. For~$f\in C_c^\infty(D)$, the fixed-axis estimate~\eqref{eq:one-axis-event} gives Lemma~\ref{lem:rotation-event} with exponent~$1/2$. For the gradient test~$\nabla f$, midpoint sampling changes the angle derivative~\eqref{eq:angle-derivative} by~$O_{\beta,f}(S^{-1})$, so~\eqref{eq:score} gives the current bound of Lemma~\ref{lem:compact}. Its proof for arbitrary test fields uses the nonzero commutator in~\eqref{eq:transverse-current}.
 
 \begin{proof}
 In the cell integral at pins~$g\omega$ substitute~$q_x\mapsto g(x/S)q_x$. Taylor expansion about the edge midpoint~$z_e$, with~$g_e=g(z_e)$, gives
 \begin{align}
- V_c(gq)-V_c(q)&=L^{-1}X_c(g^T\Lambda(g))+O(L^{-2})\,,\\
- g_e^Ts_e(gq)&=s_e+S^{-1}K_e g_e^T\Lambda(g)_e+O(S^{-2})\,,
+ V_c(gq)-V_c(q)&=L^{-1}X_c(g^T\partial g)+O(L^{-2})\,,\\
+ g_e^Ts_e(gq)g_e&=s_e+S^{-1}K_e\bigl(g_e^T\partial_{\mu(e)}g(z_e)\bigr)+O(S^{-2})\,.
 \end{align}
-since~$[g^T\Lambda_\mu(g)]=g^T\partial_\mu g$ and the endpoint increments in the frame~$g_e$ are~$\mp[g_e^T\Lambda(g)_e]/(2S)+O(S^{-2})$. At fixed~$R$ the normalized density changes by the factor~$1-L^{-1}(X_c(g^T\Lambda(g))-\E_cX_c(g^T\Lambda(g)))+O(L^{-2})$. Hence
+Indeed, in the frame~$g_e$ the rotations at~$x$ and~$y$ are~$\Id\mp g_e^T\partial_{\mu(e)}g(z_e)/(2S)+O(S^{-2})$, respectively. Pairing the second expansion with any skew matrix gives the symmetrized product in~\eqref{eq:bond-second-matrix}. At fixed~$R$ the normalized density changes by the factor~$1-L^{-1}(X_c(g^T\partial g)-\E_cX_c(g^T\partial g))+O(L^{-2})$. Hence
 \begin{equation}
- \E_{c,g\omega}X_c(A)=\E_c X_c(g^TA)+L^{-1}\mathcal H_c(g^TA,g^T\Lambda(g))+O(L^{-2})\,.
+ \E_{c,g\omega}X_c(A)=\E_c X_c(g^TAg)+L^{-1}\mathcal H_c(g^TAg,g^T\partial g)+O(L^{-2})\,.
 \end{equation}
-Replacing~$g^TA$ and~$g^T\Lambda(g)$ by their centre values in~$\mathcal H_c$ costs~$O(L^{-1})$ by~\eqref{eq:hessian-bound}. Summation in~\eqref{eq:conditional-current} gives~\eqref{eq:transform}. Replacing~$g$ by the rigid rotation~$g_c$ in~\eqref{eq:hessian} changes its bounded integrands and density by~$O(L^{-1})$, giving~\eqref{eq:matrix-transform}.
+Replacing~$g^TAg$ and~$g^T\partial g$ by their centre values in~$\mathcal H_c$ costs~$O(L^{-1})$ by~\eqref{eq:hessian-bound}. Summation in~\eqref{eq:conditional-current} gives~\eqref{eq:transform}. Replacing~$g$ by the rigid rotation~$g_c$ in~\eqref{eq:hessian} changes its bounded integrands and density by~$O(L^{-1})$, giving~\eqref{eq:matrix-transform}.
 \end{proof}
 
+For commuting rotations Lemmas~\ref{lem:hessian}, \ref{lem:rotation-event} and~\ref{lem:transform} apply directly, as does the gradient estimate in Lemma~\ref{lem:compact}. The extension from gradients to bracket-valued tests uses~\eqref{eq:transverse-current}.
+
 \paragraph{Idea of the proof of Proposition~\ref{lem:vanish}.}
-Write~$\Delta=h_R-h_{LR}$ and choose pins, strengths and a twist direction that attain~$h_{LR}$. The block identity~\eqref{eq:split} splits~$\Delta$ into two nonnegative terms. One is the variance of the conditional current. The other is the average amount by which the cell curvatures in the chosen direction fall short of~$h_R$. If the stiffness barely drops, the current is therefore concentrated about its mean and the cells have nearly the maximal curvature in that direction.
+For a twist direction that attains~$h_{LR}$, the block identity~\eqref{eq:split} writes the drop~$\Delta=h_R-h_{LR}$ as the variance of the conditional current plus the mean deficit in the cell curvatures. If~$\Delta$ is small, the current is concentrated about its mean and the cell curvatures in that direction are close to~$h_R$ on average.
 
-Rotate the cell boundaries in two ways. In one family the rotation axis turns clockwise as one crosses the square, and in the other it turns anticlockwise. Averaging over four starting axes gives the same rotated test direction for both families, so their current terms cancel. The angular velocity also contains a Lie bracket, which survives the average and changes sign when the sense of turning is reversed. This leaves a fixed positive multiple of~$h_R$. Lemmas~\ref{lem:compact}--\ref{lem:transform} bound it by a multiple of~$\sqrt{\Delta}$ up to an error tending to zero as~$L$ grows. This gives the quadratic decrease in~\eqref{eq:scale-decrease}.
+Lemma~\ref{lem:twist-plane} selects a plane on which one component of the twist rotates at its largest angular speed. In that frame the two families of Lemma~\ref{lem:plane-rotations} have the same averaged conjugated twist, so their currents cancel. The difference of their angular velocities measures a Lie bracket. The generator of the chosen plane commutes with itself, and each of the~$n-2$ transverse directions contributes one, the same count that appears in Polyakov's one-loop stiffness calculation~\cite{polyakov}. Lemma~\ref{lem:current-response} bounds the response to both families on a common event. Subtracting the two responses bounds the stiffness by a multiple of~$\sqrt{\Delta}$ whenever the bracket is nonzero.
 
-\begin{proof}[Proof of Proposition~\ref{lem:vanish}]
-Fix~$R$. For each~$L$, continuity on the compact set of pins, strengths and unit twist directions gives data attaining~$h_{LR}$. Denote the maximizing direction by~$A$. For a test field~$U$ define
-\begin{align}
- M_c&=h_R\Id-H_c^\omega\ge0\,,\\
- d_\omega(U)&=L^{-2}\sum_c U_c\cdot(M_c U_c)\,. \label{eq:cell-deficit}
-\end{align}
-Put~$\Delta=h_R-h_{LR}$ and~$m=\E j_\omega(A)$. The block identity~\eqref{eq:split} gives
+Fix~$n\ge2$ and integers~$R,L\ge1$. By compactness and continuity, choose pins, strengths and a unit twist~$A$ attaining~$h_{LR}$. To compute the drop~$\Delta=h_R-h_{LR}$ in~\eqref{eq:split}, compare each cell curvature with its upper bound at scale~$R$. For a cell with boundary spins~$\omega$, \eqref{eq:stiffness} gives~$B\cdot(H_c^\omega B)\le h_R|B|^2$ for every constant twist~$B$. The shortfall in direction~$B$ is~$B\cdot(M_c B)$, where
 \begin{equation}
- Y_\omega=(j_\omega(A)-m)^2+d_\omega(A)\,,\qquad \E Y_\omega=\Delta\,.
+ M_c=h_R\Id-H_c^\omega\ge0\,. \label{eq:cell-deficit-matrix}
+\end{equation}
+Under a boundary rotation the twist~$g_c^TAg_c$ in~\eqref{eq:transform} can vary from cell to cell. For a test field~$U$, we therefore evaluate the curvature deficit in the direction~$U_c=U(z_c)$ in each cell and average over the~$L^2$ cells, as in~\eqref{eq:split}. This gives
+\begin{equation}
+ d_\omega(U)=L^{-2}\sum_c U_c\cdot(M_c U_c)\,. \label{eq:cell-deficit}
+\end{equation}
+Set~$m=\E j_\omega(A)$. Since~$A\cdot(H_Q A)=h_{LR}$ and~$|A|=1$, subtracting~\eqref{eq:split} from~$h_R$ gives
+\begin{equation}
+ Y_\omega=(j_\omega(A)-m)^2+d_\omega(A)\,,\qquad
+ \E Y_\omega=\Var j_\omega(A)+\E d_\omega(A)=\Delta\,.
  \label{eq:one-step-deficit}
 \end{equation}
 
-Choose~$d$ with~$|A_d|\ge1/\sqrt2$ and set~$a=A_d/|A_d|$. Choose orthonormal~$b,c$ with~$b\times c=a$. Fix a nonzero~$\theta\in C_c^\infty(D)$ with~$\|\theta\|_\infty\le1/2$. For~$l=0,1,2,3$ set
-\begin{align}
- \phi_l^\pm&=\pm z_d+l\pi/2\,,\\
- n_l^\pm&=b\cos\phi_l^\pm+c\sin\phi_l^\pm\,,\\
- g_l^\pm&=\exp(\theta[n_l^\pm])\,. \label{eq:axis-rotations}
-\end{align}
-Each rotation equals~$\Id$ off~$\operatorname{supp}\theta$ and satisfies~$\|g_l^\pm(z)-\Id\|_{\mathrm{op}}=2|\sin(\theta(z)/2)|\le|\theta(z)|$, as required by~\eqref{eq:rotation-neighborhood}. For each such~$g$, replacing~$g^T\Lambda(g)$ by its cell-centre values in the Hessian of Lemma~\ref{lem:transform} costs~$O_{\beta,R}(L^{-1})$ by~\eqref{eq:hessian-bound}. Since~$h_R\le\beta$ and~$\|K_e\|\le1$, the contact term in~\eqref{eq:hessian} is uniformly bounded on these tests. Conditional independence of the cell interiors and the law of total variance give
+\begin{lemma}[Choice of rotation plane]\label{lem:twist-plane}
+For~$n\ge2$, let~$A\in\so(n)^2$ be a unit twist and put~$k=\lfloor n/2\rfloor$. There are a coordinate~$d\in\{1,2\}$ and an orthonormal spin frame in which~$J=J_{12}$ satisfies
+\begin{equation}
+ \alpha=A_d\cdot J=\|A_d\|_{\mathrm{op}}\ge\frac{|A_d|}{\sqrt{k}}\ge\frac1{\sqrt{2k}}\,.
+ \label{eq:plane-coefficient}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since~$|A_1|^2+|A_2|^2=1$, choose~$d$ with~$|A_d|\ge1/\sqrt2$. Put~$\lambda=\|A_d\|_{\mathrm{op}}>0$, take a unit eigenvector~$v$ of~$-A_d^2=A_d^TA_d$ for~$\lambda^2$ and set~$w=A_dv/\lambda$. Then~$v,w$ are orthonormal, $A_dv=\lambda w$ and~$A_dw=-\lambda v$. Thus~$e^{tA_d}$ rotates their plane through angle~$t\lambda$. Its unit generator~$J=wv^T-vw^T$ sends~$v$ to~$w$, sends~$w$ to~$-v$ and vanishes on the orthogonal complement. The coefficient of~$J$ in~$A_d$ is~$A_d\cdot J=w^TA_dv=\lambda$. Repeating on successive invariant orthogonal complements gives at most~$k$ rotation planes. Their squared angular speeds sum to~$|A_d|^2=\tfrac12\operatorname{tr}(A_d^TA_d)$, and each speed is at most~$\lambda$. This proves~\eqref{eq:plane-coefficient}.
+
+Extending~$e_1=v,e_2=w$ to an orthonormal frame gives~$J=J_{12}$.
+\end{proof}
+
+\begin{lemma}[Transverse brackets of a plane rotation]\label{lem:transverse-brackets}
+Let~$n\ge2$. In any orthonormal frame of~$\R^n$, set~$J=J_{12}$ and~$B_p=J_{1p}$ for~$2\le p\le n$. Then
+\begin{equation}
+ [B_p,[J,B_p]]=\gamma_p J\,,\qquad
+ \gamma_p=|[J,B_p]|^2=1-\delta_{p2}\,,\qquad \sum_{p=2}^n\gamma_p=n-2\,.
+ \label{eq:transverse-count}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For~$p=2$ one has~$B_2=J$, so~$[J,B_2]=0$. For~$3\le p\le n$, matrix multiplication gives~$[J,B_p]=J_{2p}$ and~$[B_p,J_{2p}]=J$. Each~$J_{2p}$ has norm one, so these~$n-2$ indices each contribute one to the sum.
+\end{proof}
+
+Fix a nonzero~$\theta\in C_c^\infty(D)$ with~$\|\theta\|_\infty\le1/2$, the same in every dimension.
+
+\begin{lemma}[Phase averages of plane rotations]\label{lem:plane-rotations}
+Fix~$d\in\{1,2\}$, $2\le p\le n$ and an orthonormal spin frame. Let~$J=J_{12}$, $B_p=J_{1p}$ and~$\gamma_p=|[J,B_p]|^2$ as in~\eqref{eq:transverse-count}. For~$\ell=0,1,2,3$ set~$\phi_\ell^\pm(z)=\pm z_d+\ell\pi/2$ and define
+\begin{equation}
+ N_\ell^\pm=e^{\phi_\ell^\pm J}B_p e^{-\phi_\ell^\pm J}\,,\qquad
+ g_\ell^\pm=\exp(\theta N_\ell^\pm)\in\SO(n)\,.
+ \label{eq:axis-rotations}
+\end{equation}
+For every constant twist~$T\in\so(n)^2$ and~$\mu=1,2$ the phase averages satisfy, pointwise on~$D$,
 \begin{equation}
  \begin{aligned}
- \E d_\omega(g^T\Lambda(g))&\le C_{\beta,g}+L^{-2}\sum_c\E\Var_c X_c(g^T\Lambda(g))+O_{\beta,R}(L^{-1})\\
- &\le C_{\beta,g}+\E X_Q(g^T\Lambda(g))^2+O_{\beta,R}(L^{-1})\,.
+ \frac14\sum_{\ell=0}^3(g_\ell^+)^T T g_\ell^+
+ &=\frac14\sum_{\ell=0}^3(g_\ell^-)^T T g_\ell^-\,,\\
+ \frac14\sum_{\ell=0}^3\bigl((\partial_\mu g_\ell^+)(g_\ell^+)^T-(\partial_\mu g_\ell^-)(g_\ell^-)^T\bigr)
+ &=2(1-\cos\theta)\gamma_p J\,\mathbf1_{\{\mu=d\}}\,.
+ \end{aligned}
+ \label{eq:axis-average}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write~$\phi=\phi_\ell^\pm$, $N=N_\ell^\pm$ and~$g=e^{\theta N}$. For a unit plane generator~$N$, the operator~$\operatorname{ad}_N X=[N,X]$ satisfies~$\operatorname{ad}_N^3=-\operatorname{ad}_N$. Indeed, in a frame with~$N=J_{12}$ it sends~$J_{1j}$ to~$J_{2j}$ and~$J_{2j}$ to~$-J_{1j}$ for~$j>2$, and vanishes on the remaining basis elements. Exponentiating gives the first identity below. For the second, differentiating~$g=e^{\phi J}e^{\theta B_p}e^{-\phi J}$ gives~$(\partial_\mu g)g^T=N\,\partial_\mu\theta+(J-gJg^T)\partial_\mu\phi$. Conjugating~\eqref{eq:transverse-count} by~$e^{\phi J}$ gives~$[N,[J,N]]=\gamma_p J$. Thus
+\begin{equation}
+ \begin{aligned}
+ g^T T g&=T-\sin\theta[N,T]+(1-\cos\theta)[N,[N,T]]\,,\\
+ (\partial_\mu g)g^T&=N\,\partial_\mu\theta+
+ \bigl(\sin\theta[J,N]+(1-\cos\theta)\gamma_p J\bigr)\partial_\mu\phi\,.
+ \end{aligned}
+ \label{eq:angular-velocity}
+\end{equation}
+For~$p=2$ one has~$N=J$ for both signs. For~$p>2$ one has~$N=B_p\cos\phi+[J,B_p]\sin\phi$. In particular~$(\partial_\mu g)g^T\in\operatorname{span}\{J,B_p,[J,B_p]\}$. For either sign the four pairs~$(\cos\phi,\sin\phi)$ have mean zero and second-moment matrix~$\Id/2$. The first line of~\eqref{eq:angular-velocity} is quadratic in~$N$, so its two phase averages agree for every~$T$. In the second line the two means of~$N$ agree and both means of~$[J,N]$ vanish. Only the last term contributes to their difference, since~$\partial_\mu\phi_\ell^\pm=\pm\mathbf1_{\{\mu=d\}}$. This proves~\eqref{eq:axis-average}.
+\end{proof}
+
+\begin{lemma}[Current response to the plane rotations]\label{lem:current-response}
+Take maximizing data as in~\eqref{eq:one-step-deficit} and choose~$d$ and the frame for~$A$ by Lemma~\ref{lem:twist-plane}. There is a constant~$K_\beta\ge1$ depending only on~$\beta$ and the fixed~$\theta$. For each~$p$ and all sufficiently large~$L$, with probability at least~$1/2$ all eight rotations~$g=g_\ell^\pm$ in~\eqref{eq:axis-rotations} simultaneously satisfy
+\begin{equation}
+ \left|j_\omega(g^TAg)-m+h_R\int_D (\partial g)g^T\cdot A\,dz\right|
+ \le 2K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
+ \label{eq:finite-rotation-response}
+\end{equation}
+The constant~$C_{\beta,n,R}$ and the threshold for~$L$ depend only on~$\beta,n,R$ and the fixed~$\theta$.
+\end{lemma}
+
+\begin{proof}
+Each profile~$g$ is the identity off~$\operatorname{supp}\theta$ and satisfies~$\|g-\Id\|_{\mathrm{op}}\le|\theta|$, since~$\|N_\ell^\pm\|_{\mathrm{op}}=1$. Replacing~$g^T\partial g$ by its cell-centre values in the Hessian costs~$O_{\beta,n,R}(L^{-1})$ by~\eqref{eq:hessian-bound}. The bounds~$h_R\le\beta$ and~$\|K_e\|\le1$ control the deterministic terms in the deficit. Conditional independence of the cell interiors and the law of total variance give
+\begin{equation}
+ \begin{aligned}
+ \E d_\omega(g^T\partial g)&\le C_{\beta,g}+L^{-2}\sum_c\E\Var_c X_c(g^T\partial g)+O_{\beta,n,R}(L^{-1})\\
+ &\le C_{\beta,g}+\E X_Q(g^T\partial g)^2+O_{\beta,n,R}(L^{-1})\,.
  \end{aligned}
  \label{eq:twist-deficit}
 \end{equation}
-Lemma~\ref{lem:compact} bounds the second moment in~\eqref{eq:twist-deficit}. The varying axes require the general current bound~\eqref{eq:current-moment}, whose proof uses the commutator in~\eqref{eq:transverse-current}. For a fixed axis the gradient case suffices.
+Choose~$\chi\in C_c^\infty(D)$ equal to one on~$\operatorname{supp}\theta$. With~$\phi=\phi_\ell^\pm$ one has~$g=e^{\chi\phi J}e^{\theta B_p}e^{-\chi\phi J}$. The three scalar angles are independent of~$p,n$, so~\eqref{eq:factor-event} gives a uniform change-of-measure constant. If~$[J,B_p]=0$, then~$g^T\partial g=B_p\nabla\theta$. Otherwise~$J,B_p,[J,B_p]$ are brackets of one another up to sign. Differentiating the three factors expresses~$g^T\partial g$ in these generators, with compactly supported coefficients depending only on the scalar angles and their derivatives. Lemma~\ref{lem:compact} bounds its current second moment in~\eqref{eq:twist-deficit} uniformly in~$p,n$.
 
-Fix~$M_\beta\ge1$ bounding both the change-of-measure constant in~\eqref{eq:rotation-event} and~$\E d_\omega(g^T\Lambda(g))$ in~\eqref{eq:twist-deficit} for all sufficiently large~$L$ at each~$R$. The same~$M_\beta$ works for all~$R$ and~$A$ because the estimates are uniform in the pins and strengths and the profiles are rigid conjugates of finitely many fixed profiles. The threshold for absorbing the~$O_{\beta,R}(L^{-1})$ error may depend on~$R$. Set
+There are only two choices of~$d$ and eight phases for each. Thus one~$M_\beta\ge1$ bounds both the constant in~\eqref{eq:rotation-event} and~$\E d_\omega(g^T\partial g)$ for all sufficiently large~$L$ at fixed~$\beta,n,R$. Set
 \begin{equation}
- K_\beta=(32M_\beta)^8\,.
+ K_\beta=(32M_\beta)^2\,.
  \label{eq:rotation-threshold}
 \end{equation}
-By Markov's inequality and~\eqref{eq:rotation-event}, the probability that~$Y_{g\omega}>K_\beta\Delta$ is at most~$M_\beta K_\beta^{-1/8}$. This also holds if~$\Delta=0$, since then~$Y_\omega=0$ almost surely. The probability that~$d_\omega(g^T\Lambda(g))>K_\beta$ is at most~$M_\beta/K_\beta$. Summing over the eight rotations gives a total exceptional probability at most~$16M_\beta K_\beta^{-1/8}=1/2$.
+By Markov's inequality, \eqref{eq:one-step-deficit} and~\eqref{eq:rotation-event}, the probability that~$Y_{g\omega}>K_\beta\Delta$ is at most~$M_\beta K_\beta^{-1/2}$. This holds also for~$\Delta=0$, since then~$Y_\omega=0$ almost surely. The probability that~$d_\omega(g^T\partial g)>K_\beta$ is at most~$M_\beta/K_\beta$. Summing over the eight rotations at this fixed~$p$ gives total exceptional probability at most~$16M_\beta K_\beta^{-1/2}=1/2$.
 
-On the complementary event,~$|j_{g\omega}(A)-m|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\Lambda(g))\le K_\beta$ for every profile. Moreover,~\eqref{eq:matrix-transform} gives~$d_\omega(g^TA)\le K_\beta\Delta+C_{\beta,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c$ gives
+On the complementary event, $|j_{g\omega}(A)-m|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\partial g)\le K_\beta$ for every profile. Moreover, \eqref{eq:matrix-transform} and~$d_{g\omega}(A)\le K_\beta\Delta$ give~$d_\omega(g^TAg)\le K_\beta\Delta+C_{\beta,n,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c$ gives
 \begin{equation}
- \left|L^{-2}\sum_c (g_c^TA)\cdot M_c\bigl(g_c^T\Lambda(g)_c\bigr)\right|
- \le\sqrt{d_\omega(g^TA)d_\omega(g^T\Lambda(g))}
- \le K_\beta\sqrt{\Delta}+C_{\beta,R}L^{-1/2}\,.
+ \begin{aligned}
+ \left|L^{-2}\sum_c(g_c^TAg_c)\cdot M_c\bigl(g_c^T\partial g(z_c)\bigr)\right|
+ &\le\sqrt{d_\omega(g^TAg)d_\omega(g^T\partial g)}\\
+ &\le K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
+ \end{aligned}
  \label{eq:mixed-deficit}
 \end{equation}
-The angular velocity has coordinates~$g^T\Lambda_\mu(g)$ in the moving frame. Indeed, conjugation gives
+Invariance of the trace under conjugation gives the pointwise identity
 \begin{equation}
- \Lambda_\mu(g)\in\R^3\,,\qquad [\Lambda_\mu(g)]=(\partial_\mu g)g^T\,,\qquad
- [g^T\Lambda_\mu(g)]=g^T[\Lambda_\mu(g)]g=g^T\partial_\mu g\,.
+ (g^TAg)\cdot(g^T\partial g)=\sum_{\mu=1}^2(\partial_\mu g)g^T\cdot A_\mu
+ =(\partial g)g^T\cdot A\,.
 \end{equation}
-By orthogonality,~$(g^TA)\cdot(g^T\Lambda(g))=A\cdot\Lambda(g)$ pointwise. The cell-centre Riemann sum for this scalar field has error~$O(L^{-1})$. Substituting~$H_c^\omega=h_R\Id-M_c$ in~\eqref{eq:transform} and using~$\sqrt{K_\beta}+K_\beta\le2K_\beta$ gives, on this event,
-\begin{equation}
- \left|j_\omega(g^TA)-m+h_R\int_D A\cdot\Lambda(g)\,dz\right|
- \le 2K_\beta\sqrt{\Delta}+C_{\beta,R}L^{-1/2}\,.
- \label{eq:finite-rotation-response}
-\end{equation}
+The cell-centre Riemann sum for this scalar field has error~$O(L^{-1})$. Substituting~$H_c^\omega=h_R\Id-M_c$ in~\eqref{eq:transform} and using~$\sqrt{K_\beta}+K_\beta\le2K_\beta$ now gives~\eqref{eq:finite-rotation-response}.
+\end{proof}
 
-For either sign the means of~$n$ and~$nn^T$ over~$l$ are~$0$ and~$(\Id-aa^T)/2$. By Rodrigues' formula the two means of~$g^T$ coincide pointwise. Differentiating~$g=\exp(\theta[n])$ gives
+\begin{proof}[Proof of Proposition~\ref{lem:vanish}]
+Fix~$n\ge2$ and~$R$. For each sufficiently large~$L$, apply Lemma~\ref{lem:twist-plane} to the maximizing twist at side~$LR$. For each~$p$, apply Lemma~\ref{lem:current-response} to the two phase families of Lemma~\ref{lem:plane-rotations} in this frame. On their common event, average~\eqref{eq:finite-rotation-response} within each family and subtract. By linearity of~$j_\omega$ and the first identity in~\eqref{eq:axis-average}, the currents cancel. Pairing the second identity with~$A_d$ gives the factor~$2\gamma_p\alpha$. Both sides of the resulting bound are deterministic and the event has positive probability. Hence
 \begin{equation}
- \Lambda_\mu(g)=\int_0^1 e^{t\theta[n]}\partial_\mu(\theta n)\,dt
- =n\,\partial_\mu\theta+\sin\theta\,\partial_\mu n+(1-\cos\theta)n\times\partial_\mu n\,.
- \label{eq:angular-velocity}
-\end{equation}
-The first two terms average to zero over the four axes. The decisive use of noncommutativity is in the last term, where the cross product represents the Lie bracket in~$\mathfrak{so}(3)$. For every~$l$, one has~$n_l^\pm\times\partial_\mu n_l^\pm=\pm a\,\mathbf1_{\{\mu=d\}}$. Thus
-\begin{equation}
- \frac14\sum_{l=0}^3\Lambda_\mu(g_l^\pm)
- =\pm(1-\cos\theta)a\,\mathbf1_{\{\mu=d\}}\,.
- \label{eq:axis-average}
-\end{equation}
-Average~\eqref{eq:finite-rotation-response} over each family and subtract the two signed expressions inside the absolute values. Their currents cancel by linearity, and the two angular terms add by~\eqref{eq:axis-average}. Since the common event has positive probability and the resulting inequality is deterministic,
-\begin{equation}
- 2h_R|A_d|\int_D(1-\cos\theta)\,dz
- \le 4K_\beta\sqrt{\Delta}+C_{\beta,R}L^{-1/2}\,.
+ 2h_R\alpha\gamma_p\int_D(1-\cos\theta)\,dz
+ \le 4K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
  \label{eq:finite-stiffness-gain}
 \end{equation}
 With~$K_\beta$ from~\eqref{eq:rotation-threshold}, define
 \begin{equation}
  I_\theta=\int_D(1-\cos\theta)\,dz\,,\qquad
- c_\beta=\frac{I_\theta^2}{32K_\beta^2}\,.
+ a_\beta=\frac{I_\theta^2}{32K_\beta^2}\,,\qquad
+ c_{\beta,n}=\frac{a_\beta}{k(n-1)}\sum_{p=2}^n |[J,B_p]|^2\,.
  \label{eq:gain-constant}
 \end{equation}
-Since~$\theta$ is continuous, nonzero and~$\|\theta\|_\infty<\pi$, the integrand is nonnegative and strictly positive on a nonempty open set. Hence~$I_\theta>0$. Also~$1\le K_\beta<\infty$, so~$c_\beta>0$ independently of~$R$. For~$h_R>0$ enlarge~$L_0(\beta,R)$ so that the last term in~\eqref{eq:finite-stiffness-gain} is at most~$h_R I_\theta/\sqrt2$. Using~$|A_d|\ge1/\sqrt2$ leaves~$h_R I_\theta/\sqrt2\le4K_\beta\sqrt{\Delta}$. Squaring gives~$\Delta\ge c_\beta h_R^2$, which is~\eqref{eq:scale-decrease}. For~$h_R=0$ apply~\eqref{eq:block-bound}.
+The integrand is positive wherever~$\theta\ne0$, since~$|\theta|\le1/2$. Thus~$I_\theta>0$, and~$1\le K_\beta<\infty$ gives~$a_\beta>0$ independently of~$n,R$. If~$h_R>0$, enlarge~$L_0(\beta,n,R)$ so the error in~\eqref{eq:finite-stiffness-gain} is at most~$h_R I_\theta/\sqrt{2k}$. For~$\gamma_p=1$, \eqref{eq:plane-coefficient} now gives~$h_R I_\theta/\sqrt{2k}\le4K_\beta\sqrt{\Delta}$. Squaring and using~$\Delta\ge0$ for~$\gamma_p=0$ gives~$\Delta\ge(a_\beta/k)\gamma_p h_R^2$ for every~$p$. This also holds when~$h_R=0$. Summing over~$p=2,\ldots,n$ counts the same drop~$\Delta$ exactly~$n-1$ times on the left and~$n-2$ nonzero brackets on the right, giving~\eqref{eq:scale-decrease}. Any single nonzero bracket gives the stronger coefficient~$a_\beta/k$. For~$n=2$ every~$\gamma_p$ is zero and~\eqref{eq:block-bound} gives the recursion for every~$L\ge1$.
 
-Starting from~$R_0=R$, choose~$R_{j+1}=2^{m_j}R_j$ with~$m_j\ge1$ and~$2^{m_j}\ge L_0(\beta,R_j)$. The sequence~$h_{R_j}$ decreases to a limit~$h\ge0$, and~\eqref{eq:scale-decrease} gives~$h\le h-c_\beta h^2$, hence~$h=0$. By~\eqref{eq:block-bound} the full sequence~$h_{2^kR}$ is nonincreasing and contains this subsequence. Thus
+Starting from~$R_0=R$, choose~$R_{j+1}=2^{m_j}R_j$ with~$m_j\ge1$ and~$2^{m_j}\ge L_0(\beta,n,R_j)$. The sequence~$h_{R_j}$ decreases to a limit~$h\ge0$, and~\eqref{eq:scale-decrease} gives~$c_{\beta,n}h^2=0$. By~\eqref{eq:block-bound} the full sequence~$h_{2^jR}$ is nonincreasing and contains this subsequence. Hence
 \begin{equation}
- h_{2^kR}\downarrow0\qquad(k\to\infty)\,,
+ h_{2^jR}\downarrow h\qquad(j\to\infty)\,,\qquad (n-2)h=0\,,
  \label{eq:dyadic-stiffness}
 \end{equation}
 which proves~\eqref{eq:step}.
 \end{proof}
 
 \begin{proof}[Alternative proof of~\eqref{eq:step} by a limiting argument]
-Choose~$R=R_j$ with~$h_R\to h_*=\inf_R h_R$. At each~$R_j$ choose~$L=L_j\to\infty$ so that the cell approximation errors are at most~$1/j$ for~$\|g\|_{C^2}\le j$. On~$Q_{LR}$ choose pins, strengths and a unit field~$A_j$ with~$A_j\cdot(H_Q A_j)\ge h_{LR}-1/j$. Pass to a subsequence with~$A_j\to A$. Put~$m_j=\E j_\omega(A_j)$. By~\eqref{eq:split} and~\eqref{eq:cell-deficit},
+Fix~$n\ge2$ and choose~$R=R_j$ with~$h_R\to h_*=\inf_R h_R$. At each~$R_j$ choose~$L=L_j\to\infty$ so that the cell approximation errors are at most~$1/j$ for~$\|g\|_{C^2}\le j$. On~$Q_{LR}$ choose pins, strengths and a unit twist~$A_j$ with~$A_j\cdot(H_Q A_j)\ge h_{LR}-1/j$. Pass to a subsequence with~$A_j\to A$ in~$\so(n)^2$. Put~$m_j=\E j_\omega(A_j)$. By~\eqref{eq:split} and~\eqref{eq:cell-deficit},
 \begin{equation}
  \E d_\omega(A_j)+\Var j_\omega(A_j)\le h_R-h_*+1/j\longrightarrow0\,.
  \label{eq:stiffness-deficit}
 \end{equation}
-For each fixed~$g$ as in Lemma~\ref{lem:rotation-event}, apply~\eqref{eq:rotation-event} to the exceptional events determined by the cell boundaries. Thus~$j_{g\omega}(A_j)-m_j\to0$ and, by~\eqref{eq:matrix-transform},~$d_\omega(g^TA_j)\to0$ in probability. Equation~\eqref{eq:twist-deficit} gives~$\E d_\omega(g^T\Lambda(g))=O(1)$. The first inequality in~\eqref{eq:mixed-deficit} then makes the mixed term tend to zero in probability. Using~$h_R\to h_*$ in the Riemann sum in~\eqref{eq:transform} gives
+Choose~$d$ and the frame by applying Lemma~\ref{lem:twist-plane} to the limiting unit twist~$A$. For each profile~\eqref{eq:axis-rotations} in this frame, apply~\eqref{eq:rotation-event} to the exceptional events determined by the cell boundaries. Thus~$j_{g\omega}(A_j)-m_j\to0$ and, by~\eqref{eq:matrix-transform},~$d_\omega(g^TA_jg)\to0$ in probability. Equation~\eqref{eq:twist-deficit} gives~$\E d_\omega(g^T\partial g)=O(1)$. The first inequality in~\eqref{eq:mixed-deficit} then makes the mixed term tend to zero in probability. Using~$h_R\to h_*$ in the Riemann sum in~\eqref{eq:transform} gives
 \begin{equation}
- j_\omega(g^TA_j)-m_j=-h_*\int_D A\cdot\Lambda(g)\,dz+o_{\Prb}(1)\,.
+ j_\omega(g^TA_jg)-m_j=-h_*\int_D (\partial g)g^T\cdot A\,dz+o_{\Prb}(1)\,.
  \label{eq:limit}
 \end{equation}
-Choose~$d$ with~$A_d\ne0$ and use the eight rotations~\eqref{eq:axis-rotations} built from the limiting direction~$A$. Their two averages of~$g^TA_j$ agree for every~$j$, so the currents cancel exactly. Subtracting the two averages of~\eqref{eq:limit} and using~\eqref{eq:axis-average} gives
+At each~$p$ the first identity in~\eqref{eq:axis-average} applies to~$A_j$, so the currents cancel for every~$j$. Subtract the two phase averages in~\eqref{eq:limit} and sum over~$p$. By~\eqref{eq:transverse-count} and~\eqref{eq:axis-average},
 \begin{equation}
- 2h_*|A_d|\int_D(1-\cos\theta)\,dz=0\,.
+ 2h_*\alpha I_\theta\sum_{p=2}^n\gamma_p=2(n-2)h_*\alpha I_\theta=0\,.
  \label{eq:stiffness-cancellation}
 \end{equation}
-Both~$|A_d|$ and~$I_\theta$ are positive, so~$h_*=0$.
+Both~$\alpha$ and~$I_\theta$ are positive, proving~\eqref{eq:step}.
 \end{proof}
 
-In the abelian subgroup of rotations about a fixed unit vector~$u$, a near-identity profile equal to~$\Id$ near~$\partial D$ has~$g=\exp(f[u])$ with~$f\in C_c^\infty(D)$. Here~$\Lambda_\mu(g)=u\,\partial_\mu f$ and~$g^T\Lambda_\mu(g)=\Lambda_\mu(g)$ since~$g^Tu=u$. For every constant~$A$, integration by parts gives
+In the abelian subgroup generated by a single plane rotation~$J$, a near-identity profile equal to~$\Id$ near~$\partial D$ has~$g=\exp(fJ)$ with~$f\in C_c^\infty(D)$. Here~$g^T\partial_\mu g=(\partial_\mu g)g^T=J\,\partial_\mu f$. For every constant~$A$, integration by parts gives
 \begin{equation}
- \int_D A\cdot\Lambda(g)\,dz
-   =\sum_{\mu=1}^2(A_\mu\cdot u)\int_D\partial_\mu f\,dz=0\,.
+ \int_D (\partial g)g^T\cdot A\,dz
+   =\sum_{\mu=1}^2(A_\mu\cdot J)\int_D\partial_\mu f\,dz=0\,.
  \label{eq:abelian-angle}
 \end{equation}
-The limiting identity~\eqref{eq:limit} is therefore compatible with every value of~$h_*$ for these commuting twists.
+For~$n=2$ this subgroup is all of~$\SO(2)$. Every bracket in~$\so(2)$ vanishes, and~\eqref{eq:abelian-angle} gives zero for the term responsible for the strict decrease in~\eqref{eq:finite-stiffness-gain}.
 
 In the short-step regime of~\cite[Lemma~2.2]{o3}, a variance estimate for an augmented current decreases the stiffness upper bound~$u$ by at least~$c\min\{u,1\}$ at each chosen scale, with an absolute~$c>0$.
 
 \section{Proof of Theorem~\ref{thm:decay}: Exponential decay}
+
+In this section and Section~\ref{sec:quantitative-mass} the stiffness entering the mass estimate is~$h_R=h_R^{(3)}$. The twists are pairs of elements of~$\so(3)$ with the trace inner product. Write~$\operatorname{Ad}_g X=gXg^T$ and~$\operatorname{ad}_a X=[a,X]$, acting componentwise on pairs.
 
 Given~$\delta>0$, choose~$R$ with~$h_R\le\delta$ by Proposition~\ref{lem:vanish}. Once this bound is available, the displacement estimate of Lemma~\ref{lem:local} uses one rotation axis at a time and applies to abelian twists as well. Tile a pinned square by cells of side~$s=mR$. If~$Z_c(\omega)$ is the pinned partition function of cell~$c$, the boundary spins~$\omega$ have density proportional to~$e^{-F(\omega)}$ with
 \begin{equation}
@@ -365,7 +467,7 @@ Here~$C$ depends only on the family, and the exterior includes the patch boundar
 \end{lemma}
 
 \begin{proof}
-For one angle~$f$ and axis~$a$, subdivide the coarse cells into squares~$d$ of side~$R$ and rotate the intermediate spins by~$\exp(tf[a])$. Put~$U_e=Ra(f_y-f_x)$. On~$d$, $U_e=m^{-1}a\,\partial_{\mu(e)}f(z_d)+O_f(m^{-2})$ in coarse coordinates. Differentiating the marginal free energy subtracts a conditional variance. Using~$h_R\le\delta$ and~\eqref{eq:hessian-bound} in the sum over~$O(m^2)$ squares gives
+For one angle~$f$ and unit generator~$a\in\so(3)$, subdivide the coarse cells into squares~$d$ of side~$R$ and rotate the intermediate spins by~$\exp(tf a)$. Put~$U_e=Ra(f_y-f_x)$. On~$d$, $U_e=m^{-1}a\,\partial_{\mu(e)}f(z_d)+O_f(m^{-2})$ in coarse coordinates. Differentiating the marginal free energy subtracts a conditional variance. Using~$h_R\le\delta$ and~\eqref{eq:hessian-bound} in the sum over~$O(m^2)$ squares gives
 \begin{equation}
  D_f^2F\le\E\!\left[\sum_d\mathcal H_d(U,U)\,\middle|\,\omega\right]
        \le C_f\delta+C_{\beta,R,f}/m\,.
@@ -394,7 +496,7 @@ There is a side~$s=s(\beta)$ such that for every integer~$L\ge1$ and every squar
 \end{lemma}
 
 \begin{proof}
-\emph{Coarse rotations.} Write~$R_\alpha=\exp(\alpha[e_3])$ for rotation about the third axis. Independently of~$\omega$, choose independent uniform labels~$g_X\in\Gamma=\pi\Z/(4\pi\Z)$ at free coarse vertices and put~$g_X=0$ on the boundary. On a positively oriented coarse edge~$X\to Y$, let~$d_{XY}\in\{0,\pi,2\pi,3\pi\}$ represent~$g_Y-g_X$. Set
+\emph{Coarse rotations.} Write~$R_\alpha=\exp(\alpha J_{12})$. Independently of~$\omega$, choose independent uniform labels~$g_X\in\Gamma=\pi\Z/(4\pi\Z)$ at free coarse vertices and put~$g_X=0$ on the boundary. On a positively oriented coarse edge~$X\to Y$, let~$d_{XY}\in\{0,\pi,2\pi,3\pi\}$ represent~$g_Y-g_X$. Set
 \begin{equation}
  \theta_g(t)=g_X+t d_{XY}\pmod{4\pi}\,,\qquad
  \Phi_g(t)=R_{\theta_g(t)}\qquad(0\le t\le1)\,.
@@ -412,12 +514,12 @@ where the sum runs over all labels with the given boundary values.
 \end{equation}
 Enlarge the four cells by one layer to form a patch~$P_X$. Fix the original labels~$g^0$. In the maximum defining~$D_X$ we may set both trials equal to~$g^0$ outside the nine vertices of the four cells. For either trial~$j\in\{h,\ell\}$ the relative edge angle~$\alpha=\theta_j-\theta_{g^0}$ then vanishes on~$\partial P_X$.
 
-The period~$4\pi$ makes~$u(\alpha)=(\cos(\alpha/2),\sin(\alpha/2),0)$ single-valued. The half-turn formula~$\exp(\pi[u])=2uu^T-\Id$ for unit~$u$ gives
+Put~$B(\alpha)=J_{23}\cos(\alpha/2)+J_{31}\sin(\alpha/2)$. This generator has period~$4\pi$ and kernel spanned by~$u=(\cos(\alpha/2),\sin(\alpha/2),0)$. Since~$B(\alpha)^2=uu^T-\Id$, its half-turn is~$\exp(\pi B(\alpha))=2uu^T-\Id$. Consequently
 \begin{equation}
- K_t(\alpha)=\exp(\pi t[u(\alpha)])\exp(-\pi t[e_1])\,,\qquad
+ K_t(\alpha)=\exp(\pi t B(\alpha))\exp(-\pi tJ_{23})\,,\qquad
  K_0(\alpha)=K_t(0)=\Id\,,\qquad K_1(\alpha)=R_\alpha\,.
 \end{equation}
-Take~$t_i=i/16$ for~$0\le i\le16$. Since~$\|\partial_tK_t(\alpha)\|_{\mathrm{op}}\le2\pi$, each increment~$K_{t_{i+1}}K_{t_i}^{-1}$ lies within~$\pi/8<1/2$ of~$\Id$ in operator norm. Its three angles in~\eqref{eq:axis-angles} vanish at~$\alpha=0$. Extend each angle over a cell by summing the two linear interpolants between opposite edges and subtracting the bilinear corner interpolant. Composing the rotations gives a profile~$\Psi_j$ as in Lemma~\ref{lem:local}, with~$\Psi_j\omega=\Phi_j\widetilde\omega$ on the coarse edges. The finitely many patch labels give a fixed finite family of profiles.
+Take~$t_i=i/16$ for~$0\le i\le16$. Since~$\|\partial_tK_t(\alpha)\|_{\mathrm{op}}\le2\pi$, each increment~$K_{t_{i+1}}K_{t_i}^{-1}$ lies within~$\pi/8<1/2$ of~$\Id$ in operator norm. Its plane-rotation angles from~\eqref{eq:axis-angles} vanish at~$\alpha=0$. Extend each angle over a cell by summing the two linear interpolants between opposite edges and subtracting the bilinear corner interpolant. Composing the rotations gives a profile~$\Psi_j$ as in Lemma~\ref{lem:local}, with~$\Psi_j\omega=\Phi_j\widetilde\omega$ on the coarse edges. The finitely many patch labels give a fixed finite family of profiles.
 
 For~$X$ at coarse distance greater than two from the boundary, let~$\Prb_X$ condition on~$g^0$ and the edge spins~$\omega$ on and outside~$\partial P_X$. Since~$F_h-F_\ell=F(\Psi_h\omega)-F(\Psi_\ell\omega)$, the union bound and~\eqref{eq:displacement} give
 \begin{equation}
@@ -457,7 +559,7 @@ Pad~$G$ with zero-strength bonds and independent spins. For~$L=\lfloor\|x-y\|_\i
  m_\beta&=\frac{\log 2}{2\sqrt2\,s}\,. \label{eq:mass-rate}
 \end{align}
 
-The extension to~$n>3$ uses the three-component estimate~\eqref{eq:coordinate} by conditioning. Write~$\sigma_z=(r_z u_z,v_z)$ with~$u_z\in\sphere^2$, $v_z\in\R^{n-3}$ and~$r_z=\sqrt{1-|v_z|^2}$. Given~$v$, the reference directions~$u_z$ are independent and uniform by rotational invariance. The term~$b_{zw}v_z\cdot v_w$ is constant, so their conditional Gibbs law is the free~$O(3)$ model with strengths~$b^{(v)}_{zw}=b_{zw}r_zr_w\in[0,\beta]$. In particular,
+For~$n>3$ write~$\sigma_z=(r_z u_z,v_z)$ with~$u_z\in\sphere^2$ and~$r_z=\sqrt{1-|v_z|^2}$. Given~$v$, rotation invariance of the product area measure gives independent uniform reference directions~$u_z$. The terms~$b_{zw}v_z\cdot v_w$ are then constant, so the conditional Gibbs law of the directions is the free~$O(3)$ law with strengths~$b^{(v)}_{zw}=b_{zw}r_zr_w\in[0,\beta]$, as in~\cite[Lemma~4.8]{on}. In particular,
 \begin{equation}
  \bigl\langle\sigma_x^1\sigma_y^1\mid v\bigr\rangle_{n,b}
  =r_xr_y\langle u_x^1u_y^1\rangle_{3,b^{(v)}}\,.
@@ -470,7 +572,7 @@ Since~$\langle r_z^2\rangle_{n,b}=3/n$, Cauchy--Schwarz and~\eqref{eq:coordinate
 also for~$n=3$ with~$r_z=1$. For the lower bound expand the factors~$\exp(b_{zw}\sigma_z^i\sigma_w^i)$ in their absolutely convergent power series. The coefficients are nonnegative. Monomials with an odd coordinate power integrate to zero by reflection, and the others are nonnegative. The spin product is bounded, continuous and local, so~\eqref{eq:decay} passes to free-boundary limits.
 \end{proof}
 
-\section{A lower bound on the spin-correlation mass}\label{sec:quantitative-mass}
+\section{Quantatitive lower bound on the mass}\label{sec:quantitative-mass}
 
 By~\eqref{eq:mass-rate}, it suffices to find a side~$s$ for Lemma~\ref{lem:boundary} with~$\log s\le(4\pi-\eta)\beta$. We use the pinned-square method of~\cite[\S2]{o3} and~\cite[\S3]{o4}.
 
@@ -495,14 +597,14 @@ Fix a site~$x$ at distance at least~$R_0/\beta$ from the boundary, and write its
 \begin{equation}
  f_y=\left(1-\frac{\log(1\vee |y-x|)}{\log r}\right)_+\,,\qquad r=\lfloor R_0/(2\beta)\rfloor\,.
 \end{equation}
-This fixes the boundary. Differentiating the marginal free energy along the circle subtracts a variance, so its second derivative is at most~$\beta\sum_e(f_y-f_z)^2$, where~$e=yz$. Before division by~$(\log r)^2$, the sum is~$2\pi\log r+O(1)$. Indeed, off the origin the squared coordinate increments of~$\log|y-x|$ sum to~$|y-x|^{-2}+O(|y-x|^{-3})$. Integration over unit squares gives the same summable error in replacing this sum by the radial integral, and truncation at~$r$ contributes~$O(1)$. Thus the spherical Hessian of~$F_x$ is bounded above by~$a_\beta=(1+o(1))/u$ times the metric, uniformly in the pins and strengths.
+This fixes the boundary. Differentiating the marginal free energy along the circle subtracts a variance, so its second derivative is at most~$\beta\sum_e(f_y-f_z)^2$, where~$e=yz$. Before division by~$(\log r)^2$, the sum is~$2\pi\log r+O(1)$. Indeed, off the origin the squared coordinate increments of~$\log|y-x|$ sum to~$|y-x|^{-2}+O(|y-x|^{-3})$. Integration over unit squares gives the same summable error in replacing this sum by the radial integral, and truncation at~$r$ contributes~$O(1)$. Thus the spherical Hessian of~$F_x$ is bounded above by~$\kappa_\beta=(1+o(1))/u$ times the metric, uniformly in the pins and strengths.
 
 For a unit vector~$b$, set~$z=b\cdot q_x$, $Y=\nabla z$ on~$\sphere^2$, and~$M=\E z^2$. Since~$|Y|^2=1-z^2$, $\operatorname{div}Y=-2z$ and~$\nabla_Y Y=-zY$, integration by parts against~$e^{-F_x}$ gives
 \begin{equation}
  \E(zYF_x)=1-3M\,,\qquad
- \E[(YF_x)^2]=\E\bigl[\nabla^2F_x(Y,Y)-3zYF_x\bigr]\le a_\beta+6\,.
+ \E[(YF_x)^2]=\E\bigl[\nabla^2F_x(Y,Y)-3zYF_x\bigr]\le\kappa_\beta+6\,.
 \end{equation}
-Cauchy--Schwarz gives~$(1-3M)^2\le M(a_\beta+6)$. If~$M\le2u$, then~$M/u\ge(1-6u)^2/(1+6u+o(1))$. At our choice of~$u$ this last expression tends to~$529/600>7/8$. Thus~$M\ge7u/8$ for large~$\beta$, also when~$M>2u$. If both ends of a bond are in the indicated interior, Cauchy--Schwarz on their projections onto~$b^\perp$ gives~$\E(b\cdot K_e b)\le1-7u/8$. The remaining bonds form an~$O(1/\beta)$ fraction in each coordinate direction. Using the nonnegative weights and dropping the variance in~\eqref{eq:hessian} proves~\eqref{eq:quant-initial}.
+Cauchy--Schwarz gives~$(1-3M)^2\le M(\kappa_\beta+6)$. If~$M\le2u$, then~$M/u\ge(1-6u)^2/(1+6u+o(1))$. At our choice of~$u$ this last expression tends to~$529/600>7/8$. Thus~$M\ge7u/8$ for large~$\beta$, also when~$M>2u$. For any unit~$B\in\so(3)$ let~$b$ span its kernel with~$|b|=1$. Then~$-B^2=\Id-bb^T$ and~$B\cdot K_e B=q_x^T(\Id-bb^T)q_y$ by~\eqref{eq:bond-second-matrix}. If both ends are in the indicated interior, Cauchy--Schwarz on their projections onto~$b^\perp$ gives~$\E(B\cdot K_e B)\le1-7u/8$. The remaining bonds form an~$O(1/\beta)$ fraction in each coordinate direction. Using the nonnegative weights and dropping the variance in~\eqref{eq:hessian} proves~\eqref{eq:quant-initial}.
 
 \subsection{Current estimates on a cell}
 
@@ -512,7 +614,7 @@ We shall use the following uniform version of the argument for~\eqref{eq:current
  \qquad(1\le p<\infty)\,.
  \label{eq:quant-moments}
 \end{equation}
-First restrict one component to a patch of lattice side~$d$ whose triple lies inside the square. For a scalar test~$g$ supported on the patch put~$H=\sup|g|+d\sup|\nabla g|$ in lattice coordinates. Use a cutoff equal to~$(y_\mu-y_{0,\mu})/d$ near the patch with centre~$y_0$, supported in its triple and of gradient at most~$C/d$. Its score~$Y$ about a unit axis~$b$ satisfies~$\|Y\|_{2p}\le C_p\sqrt\beta$ by~\eqref{eq:score}. For a perpendicular axis~$a$, take~$f=\arcsin(g/N)$ with~$N=C\sqrt{1+\beta}\,H$ when~$H>0$. Then~$\beta E(f)\le C$, so~\eqref{eq:axis-density} bounds~$\|Y(q^{\pm f})\|_p$ by~$C_p\sqrt\beta$. In~\eqref{eq:transverse-current} with normalization~$d^{-1}$, the sum of the midpoint errors after multiplication by~$N$ is~$O(\beta H)$, since each of the~$O(d^2)$ terms has a cutoff increment~$O(d^{-1})$ and an angle error~$O(H/(Nd))$. The commutator of the rotations about~$a$ and~$b$ produces the current component~$a\times b$. Its patch norm is at most~$C_p(1+\beta)H$.
+First restrict one component to a patch of lattice side~$d$ whose triple lies inside the square. For a scalar test~$g$ supported on the patch put~$H=\sup|g|+d\sup|\nabla g|$ in lattice coordinates. Use a cutoff equal to~$(y_\mu-y_{0,\mu})/d$ near the patch with centre~$y_0$, supported in its triple and of gradient at most~$C/d$. Choose unit generators~$b_1,b_2$ with~$[b_1,b_2]$ equal to the chosen basis element. The cutoff score~$Y$ for~$b_2$ satisfies~$\|Y\|_{2p}\le C_p\sqrt\beta$ by~\eqref{eq:score}. For rotations generated by~$b_1$, take~$f=\arcsin(g/N)$ with~$N=C\sqrt{1+\beta}\,H$ when~$H>0$. Then~$\beta E(f)\le C$, so~\eqref{eq:axis-density} bounds~$\|Y(q^{\pm f})\|_p$ by~$C_p\sqrt\beta$. In~\eqref{eq:transverse-current} with normalization~$d^{-1}$, the sum of the midpoint errors after multiplication by~$N$ is~$O(\beta H)$, since each of the~$O(d^2)$ terms has a cutoff increment~$O(d^{-1})$ and an angle error~$O(H/(Nd))$. Thus the patch norm of the component~$[b_1,b_2]$ is at most~$C_p(1+\beta)H$.
 
 To sum patches, subdivide the square dyadically, stopping at maximal squares whose distance to the boundary is at least four times their side. Their fixed small enlargements have bounded overlap and intersecting enlargements have comparable sides, by maximality. Bumps equal to one on each square and supported in these enlargements, divided by their sum, form a partition with gradients~$O(d^{-1})$ on side~$d$. At that scale the squares lie in a boundary strip of width~$O(d)$, so there are~$O(S/d)$ of them. The normalization changes by~$d/S$ in each patch. Summing over~$O(\log(2+S))$ scales of side at least one proves~\eqref{eq:quant-moments}. The remaining boundary strip contains~$O(S)$ bonds and costs~$O(\beta\|G\|_\infty)$ directly. The same proof applies to Lipschitz fields with the Lipschitz norm.
 
@@ -529,28 +631,28 @@ where~$c^+$ is the concentric triple, using periodic extensions for trigonometri
  &\le P(\beta)\bigl[D_c(F)N_c(G)+N_c(F)D_c(G)\bigr]\,.
  \label{eq:quantitative-cell-error}
 \end{align}
-The second bound follows by subtracting the centre values. Here fields and currents may be complex, with conjugation in the first argument of each bilinear estimate, and~$a\otimes x$ denotes the two columns~$a x_\mu$.
+The second bound follows by subtracting the centre values. Here fields and currents may be complex, with conjugation in the first argument of each bilinear estimate, and a twist~$A$ acts on~$x\in\R^2$ by~$Ax=\sum_\mu x_\mu A_\mu\in\so(3)$. The columns of~$a\otimes x$ are~$x_\mu a$.
 
-Let~$\Phi(\omega)=-\sum_c\log Z_c(\omega)$ be the action of the cell boundaries. In what follows~$\E$ includes the law of~$\omega$ at zero twist and, once introduced, the independent Gaussian variables. Write~$j(F)=j_\omega(F)$ as in~\eqref{eq:conditional-current}. For a scalar function~$w$ vanishing on the outer boundary, let~$D_w$ rotate the spins about a fixed unit vector~$a$ through angles~$tw(x/S)$ at~$t=0$. Define the centred difference~$(d_S w)_\mu(z)=S[w(z+e_\mu/(2S))-w(z-e_\mu/(2S))]$ and let~$m_e(w)=(w(x/S)+w(y/S))/2$ be the endpoint average, also for vector fields. Rotating both pins and interior in each cell gives
+Let~$\Phi(\omega)=-\sum_c\log Z_c(\omega)$ be the action of the cell boundaries. In what follows~$\E$ includes the law of~$\omega$ at zero twist and, once introduced, the independent Gaussian variables. Write~$j(F)=j_\omega(F)$ as in~\eqref{eq:conditional-current}. For a scalar function~$w$ vanishing on the outer boundary, let~$D_w$ differentiate the site rotations~$\exp(tw(x/S)a)$ at~$t=0$, with a fixed unit~$a\in\so(3)$. Define the centred difference~$(d_S w)_\mu(z)=S[w(z+e_\mu/(2S))-w(z-e_\mu/(2S))]$ and let~$m_e(w)=(w(x/S)+w(y/S))/2$ be the endpoint average, also for matrix fields. Rotating both pins and interior in each cell gives
 \begin{align}
  D_w^2\Phi&=L^{-2}\sum_c\mathcal H_c(a\otimes d_Sw,a\otimes d_Sw)\,,\label{eq:quant-ring-hess}\\
- D_wj(F)&=j(m(w)F')+L^{-2}\sum_c\mathcal H_c(F,a\otimes d_S w)\,,\qquad F'=-a\times F\,,
+ D_wj(F)&=j(m(w)F')+L^{-2}\sum_c\mathcal H_c(F,a\otimes d_S w)\,,\qquad F'=-[a,F]\,,
  \label{eq:quant-ring-current}
 \end{align}
-where the derivative formula is first taken for real~$F$. For a vector field~$\zeta$ write~$\zeta_x=\zeta(x/S)$ and~$D_\zeta q_x=\zeta_x\times q_x$. The product rule and the vector triple product give
+where the derivative formula is first taken for real~$F$. For a field~$\zeta$ with values in~$\so(3)$ write~$\zeta_x=\zeta(x/S)$ and~$D_\zeta q_x=\zeta_x q_x$. Differentiating~\eqref{eq:bond-current-matrix} and grouping the sum and difference of the endpoint generators gives
 \begin{equation}
- D_\zeta s_e=K_e(\zeta_y-\zeta_x)+\tfrac12(\zeta_x+\zeta_y)\times s_e\,.
+ D_\zeta s_e=K_e(\zeta_y-\zeta_x)+[m_e(\zeta),s_e]\,.
  \label{eq:quant-bond-ward}
 \end{equation}
 The first term and the derivative of the Gibbs density give the Hessian in~\eqref{eq:quant-ring-current}. The second term produces~$F'$. For~$\zeta$ zero on the outer boundary, integration by parts in product area gives~$\E[D_\zeta X_Q(G)]=\E[X_Q(d_S\zeta)X_Q(G)]$ for real tests. Complexification yields the identity
 \begin{equation}
  \E[\overline{X_Q(d_S\zeta)}X_Q(G)]
  = S^{-2}\E\sum_e w_e\,\overline{(d_S\zeta)_e}\cdot K_eG_e
-   +\E X_Q(G\times\overline{m(\zeta)})\,.
+   +\E X_Q([G,\overline{m(\zeta)}])\,.
  \label{eq:quant-ward}
 \end{equation}
 
-Write~$O_c(w)=\exp(w(z_c)[a])$ acting on both columns and~$H_c^w$ for the stiffness after the boundary rotation. We shall also use
+Write~$O_c(w)=\operatorname{Ad}_{\exp(w(z_c)a)}$ acting on both columns and~$H_c^w$ for the stiffness after the boundary rotation. We shall also use
 \begin{equation}
  \|O_c(w)^TH_c^wO_c(w)-H_c^\omega\|\le P(\beta)D_c(w)\,.
  \label{eq:quant-rotate-cell}
@@ -569,13 +671,13 @@ Fix~$0<\delta<1$. During the iteration suppose~$h_R\le h$ with~$\delta\le h\le\b
 \end{equation}
 We use Fourier frequencies~$k\in2\pi\Z^2$ of the unit torus. The current tests in the variance argument have frequencies of size~$O(K)$. We write~$\varepsilon_\beta$ for errors bounded by~$C_N\beta^{-N}$ for every fixed~$N$, uniformly in the step and the pins. Both~$P(\beta)/M$ and~$L^p/R_0$ have this property for fixed~$p$. In particular a centred difference can be replaced by a derivative in a smooth trigonometric test with error~$\varepsilon_\beta$, even in sums with a fixed power of~$L$ terms. Indeed the Taylor error in~$C^1$ is~$O(S^{-1})$ times a fixed derivative norm, the frequencies and these norms are polynomial in~$L$, and~$S\ge R_0$. We apply this observation only to lattice Taylor errors.
 
-Let~$P_a$ project both columns onto the axis~$a$, and set~$C_c=v\Id-H_c^\omega-\gamma P_a\ge\gamma\Id$. Independently of the spins, take independent standard six-dimensional Gaussians~$n_c$ and independent two-dimensional Gaussians~$y_c$ of covariance~$\gamma\Id$, the two families independent. Define
+Let~$P_a$ project both columns onto~$\R a\subset\so(3)$, and set~$C_c=v\Id-H_c^\omega-\gamma P_a\ge\gamma\Id$. Independently of the spins, take independent standard Gaussians~$n_c$ on~$\so(3)^2$ and independent two-dimensional Gaussians~$y_c$ of covariance~$\gamma\Id$, the two families independent. Define
 \begin{align}
  J(F)&=j(F)+L^{-1}\sum_c F_c\cdot\bigl(\sqrt{C_c}\,n_c+a\otimes y_c\bigr)\,,\label{eq:quant-aug}\\
  \Var J(A)&=v|A|^2-A\cdot(H_{Q_{LR}}A)\qquad(A\text{ real and constant})\,.
  \label{eq:augmented-current-variance}
 \end{align}
-Indeed the conditional variance of the added term is~$L^{-2}\sum_c A\cdot((v\Id-H_c^\omega)A)$, and~\eqref{eq:split} gives the identity. This variance identity also holds for commuting twists. Its right side is independent of~$a$, so the rotation axis may be chosen separately for each~$A$. The lower bound will use the transverse direction~$F'=-a\times F$ in~\eqref{eq:quant-ring-current}.
+Indeed the conditional variance of the added term is~$L^{-2}\sum_c A\cdot((v\Id-H_c^\omega)A)$, and~\eqref{eq:split} gives the identity. This variance identity also holds for commuting twists. Its right side is independent of~$a$, so the generator may be chosen separately for each~$A$. The lower bound will use the transverse direction~$F'=-[a,F]$ in~\eqref{eq:quant-ring-current}.
 
 For trigonometric fields of band~$O(K)$, meaning that all their frequencies have length at most a fixed multiple of~$K$, one has
 \begin{equation}
@@ -593,7 +695,7 @@ Write~$e_k(z)=e^{ik\cdot z}$. Take~$b=\lceil\log\beta\rceil$ and set
 \end{equation}
 The last equality follows by bounded convergence. The cutoff is zero on the boundary, has band~$O(b)$ and the sum of its absolute Fourier coefficients is at most four, by the binomial formula. Fixed powers have the same bounds up to constants, and differentiation of order~$j$ costs at most~$C_j b^j$ in this coefficient norm.
 
-Let~$M\le|k|\le CK$ and let~$\xi,\xi_1$ be fixed positive integer powers of~$\psi$. Set~$\zeta=r\xi e_k/(i|k|)$, where~$r$ is a constant spin vector of norm at most one. For~$G=B\xi_1e_k$ with~$|B|\le1$, or~$G=\nabla(r_1\xi_1e_k/(i|k|))$ with~$|r_1|\le1$, we have
+Let~$M\le|k|\le CK$ and let~$\xi,\xi_1$ be fixed positive integer powers of~$\psi$. Set~$\zeta=r\xi e_k/(i|k|)$, where~$r\in\so(3)$ is constant with~$|r|\le1$. For~$G=B\xi_1e_k$ with~$|B|\le1$, or~$G=\nabla(r_1\xi_1e_k/(i|k|))$ with~$|r_1|\le1$, we have
 \begin{equation}
  \E[\overline{J(\nabla\zeta)}J(G)]
     =v\int\overline{\nabla\zeta}\cdot G+\varepsilon_\beta\,.
@@ -607,7 +709,7 @@ To prove this, condition the product~$\overline{X_Q(F)}X_Q(G)$ on the cell bound
  |E(F,G)|&\le P(\beta)(K/L)\|F\|_2\|G\|_2\,.
  \end{aligned}
 \end{equation}
-For~$F=d_S\zeta$, equation~\eqref{eq:quant-ward} cancels the contact term and leaves~$\E X_Q(G\times\overline{m(\zeta)})$. The two phases cancel, leaving a test of~$C^1$ norm at most~$P(\beta)/|k|$ because the endpoint phase factors are constants in~$z$. Equation~\eqref{eq:quant-moments} bounds its mean by~$\varepsilon_\beta$. Replacing the differences by derivatives now gives~\eqref{eq:quant-ward-band}.
+For~$F=d_S\zeta$, equation~\eqref{eq:quant-ward} cancels the contact term and leaves~$\E X_Q([G,\overline{m(\zeta)}])$. The two phases cancel, leaving a test of~$C^1$ norm at most~$P(\beta)/|k|$ because the endpoint phase factors are constants in~$z$. Equation~\eqref{eq:quant-moments} bounds its mean by~$\varepsilon_\beta$. Replacing the differences by derivatives now gives~\eqref{eq:quant-ward-band}.
 
 \subsection{Differentiation in the rotation angles}
 
@@ -616,7 +718,7 @@ Let~$\mathcal P$ be the real span of~$\psi$ times the real Fourier modes with~$|
  p_\alpha=(\gamma L)^{-1}\sum_c\nabla g_\alpha(z_c)\cdot y_c,\qquad
  \theta=\sum_\alpha p_\alpha g_\alpha\,.
 \end{equation}
-Exact quadrature gives~$\E p_\alpha p_\nu=\gamma^{-1}\mathbf1_{\alpha=\nu}$. By orthogonal projection of the Gaussian vector~$(y_c)$, its residual~$y_c^0=y_c-\gamma\nabla\theta(z_c)/L$ is independent of~$p$. With~$R_a(w)$ denoting the site rotations of angle~$w$, introduce
+Exact quadrature gives~$\E p_\alpha p_\nu=\gamma^{-1}\mathbf1_{\alpha=\nu}$. By orthogonal projection of the Gaussian vector~$(y_c)$, its residual~$y_c^0=y_c-\gamma\nabla\theta(z_c)/L$ is independent of~$p$. With~$R_a(w)$ denoting the site rotations~$\exp(w a)$, introduce
 \begin{equation}
  \omega^0=R_a(-\theta)\omega,\qquad
  n_c^0=O_c(\theta)^T n_c-(C_c^0)^{1/2}(a\otimes\nabla\theta(z_c))/L\,,
@@ -657,10 +759,10 @@ Suppose a real family of at most~$CK^2$ directions satisfies
 \end{equation}
 For real band fields~$F$ with both columns perpendicular to~$a$ we claim
 \begin{equation}
- \E\sum_i|\partial_iJ(F)-J(w_iF')|^2\le\varepsilon_\beta\|F\|_2^2,\qquad F'=-a\times F\,.
+ \E\sum_i|\partial_iJ(F)-J(w_iF')|^2\le\varepsilon_\beta\|F\|_2^2,\qquad F'=-[a,F]\,.
  \label{eq:quant-transverse}
 \end{equation}
-To verify it, let~$w=\sum_i d_iw_i$ and put~$\Omega_c=w(z_c)[a]$. Differentiating the square root gives~$\partial_w\sqrt{C_c}=[\Omega_c,\sqrt{C_c}]+\Gamma_c(w)$ with~$\|\Gamma_c(w)\|\le P(\beta)D_c(w)$ by~\eqref{eq:quant-rotate-cell}. Indeed, in an eigenbasis of~$C_c$ the derivative of the square root divides each entry by~$\sqrt{\lambda_i}+\sqrt{\lambda_j}\ge2\sqrt\gamma$. The same Lipschitz bound between two positive matrices follows by solving~$\sqrt{C_1}X+X\sqrt{C_2}=C_1-C_2$ in their two eigenbases.
+To verify it, let~$w=\sum_i d_iw_i$ and put~$\Omega_c=w(z_c)\operatorname{ad}_a$. Differentiating the square root gives~$\partial_w\sqrt{C_c}=[\Omega_c,\sqrt{C_c}]+\Gamma_c(w)$ with~$\|\Gamma_c(w)\|\le P(\beta)D_c(w)$ by~\eqref{eq:quant-rotate-cell}. Indeed, in an eigenbasis of~$C_c$ the derivative of the square root divides each entry by~$\sqrt{\lambda_i}+\sqrt{\lambda_j}\ge2\sqrt\gamma$. The same Lipschitz bound between two positive matrices follows by solving~$\sqrt{C_1}X+X\sqrt{C_2}=C_1-C_2$ in their two eigenbases.
 
 Differentiation of~$n_c$ at fixed~$n_c^0$ gives~$\Omega_c n_c+L^{-1}O_c(\theta)(C_c^0)^{1/2}(a\otimes\nabla w(z_c))$. The commutator and the term~$\Omega_c n_c$ produce the noise part of~$J(wF')$. The~$y_c$ term pairs to zero. On the event above,~\eqref{eq:quant-rotate-cell} and the square-root bound give~$\sqrt{C_c}\,O_c(\theta)(C_c^0)^{1/2}(a\otimes x)=C_c(a\otimes x)+O(P(\beta)\rho|x|)$. Adding the Hessian term in~\eqref{eq:quant-ring-current} therefore leaves the contraction of~$F_c$ with~$(H_c^\omega+C_c)(a\otimes\nabla w(z_c))$, which vanishes since~$F_c\perp a$ in each column. By~\eqref{eq:quant-sampling} the errors are at most~$P(\beta)(K/L+\rho)\|F\|_2\|\nabla w\|_2$, plus a lattice Taylor error for~$m(w)-w$ and~$d_S w-\nabla w$. These bounds apply to a linear functional of~$d$ for every~$|d|\le1$. Its squared norm is the sum of its squared values on the coordinate vectors.
 
@@ -690,7 +792,7 @@ Each~$p_H$ has mass bounded above and below by constants. Summing separately ove
 
 For each pair~$\{k,-k\}$ fix a representative. The two real modes~$\varphi_i=\sqrt2\cos(k\cdot z),\sqrt2\sin(k\cdot z)$ have quadratures~$\widetilde\varphi_i=\sqrt2\sin(k\cdot z),-\sqrt2\cos(k\cdot z)$, so~$\nabla\widetilde\varphi_i=k\varphi_i$. Include the constant real mode when the band contains zero. The index~$k_i$ denotes the representative for both real modes. A unitary change from each real pair to~$e_k,e_{-k}$ preserves sums of squared norms.
 
-Fix a unit spin axis~$r\perp a$ and put~$r'=-a\times r$. For probe modes~$2M\le|k_p|\le4M$ and direction modes~$|k_i|\le K$, set
+Fix a unit~$r\in\so(3)$ orthogonal to~$a$ and put~$r'=-[a,r]$. For probe modes~$2M\le|k_p|\le4M$ and direction modes~$|k_i|\le K$, set
 \begin{equation}
  G_p^r=r\otimes\nabla(\psi\widetilde\varphi_p/|k_p|),\qquad
  \lambda_p=|k_p|^{-2},\qquad w_i=\sqrt{w(k_i)}\,\psi\varphi_i\,.
@@ -727,7 +829,7 @@ Pair opposite probe frequencies at fixed~$n$. The cross term cancels, leaving at
 
 \subsection{The decrease on one step}
 
-Fix a real constant twist~$A$ of norm one. Choose~$a$ perpendicular to both columns and put~$A'=-a\times A$. Thus~$|A'|=1$ and~$(A')'=-A$. This is the nonabelian input to the variance gain. Differentiating a transverse current about~$a$ produces another unit spin direction in~\eqref{eq:quant-transverse}. For each real mode in~$\mathcal A$, put
+Fix a real constant twist~$A$ of norm one. Choose a unit~$a\in\so(3)$ perpendicular to both columns and put~$A'=-[a,A]$. In a frame with~$a=J_{12}$, the map~$\operatorname{ad}_a$ sends~$J_{13}$ to~$J_{23}$ and~$J_{23}$ to~$-J_{13}$. Thus~$|A'|=1$ and~$(A')'=-A$. This norm-preserving action on the transverse test directions in~\eqref{eq:quant-transverse} is the nonabelian input to the variance gain. For each real mode in~$\mathcal A$, put
 \begin{equation}
  u_i=\frac{\chi\varphi_i}{|k_i|},\qquad
  G_i^B=(B\widehat k_i)\otimes\nabla\!\left(\frac{\chi\widetilde\varphi_i}{|k_i|}\right),\qquad
@@ -766,7 +868,7 @@ For fixed~$n$, sum over~$k,l\in\mathcal A$ with~$k+l=n$. Their weight satisfies
 \end{align}
 For~$|n|<2M$, Cauchy--Schwarz bounds the sum by~$\sum_{|k|\ge M}|k|^{-4}=O(M^{-2})$. For~$|n|\ge2M$, on~$|k|\le |n|/2$ one has~$|l|^{-2}\le4|n|^{-2}$. Summing~$|k|^{-2}$ costs~$T$, while summing~$|k|^{-1}/|n|$ costs only a constant. The same holds with~$k,l$ interchanged. On the remainder with~$|k|\le2|n|$ there are~$O(|n|^2)$ terms of size~$O(|n|^{-4})$. The tail~$|k|>2|n|$ is bounded by summing~$C|k|^{-4}$.
 
-To apply~\eqref{eq:quant-weighted-currents}, factor all fields as~$\psi^2 e_n B_{kl}(z)$, with values in the two spin directions perpendicular to~$a$. If the Fourier coefficients of~$B_{kl}$ have a common majorant of sum~$H$ supported at shifts~$O(b)$, their weighted sum of squared current norms is at most~$C H^2(1+T)v(v+W)$. Indeed Cauchy--Schwarz with the absolute coefficients costs one factor~$H$. Apply~\eqref{eq:quant-pair-sum}, shift~$n$ by the Fourier index, then apply~\eqref{eq:quant-weighted-currents} in an orthonormal spin basis. The shift changes~$(M+|n|)^{-2}$ by a bounded factor and~$|n|+O(b)<4K_1$. With the improved weights above the same argument omits~$1+T$.
+To apply~\eqref{eq:quant-weighted-currents}, factor all fields as~$\psi^2 e_n B_{kl}(z)$, with values in~$a^\perp\subset\so(3)$ in each column. If the Fourier coefficients of~$B_{kl}$ have a common majorant of sum~$H$ supported at shifts~$O(b)$, their weighted sum of squared current norms is at most~$C H^2(1+T)v(v+W)$. Indeed Cauchy--Schwarz with the absolute coefficients costs one factor~$H$. Apply~\eqref{eq:quant-pair-sum}, shift~$n$ by the Fourier index, then apply~\eqref{eq:quant-weighted-currents} in an orthonormal basis of~$a^\perp$. The shift changes~$(M+|n|)^{-2}$ by a bounded factor and~$|n|+O(b)<4K_1$. With the improved weights above the same argument omits~$1+T$.
 
 In~\eqref{eq:quant-main-symbol} the leading term has such a majorant of sum~$C$. The derivative term, divided by~$\psi^2=\chi$, has majorant of sum~$Cb/M$. Thus the leading array has polynomial second moment, and discarding both this derivative error and the earlier differentiation error changes the crossed pairing by~$\varepsilon_\beta$. The part with~$|n|<2M$ is already bounded by~$Cv(v+W)$.
 
@@ -780,7 +882,7 @@ For the remaining pair both spatial coordinates are perpendicular to~$n$. The pr
 \begin{equation}
  |\sin\angle(k,n)\sin\angle(l,n)|\le\min(1,|k|/|n|,|l|/|n|)\,.
 \end{equation}
-Indeed~$|l\times n|=|l\times k|\le |k||l|$ in the plane, and the same holds with~$k,l$ reversed. Cauchy--Schwarz bounds the current pairing by this product times the sum of coordinate current second moments for~$\chi^2 e_n$. Apply~\eqref{eq:quant-pair-angle} and~\eqref{eq:quant-weighted-currents} with the remaining multiplier~$\chi^2/\psi^2=\psi^2$. The result is~$Cv(v+W)$, proving~\eqref{eq:quant-main-cross}.
+Indeed~$|\det(l,n)|=|\det(l,k)|\le |k||l|$ in the plane, and the same holds with~$k,l$ reversed. Cauchy--Schwarz bounds the current pairing by this product times the sum of coordinate current second moments for~$\chi^2 e_n$. Apply~\eqref{eq:quant-pair-angle} and~\eqref{eq:quant-weighted-currents} with the remaining multiplier~$\chi^2/\psi^2=\psi^2$. The result is~$Cv(v+W)$, proving~\eqref{eq:quant-main-cross}.
 
 Finally~$\mathcal S=\sum_i\partial_i^*Y_i$ has mean zero, and~$\Cov(J(A),\mathcal S)=\sum_i\E[(\partial_iJ(A))Y_i]$. Combining Cauchy--Schwarz with~\eqref{eq:quant-ibp} and~\eqref{eq:quant-signal}--\eqref{eq:quant-main-cross} yields, for some nonnegative~$e_\beta=O_N(\beta^{-N})$ for every~$N$,
 \begin{equation}
@@ -826,12 +928,13 @@ The family of profiles is fixed. Choose a fixed integer~$p$ larger than the poly
 Since~$u=1/144$, equation~\eqref{eq:mass-rate} gives~\eqref{eq:mass-lower-bound} with~$c_0=(\log2)/(2\sqrt2)$. For~$n>3$ the conditional three-component strengths~$b_{zw}r_zr_w$ in the proof of Theorem~\ref{thm:decay} still lie in~$[0,\beta]$, so the same~$m_\beta$ works.\qedhere
 \end{proof}
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem{o3} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026/massive-continuum-o3.pdf}{\emph{The canonical massive continuum limit of the two-dimensional $O(3)$ model}}, October 4, 2026.
 \bibitem{o4} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/paper.pdf}{\emph{Sharp mass bounds for the two-dimensional $O(4)$ model}}, September 23, 2026.
 \bibitem{fbj} M.~E.~Fisher, M.~N.~Barber and D.~Jasnow, \href{https://doi.org/10.1103/PhysRevA.8.1111}{\emph{Helicity modulus, superfluidity, and scaling in isotropic systems}}, Phys. Rev. A \textbf{8} (1973), 1111--1124.
 \bibitem{polyakov} A.~M.~Polyakov, \href{https://doi.org/10.1016/0370-2693(75)90161-6}{\emph{Interaction of Goldstone particles in two dimensions. Applications to ferromagnets and massive Yang--Mills fields}}, Phys. Lett. B \textbf{59} (1975), 79--81.
 \bibitem{bzj} E.~Br\'ezin and J.~Zinn-Justin, \href{https://doi.org/10.1103/PhysRevLett.36.691}{\emph{Renormalization of the nonlinear $\sigma$ model in $2+\epsilon$ dimensions---application to the Heisenberg ferromagnets}}, Phys. Rev. Lett. \textbf{36} (1976), 691--694.
 \bibitem{vdBM} J.~van den Berg and C.~Maes, \href{https://doi.org/10.1214/aop/1176988728}{\emph{Disagreement percolation in the study of Markov fields}}, Ann. Probab. \textbf{22} (1994), 749--763.
+\bibitem{on} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026/paper.pdf}{\emph{Exponential decay in two-dimensional classical $O(n)$ models}}, September 23, 2026.
 \end{thebibliography}
 \end{document}
