@@ -286,19 +286,25 @@ In spatial dimension~$d$, the first term is~$L^{d-2}$ times the average cell cur
 \begin{lemma}[Block inequality for the stiffness]\label{lem:block-bound}
 Let~$d=2$, $n\ge2$ and let~$L,R\ge1$ be integers. For any outer pins, bond strengths and unit twist~$A$ attaining~$h_{LR}$ on~$Q_{LR}$,
 \begin{equation}
- h_{LR}\le L^{d-2}h_R-\Var j_\omega(A)
- =h_R-\Var j_\omega(A)\le h_R\,. \label{eq:block-bound}
+ h_{LR}=L^{d-2}h_R
+ -\E\!\biggl[\underbrace{L^{-2}\sum_c\bigl(h_R-A\cdot(H_c^\omega A)\bigr)}_{d_\omega(A)}\biggr]
+ -\Var j_\omega(A)\le h_R\,.
+ \label{eq:block-bound}
 \end{equation}
+The expectation is over the internal grid spins~$\omega$ under the untwisted Gibbs measure on~$Q_{LR}$. For a cell-dependent twist~$U$, the summand defining~$d_\omega(U)$ is~$h_R|U_c|^2-U_c\cdot(H_c^\omega U_c)$, with~$U_c=U(z_c)$.
 \end{lemma}
 
 \begin{proof}
-Maximizing data exist by compactness and continuity. For these data~$A\cdot(H_Q A)=h_{LR}$, while~$A\cdot(H_c^\omega A)\le h_R$ for each cell~$c$ and every~$\omega$ by~\eqref{eq:stiffness}. Substitution in~\eqref{eq:split} and nonnegativity of the variance give~\eqref{eq:block-bound}.
+Maximizing data exist by compactness and continuity. For these data~$A\cdot(H_Q A)=h_{LR}$. Adding and subtracting~$h_R$ in each cell term of~\eqref{eq:split} gives the equality. By~\eqref{eq:stiffness}, $B\cdot(H_c^\omega B)\le h_R|B|^2$ for every constant twist~$B$, so~$d_\omega(U)\ge0$. Since~$d=2$ and the variance is nonnegative, the inequality follows.
 \end{proof}
 
-It remains to bound the variance from below.
+To bound the stiffness drop $\Delta = h_{R}-h_{LR}$ from below, either the mean cell deficit~$\E d_\omega(A)$ or the current variance~$\Var j_\omega(A)$ must be large.
+
+The following identity is key.
 
 \begin{lemma}\label{lem:transform}
-For smooth~$g:\overline D\to\SO(n)$ write~$\partial g=(\partial_1g,\partial_2g)$ and~$g_c=g(z_c)$. The angular velocity in direction~$\mu$ is~$(\partial_\mu g)g^T$ in the original spin coordinates and~$g^T\partial_\mu g$ in the moving frame. Both are skew-symmetric. Matrix multiplication on pairs acts componentwise. For a constant twist~$A$,
+For smooth~$g:\overline D\to\SO(n)$ write~$\partial g=(\partial_1g,\partial_2g)$ and~$g_c=g(z_c)$. Matrix multiplication on pairs acts componentwise.
+For a constant twist~$A$,
 \begin{align}
  j_{g\omega}(A)&=j_\omega(g^TAg)+L^{-2}\sum_c (g_c^TAg_c)\cdot H_c^\omega\bigl(g_c^T\partial g(z_c)\bigr)+O(L^{-1})\,, \label{eq:transform}\\
  A\cdot(H_c^{g\omega} A)&=(g_c^TAg_c)\cdot H_c^\omega(g_c^TAg_c)+O(L^{-1})\,. \label{eq:matrix-transform}
@@ -306,51 +312,88 @@ For smooth~$g:\overline D\to\SO(n)$ write~$\partial g=(\partial_1g,\partial_2g)$
 For~$|A|\le1$ the error constants depend only on~$\beta,n,R$ and a bound on~$\|g\|_{C^2}$.
 \end{lemma}
 
+Note the angular velocity in direction~$\mu$ is~$(\partial_\mu g)g^T$ in the original spin coordinates and~$g^T\partial_\mu g$ in the moving frame. Both are skew-symmetric.
+
 \begin{proof}
-In the cell integral at pins~$g\omega$ substitute~$q_x\mapsto g(x/S)q_x$. Taylor expansion about the edge midpoint~$z_e$, with~$g_e=g(z_e)$, gives
-\begin{align}
- V_c(gq)-V_c(q)&=L^{-1}X_c(g^T\partial g)+O(L^{-2})\,,\\
- g_e^Ts_e(gq)g_e&=s_e+S^{-1}K_e\bigl(g_e^T\partial_{\mu(e)}g(z_e)\bigr)+O(S^{-2})\,.
-\end{align}
-Indeed, in the frame~$g_e$ the rotations at~$x$ and~$y$ are~$\Id\mp g_e^T\partial_{\mu(e)}g(z_e)/(2S)+O(S^{-2})$, respectively. Pairing the second expansion with any skew matrix gives the symmetrized product in~\eqref{eq:bond-second-matrix}. At fixed~$R$ the normalized density changes by the factor~$1-L^{-1}(X_c(g^T\partial g)-\E_cX_c(g^T\partial g))+O(L^{-2})$. Hence
+Fix $\omega$ and write~$g_x=g(x/S)$. The exact change of variables for the current is
+\begin{subequations}
 \begin{equation}
- \E_{c,g\omega}X_c(A)=\E_c X_c(g^TAg)+L^{-1}\mathcal H_c(g^TAg,g^T\partial g)+O(L^{-2})\,.
+ j_{g\omega}(A)=j_g(A^g)\,,\qquad A_e^g=g_x^T A_{\mu(e)}g_x\qquad(e=x\to y)\,.
+ \label{eq:gauge-current-identity}
 \end{equation}
-Replacing~$g^TAg$ and~$g^T\partial g$ by their centre values in~$\mathcal H_c$ costs~$O(L^{-1})$ by~\eqref{eq:hessian-bound}. Summation in~\eqref{eq:conditional-current} gives~\eqref{eq:transform}. Replacing~$g$ by the rigid rotation~$g_c$ in~\eqref{eq:hessian} changes its bounded integrands and density by~$O(L^{-1})$, giving~\eqref{eq:matrix-transform}.
+Here~$j_g(B)$ is the derivative at~$t=0$ of the free energy with pins~$\omega$ and bond rotations~$e^{tB_e/S}g_x^Tg_y$. The substitution~$q'_x=g_xq_x$ in the partition function with pins~$g\omega$ preserves the product area measure. On each edge~$e=x\to y$, insert~$g_xg_x^T=\Id$ before~$g_y$ to obtain
+\begin{equation}
+ g_x^T e^{tA_{\mu(e)}/S}g_y
+ =\bigl(g_x^T e^{tA_{\mu(e)}/S}g_x\bigr)(g_x^Tg_y)
+ =e^{tA_e^g/S}g_x^Tg_y\,.
+\end{equation}
+Taking negative logarithms and differentiating at~$t=0$ gives~\eqref{eq:gauge-current-identity}.
+
+To expand~$j_g(A^g)$, we need the background bond~$g_x^Tg_y$ and its first variation~$S^{-1}g_x^TA_{\mu(e)}g_y$. Write~$U=g^TAg$ and, for each edge, put~$\mu=\mu(e)$, $z_e=(x+y)/(2S)$, $g_e=g(z_e)$ and~$U_e=g_e^TA_\mu g_e$. Taylor expansion about~$z_e$ gives
+\begin{equation}
+ g_x=g_e-\frac{\partial_\mu g(z_e)}{2S}+O(S^{-2})\,,\qquad
+ g_y=g_e+\frac{\partial_\mu g(z_e)}{2S}+O(S^{-2})\,.
+\end{equation}
+Since~$g_e^T\partial_\mu g(z_e)$ is skew-symmetric, multiplication gives
+\begin{equation}
+ \begin{aligned}
+ g_x^Tg_y&=\Id+S^{-1}g_e^T\partial_\mu g(z_e)+O(S^{-2})\,,\\
+ g_x^TA_\mu g_y&=U_e+\frac{(g_e^T\partial_\mu g(z_e))U_e+U_e(g_e^T\partial_\mu g(z_e))}{2S}+O(S^{-2})\,.
+ \end{aligned}
+ \label{eq:rotated-edge-expansion}
+\end{equation}
+\end{subequations}
+Fix a cell~$c$ and write~$w_{e,c}$ for its edge weights, with half weight along~$\partial c$. Write~$V_c$ for its untwisted action and~$\delta V_c=V_c(gq)-V_c(q)$. Since~$S=LR$, the bond derivatives in~\eqref{eq:bond-second-matrix} and~\eqref{eq:current} turn~\eqref{eq:rotated-edge-expansion} into
+\begin{equation}
+ \begin{aligned}
+ \delta V_c
+ &=-\sum_{e\in E(c)}w_{e,c}\,q_x^T(g_x^Tg_y-\Id)q_y
+ =L^{-1}X_c(g^T\partial g)+O(L^{-2})\,,\\
+ X_c(A)(gq)-X_c(U)(q)
+ &=-R^{-1}\sum_{e\in E(c)}w_{e,c}\,q_x^T(g_x^TA_\mu g_y-U_e)q_y\\
+ &=\frac{1}{LR^2}\sum_{e\in E(c)}w_{e,c}\,U_e\cdot K_e\bigl(g_e^T\partial_\mu g(z_e)\bigr)+O(L^{-2})\,.
+ \end{aligned}
+ \label{eq:rotated-cell-expansion}
+\end{equation}
+At fixed~$R$, the current~$X_c(g^T\partial g)$ is uniformly bounded in the spins and pins, so~\eqref{eq:rotated-cell-expansion} also gives a uniform expansion of the normalized density.
+\begin{subequations}
+\begin{equation}
+ \begin{aligned}
+ \E_{c,g\omega}X_c(A)
+ &=\E_c\!\left[X_c(A)(gq)\,\frac{e^{-\delta V_c}}{\E_c e^{-\delta V_c}}\right]\,,\\
+ \frac{e^{-\delta V_c}}{\E_c e^{-\delta V_c}}
+ &=1-L^{-1}\bigl(X_c(g^T\partial g)-\E_c X_c(g^T\partial g)\bigr)+O(L^{-2})\,.
+ \end{aligned}
+\end{equation}
+Multiplying by the expanded current produces the covariance under the original pins. By the cell version of~\eqref{eq:hessian},
+\begin{equation}
+ \begin{aligned}
+ \E_{c,g\omega}X_c(A)
+ &=\E_c X_c(U)+\frac{1}{LR^2}\sum_{e\in E(c)}w_{e,c}\,\E_c[U_e\cdot K_e\bigl(g_e^T\partial_\mu g(z_e)\bigr)]\\
+ &\qquad-L^{-1}\Cov_c\bigl(X_c(U),X_c(g^T\partial g)\bigr)+O(L^{-2})\\
+ &=\E_c X_c(U)+L^{-1}\mathcal H_c(U,g^T\partial g)+O(L^{-2})\,.
+ \end{aligned}
+\end{equation}
+The oscillations of~$U$ and~$g^T\partial g$ in~$c$ are~$O(R/S)=O(L^{-1})$. Thus~\eqref{eq:hessian-bound} gives~$\mathcal H_c(U,g^T\partial g)=U_c\cdot H_c^\omega\bigl(g_c^T\partial g(z_c)\bigr)+O(L^{-1})$. Summing the cell identity with the factor~$L^{-1}$ from~\eqref{eq:conditional-current} gives
+\begin{equation}
+ j_{g\omega}(A)
+ =\underbrace{L^{-1}\sum_c\E_c X_c(U)}_{j_\omega(U)}
+ +L^{-2}\sum_c U_c\cdot H_c^\omega\bigl(g_c^T\partial g(z_c)\bigr)+O(L^{-1})\,.
+\end{equation}
+\end{subequations}
+The total error is~$L^{-1}L^2 O(L^{-2})=O(L^{-1})$. Substituting~$U=g^TAg$ proves~\eqref{eq:transform}.
+
+For~\eqref{eq:matrix-transform}, replacing~$g$ on~$c$ by the rigid rotation~$g_c$ changes the bounded integrands and the normalized density in~\eqref{eq:hessian} by~$O(L^{-1})$. The rigid rotation conjugates each twist component by~$g_c$, giving the stated estimate.
 \end{proof}
 
 For commuting rotations Lemmas~\ref{lem:hessian}, \ref{lem:rotation-event} and~\ref{lem:transform} apply directly, as does the gradient estimate in Lemma~\ref{lem:compact}. The extension from gradients to bracket-valued test functions uses~\eqref{eq:transverse-current}.
 
-\paragraph{Idea of the proof of Proposition~\ref{lem:vanish}.}
-For a twist direction that attains~$h_{LR}$, the block identity~\eqref{eq:split} writes the drop~$\Delta=h_R-h_{LR}$ as the variance of the conditional current plus the mean deficit in the cell curvatures. If~$\Delta$ is small, the current is concentrated about its mean and the cell curvatures in that direction are close to~$h_R$ on average.
+% \paragraph{Idea of the proof of Proposition~\ref{lem:vanish}.}
+% For a twist direction that attains~$h_{LR}$, the block identity~\eqref{eq:split} writes the drop~$\Delta=h_R-h_{LR}$ as the variance of the conditional current plus the mean deficit in the cell curvatures. If~$\Delta$ is small, the current is concentrated about its mean and the cell curvatures in that direction are close to~$h_R$ on average.
 
-Lemma~\ref{lem:plane-rotations} is the decisive nonabelian step. In the frame chosen by Lemma~\ref{lem:twist-plane}, it constructs two families of rotations with the same averaged conjugated twist in~\eqref{eq:phase-twist}. Since the conditional current is linear in the twist, subtracting the two phase averages cancels the current. By~\eqref{eq:phase-velocity}, the difference of the averaged angular velocities is proportional to~$|[J,B_p]|^2J$. By Lemma~\ref{lem:transverse-brackets}, the squared bracket norm is zero for~$p=2$ and one for each transverse direction. The same count of~$n-2$ directions appears in Polyakov's one-loop stiffness calculation~\cite{polyakov}. For~$n=2$ the angular velocity difference therefore vanishes as well.
+% Lemma~\ref{lem:plane-rotations} is the decisive nonabelian step. In the frame chosen by Lemma~\ref{lem:twist-plane}, it constructs two families of rotations with the same averaged conjugated twist in~\eqref{eq:phase-twist}. Since the conditional current is linear in the twist, subtracting the two phase averages cancels the current. By~\eqref{eq:phase-velocity}, the difference of the averaged angular velocities is proportional to~$|[J,B_p]|^2J$. By Lemma~\ref{lem:transverse-brackets}, the squared bracket norm is zero for~$p=2$ and one for each transverse direction. The same count of~$n-2$ directions appears in Polyakov's one-loop stiffness calculation~\cite{polyakov}. For~$n=2$ the angular velocity difference therefore vanishes as well.
 
-Lemma~\ref{lem:current-response} turns this cancellation into a stiffness estimate. For each~$p$ it controls both families on the same event, with error~$O_\beta(\sqrt{\Delta})+O_{\beta,n,R}(L^{-1/2})$ in~\eqref{eq:finite-rotation-response}. When~$[J,B_p]\ne0$, pairing the angular velocity difference with the twist leaves a positive multiple of~$h_R$ in~\eqref{eq:finite-stiffness-gain}, since~$A_d\cdot J$ has the lower bound~\eqref{eq:plane-coefficient}. For sufficiently large~$L$, squaring this estimate gives the lower bound~$\Delta\ge c_{\beta,n}h_R^2$ in~\eqref{eq:scale-decrease}.
-
-Fix~$n\ge2$ and integers~$R,L\ge1$, and take maximizing data as in Lemma~\ref{lem:block-bound}. To compute the drop~$\Delta=h_R-h_{LR}$ in~\eqref{eq:split}, compare each cell curvature with its upper bound at scale~$R$. For a cell with boundary spins~$\omega$, \eqref{eq:stiffness} gives~$B\cdot(H_c^\omega B)\le h_R|B|^2$ for every constant twist~$B$. The shortfall in direction~$B$ is~$B\cdot(M_c B)$, where
-\begin{equation}
- M_c=h_R\Id-H_c^\omega\ge0\,. \label{eq:cell-deficit-matrix}
-\end{equation}
-Under a boundary rotation the twist~$g_c^TAg_c$ in~\eqref{eq:transform} can vary from cell to cell. For a test field~$U$, we therefore evaluate the curvature deficit in the direction~$U_c=U(z_c)$ in each cell and average over the~$L^2$ cells, as in~\eqref{eq:split}. This gives
-\begin{equation}
- d_\omega(U)=L^{-2}\sum_c U_c\cdot(M_c U_c)\,. \label{eq:cell-deficit}
-\end{equation}
-\begin{lemma}[Decomposition of the stiffness drop]\label{lem:stiffness-drop}
-Let the outer pins~$\tau$, bond strengths~$b$ and unit twist~$A$ attain~$h_{LR}$. Set~$\Delta=h_R-h_{LR}$ and take expectations over the internal grid spins~$\omega$ under the untwisted Gibbs measure on~$Q_{LR}$. Then
-\begin{equation}
- Y_\omega=\bigl(j_\omega(A)-\E j_\omega(A)\bigr)^2+d_\omega(A)\ge0\,,\qquad
- \E Y_\omega=\Var j_\omega(A)+\E d_\omega(A)=\Delta\,.
- \label{eq:one-step-deficit}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By~\eqref{eq:conditional-current} and the tower property, $\E j_\omega(A)=\E X_Q(A)$. Since~$|A|=1$, equations~\eqref{eq:cell-deficit-matrix} and~\eqref{eq:cell-deficit} give~$d_\omega(A)=h_R-L^{-2}\sum_c A\cdot(H_c^\omega A)\ge0$. Taking expectations and substituting~\eqref{eq:split} with~$A\cdot(H_Q A)=h_{LR}$ gives~\eqref{eq:one-step-deficit}.
-\end{proof}
-
-Thus to bound $\Delta$ from below, there must be dichotomy: either $\Var j_\omega(A)$ must be large 
-of if it is not then $\E d_\omega(A)$ must be large.
+% Lemma~\ref{lem:current-response} turns this cancellation into a stiffness estimate. For each~$p$ it controls both families on the same event, with error~$O_\beta(\sqrt{\Delta})+O_{\beta,n,R}(L^{-1/2})$ in~\eqref{eq:finite-rotation-response}. When~$[J,B_p]\ne0$, pairing the angular velocity difference with the twist leaves a positive multiple of~$h_R$ in~\eqref{eq:finite-stiffness-gain}, since~$A_d\cdot J$ has the lower bound~\eqref{eq:plane-coefficient}. For sufficiently large~$L$, squaring this estimate gives the lower bound~$\Delta\ge c_{\beta,n}h_R^2$ in~\eqref{eq:scale-decrease}.
 
 \begin{lemma}[Choice of rotation plane]\label{lem:twist-plane}
 For~$n\ge2$, let~$A=(A_1,A_2)$ be a unit twist with~$A_1,A_2\in\so(n)$ and put~$k=\lfloor n/2\rfloor$. One can choose a spatial direction~$d\in\{1,2\}$ and an orthonormal spin frame so that the component~$A_d$ and the plane generator~$J=J_{12}\in\so(n)$ satisfy
@@ -380,14 +423,37 @@ Let~$n\ge2$. In any orthonormal frame of~$\R^n$, set~$J=J_{12}$ and~$B_p=J_{1p}$
 For~$p=2$ one has~$B_2=J$, so~$[J,B_2]=0$. For~$3\le p\le n$, matrix multiplication gives~$[J,B_p]=J_{2p}$ and~$[B_p,J_{2p}]=J$. Each~$J_{2p}$ has norm one, so these~$n-2$ indices each contribute one to the sum.
 \end{proof}
 
-\begin{lemma}[Phase averages of plane rotations]\label{lem:plane-rotations}
+\begin{remark}[A closed loop with nonzero mean angular velocity]\label{rem:angular-velocity-loop}
+Take~$J=J_{23}$ and~$B=J_{12}$ in~$\so(3)$. For fixed~$0<\theta<1/2$, the loop
+$\gamma(t)=e^{tJ}e^{\theta B}e^{-tJ}$, $t\in\R/(2\pi\Z)$, rotates through angle~$\theta$ about an axis that turns once around the axis of~$J$.
+Differentiation gives~$\dot\gamma\gamma^{-1}=J-\gamma J\gamma^{-1}$.
+In~$\so(3)$ the component of~$\gamma J\gamma^{-1}$ along~$J$ is~$\cos\theta\,J$.
+Its perpendicular component makes one full turn and averages to zero.
+Thus, using~$Je_3=-e_2$, we obtain
+\begin{equation}
+ \begin{aligned}
+ \frac{1}{2\pi}\int_0^{2\pi}\dot\gamma(t)\gamma(t)^{-1}\,dt
+   &=(1-\cos\theta)J\,,\\
+ \int_{\sphere^1}\dot\gamma(t)\gamma(t)^{-1}e_3\,dt
+   &=-2\pi(1-\cos\theta)e_2\ne0\,.
+ \end{aligned}
+ \label{eq:closed-loop-velocity}
+\end{equation}
+For each~$p>2$, Lemma~\ref{lem:plane-rotations} uses this loop in the frame~$J=J_{12}$, $B_p=J_{1p}$.
+Three equally spaced phases give the full circle average of the conjugated twist, since its only nonconstant Fourier modes have orders one and two.
+Traversing the loop in opposite directions therefore gives the same averaged twist in~\eqref{eq:phase-twist}, while the mean angular velocity in direction~$d$ changes sign.
+Subtracting cancels the conditional current by linearity and leaves~$2(1-\cos\theta)J$ in~\eqref{eq:phase-velocity}. The proof detects this term by pairing it with~$A_d$, since~$A_d\cdot J>0$ by~\eqref{eq:plane-coefficient}.
+For~$p=2$ the generators commute, so the loop at fixed~$\theta$ is constant.
+\end{remark}
+
+\begin{lemma}\label{lem:plane-rotations}
 Let~$\theta\in C^1(D;\R)$. Write~$z=(z_1,z_2)\in D=(0,1)^2$ for the spatial point and choose a coordinate direction~$d\in\{1,2\}$. Fix an orthonormal spin frame and~$2\le p\le n$. Let~$J=J_{12}$, $B_p=J_{1p}$ and~$\gamma_p=|[J,B_p]|^2$ as in~\eqref{eq:transverse-count}. The coordinate~$z_d$ determines the phase~$\phi_\ell^\pm(z)=\pm z_d+2\pi\ell/3$ for~$\ell=0,1,2$. With rotation angle~$\theta(z)$, set
 \begin{equation}
  N_\ell^\pm(z)=e^{\phi_\ell^\pm(z)J}B_p e^{-\phi_\ell^\pm(z)J}\,,\qquad
  g_\ell^\pm(z)=\exp\bigl(\theta(z)N_\ell^\pm(z)\bigr)\in\SO(n)\,.
  \label{eq:axis-rotations}
 \end{equation}
-For every constant twist~$T\in\so(n)^2$, the two phase averages of the conjugated twist agree at each fixed~$z$,
+For constant~$T\in\so(n)^2$, the two phase averages of the conjugated twist agree at each fixed~$z$,
 \begin{subequations}\label{eq:axis-average}
 \begin{equation}
  \frac13\sum_{\ell=0}^2(g_\ell^+)^T T g_\ell^+
@@ -483,7 +549,7 @@ In the lattice application, an interior site~$x\in Q_S$ corresponds to~$z=x/S\in
 To compare the current~$j_{g\omega}(A)$ at rotated pins with the mean~$\E j_\omega(A)$ at the original pins, use~\eqref{eq:transform}. In the original cell variables the twist becomes~$g^TAg$, and the spatial variation of~$g$ contributes a term involving the cell Hessians~$H_c^\omega$. Replacing each~$H_c^\omega$ by~$h_R\Id$ gives the integral in~\eqref{eq:finite-rotation-response}. The left-hand side is the absolute difference between this approximation to~$j_{g\omega}(A)$ and the original mean.
 
 \begin{lemma}[Current response to the plane rotations]\label{lem:current-response}
-Take maximizing data as in Lemma~\ref{lem:stiffness-drop} and choose~$d$ and the frame for~$A$ by Lemma~\ref{lem:twist-plane}. There is a constant~$K_\beta\ge1$ depending only on~$\beta$ and the fixed~$\theta$. For each~$p$ and all sufficiently large~$L$, with probability at least~$1/2$ all six rotations~$g=g_\ell^\pm$ in~\eqref{eq:axis-rotations} simultaneously satisfy
+Take maximizing data as in Lemma~\ref{lem:block-bound} and choose~$d$ and the frame for~$A$ by Lemma~\ref{lem:twist-plane}. There is a constant~$K_\beta\ge1$ depending only on~$\beta$ and the fixed~$\theta$. For each~$p$ and all sufficiently large~$L$, with probability at least~$1/2$ all six rotations~$g=g_\ell^\pm$ in~\eqref{eq:axis-rotations} simultaneously satisfy
 \begin{equation}
  \left|j_\omega(g^TAg)-\E j_\omega(A)+h_R\int_D (\partial g)g^T\cdot A\,dz\right|
  \le 2K_\beta\sqrt{\Delta}+C_{\beta,n,R}L^{-1/2}\,.
@@ -508,9 +574,9 @@ For each of the two choices of~$d$ there are three phases per sign. Thus one~$M_
  K_\beta=(24M_\beta)^2\,.
  \label{eq:rotation-threshold}
 \end{equation}
-By Markov's inequality, \eqref{eq:one-step-deficit} and~\eqref{eq:rotation-event}, the probability that~$Y_{g\omega}>K_\beta\Delta$ is at most~$M_\beta K_\beta^{-1/2}$. This holds also for~$\Delta=0$, since then~$Y_\omega=0$ almost surely. The probability that~$d_\omega(g^T\partial g)>K_\beta$ is at most~$M_\beta/K_\beta$. Summing both bounds over the six profiles at this fixed~$p$ gives total exceptional probability at most~$12M_\beta K_\beta^{-1/2}=1/2$.
+By~\eqref{eq:block-bound}, the nonnegative sum~$(j_\omega(A)-\E j_\omega(A))^2+d_\omega(A)$ has expectation~$\Delta$. By Markov's inequality it exceeds~$K_\beta\Delta$ with probability at most~$K_\beta^{-1}$ (zero if~$\Delta=0$). Hence, by~\eqref{eq:rotation-event}, the probability that~$(j_{g\omega}(A)-\E j_\omega(A))^2+d_{g\omega}(A)>K_\beta\Delta$ is at most~$M_\beta K_\beta^{-1/2}$. The probability that~$d_\omega(g^T\partial g)>K_\beta$ is at most~$M_\beta/K_\beta$. Summing both bounds over the six profiles at this fixed~$p$ gives total exceptional probability at most~$12M_\beta K_\beta^{-1/2}=1/2$.
 
-On the complementary event~$E_p$, $|j_{g\omega}(A)-\E j_\omega(A)|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\partial g)\le K_\beta$ for every profile. Moreover, \eqref{eq:matrix-transform} and~$d_{g\omega}(A)\le K_\beta\Delta$ give~$d_\omega(g^TAg)\le K_\beta\Delta+C_{\beta,n,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c$ gives
+On the complementary event~$E_p$, $|j_{g\omega}(A)-\E j_\omega(A)|\le\sqrt{K_\beta\Delta}$ and~$d_\omega(g^T\partial g)\le K_\beta$ for every profile. Moreover, \eqref{eq:matrix-transform} and~$d_{g\omega}(A)\le K_\beta\Delta$ give~$d_\omega(g^TAg)\le K_\beta\Delta+C_{\beta,n,R}/L$. Cauchy--Schwarz for the positive semidefinite forms~$M_c=h_R\Id-H_c^\omega$ gives
 \begin{equation}
  \begin{aligned}
  \left|L^{-2}\sum_c(g_c^TAg_c)\cdot M_c\bigl(g_c^T\partial g(z_c)\bigr)\right|
@@ -602,7 +668,7 @@ which proves~\eqref{eq:step}.
 \end{proof}
 
 % \begin{proof}[Alternative proof of~\eqref{eq:step} by a limiting argument]
-% Fix~$n\ge2$ and choose~$R=R_j$ with~$h_R\to h_*=\inf_R h_R$. At each~$R_j$ choose~$L=L_j\to\infty$ so that the cell approximation errors are at most~$1/j$ for~$\|g\|_{C^2}\le j$. On~$Q_{LR}$ choose pins, strengths and a unit twist~$A_j$ with~$A_j\cdot(H_Q A_j)\ge h_{LR}-1/j$. Pass to a subsequence with~$A_j\to A$ in~$\so(n)^2$. Put~$m_j=\E j_\omega(A_j)$. By~\eqref{eq:split} and~\eqref{eq:cell-deficit},
+% Fix~$n\ge2$ and choose~$R=R_j$ with~$h_R\to h_*=\inf_R h_R$. At each~$R_j$ choose~$L=L_j\to\infty$ so that the cell approximation errors are at most~$1/j$ for~$\|g\|_{C^2}\le j$. On~$Q_{LR}$ choose pins, strengths and a unit twist~$A_j$ with~$A_j\cdot(H_Q A_j)\ge h_{LR}-1/j$. Pass to a subsequence with~$A_j\to A$ in~$\so(n)^2$. Put~$m_j=\E j_\omega(A_j)$. By~\eqref{eq:split} and the definition of~$d_\omega$ in~\eqref{eq:block-bound},
 % \begin{equation}
 %  \E d_\omega(A_j)+\Var j_\omega(A_j)\le h_R-h_*+1/j\longrightarrow0\,.
 %  \label{eq:stiffness-deficit}
