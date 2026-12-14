@@ -114,6 +114,33 @@ Since~$0\le h_R^{(n)}\le\beta$, the same result gives the quadratic recursion
 \end{equation}
 For~$n=2$ this holds for every~$L$, and for~$n\ge3$ one may omit the factor~$(n-2)/(n-1)$. For~$\beta>0$ any coefficient valid at all scales in~\eqref{eq:quadratic-decrease} satisfies~$c_{\beta,n}\le1/\beta$, by taking~$R=1$ in view of~\eqref{eq:stiffness-monotone}. This rules out~$c_{\beta,n}=a_\beta(n-2)$ with~$a_\beta>0$ independent of~$n$.
 
+\begin{remark}[Stiffness of the XY model]\label{rem:xy-stiffness}
+Let~$\beta_c$ be the critical inverse temperature of the nearest-neighbour XY model on~$\Z^2$, defined by the vanishing of the inverse correlation length along a coordinate axis~\cite[\S1]{xycrit}. Put~$h_\infty(\beta)=\inf_{R\ge1}h_R^{(2)}(\beta)$. The stiffness vanishes for~$\beta<\beta_c$ and jumps to~$2/\pi$ at~$\beta_c$. For every~$\beta>\beta_c$ we have~$h_\infty(\beta)>2/\pi$, with the quantitative bound
+\begin{equation}
+ \frac{1}{h_\infty(\beta)}\le\frac{\pi}{2}-\left(\frac{1}{\beta_c}-\frac{1}{\beta}\right)<\frac{\pi}{2}\,.
+ \label{eq:xy-stiffness}
+\end{equation}
+These conclusions follow by duality from~\cite[Lemma~2.2, Theorem~2.4, Proposition~4.1 and~\S6]{xycrit} and~\cite[Lemma~2.5]{xytemp}.
+%
+% To see this, expand each bond weight in Fourier modes. Integrating the interior spins imposes zero divergence on the integer currents at interior vertices only. Thus on edges not tangent to~$\partial Q_R$ the currents are the rotated gradients of~$\varphi/(2\pi)$, where~$\varphi$ is a free height on the~$R^2$ faces, defined modulo a common additive constant in~$2\pi\Z$. Indeed, the divergence constraints give zero circulation around every elementary dual square. The weight of a height increment~$2\pi j$ across~$e$ is proportional to the modified Bessel function~$I_j(b_e)$.
+%
+% The supremum in~\eqref{eq:stiffness} is attained with constant pins and~$b_e=\beta$. For the interior bonds, changing the pins inserts a linear phase in the characteristic function of the heights. By~\cite[Lemma~2.2(iii)]{xycrit} the Hessian of its negative logarithm is maximal at zero phase. There the Hessian is a covariance, increasing with each~$b_e$ by~\cite[Lemma~2.2(i)]{xycrit}. Indeed, in the subdivision used there the Gaussian precision on each of the~$N$ bonds replacing~$e$ is~$2\log(2N/b_e)$, with~$b_e=0$ obtained by continuity. The boundary bonds attain their maximal curvature for the same data.
+%
+% Identify the faces with~$B_R=\{0,\ldots,R-1\}^2$. Let~$\cL_R$ be its free graph Laplacian with unit edge weights and put~$g_R(x)=x_1/R$. A vertical twist of size~$t$ pairs~$t/R$ with the sum of the vertical currents. On interior bonds this gives the phase~$\pm t\langle\varphi,\cL_Rg_R\rangle/(2\pi)$ by summation by parts. The~$2R$ vertical boundary bonds contribute~$2R(\beta/2)/R^2$ to the curvature. By square symmetry the Hessian is scalar, so
+% \begin{equation}
+%  h_R^{(2)}(\beta)=\frac{\beta}{R}+\frac{a_R(\beta)}{4\pi^2}\,,\qquad
+%  a_R(\beta)=\Var_{B_R,\beta}^{\mathrm{free}}\langle\varphi,\cL_Rg_R\rangle\,.
+%  \label{eq:xy-height}
+% \end{equation}
+% By~\cite[Theorem~2.4]{xycrit}, $a_R(\beta)\to a(\beta)$ for~$\beta>0$. Taking multiples of each fixed side in~\eqref{eq:stiffness-monotone} gives~$h_\infty(\beta)=\lim_{R\to\infty}h_R^{(2)}(\beta)=a(\beta)/(4\pi^2)$. Proposition~4.1 and~\S6 of~\cite{xycrit} give~$a(\beta)=0$ for~$0<\beta<\beta_c$ and~$a(\beta_c)=8\pi$, respectively.
+%
+% For~$R\ge2$ the test~$\cL_Rg_R$ has sum zero and~$\langle g_R,\cL_Rg_R\rangle=1-R^{-1}$. Hence~\cite[Lemma~2.5]{xytemp} gives
+% \begin{equation*}
+%  \frac{d}{d\beta}\frac{4\pi^2}{a_R(\beta)}\le-\frac{1}{\beta^2(1-R^{-1})}\,.
+% \end{equation*}
+% Integrating from~$\beta_c$ to~$\beta$ and then letting~$R\to\infty$ proves~\eqref{eq:xy-stiffness}. Finally, $h_\infty$ is right-continuous as the infimum of the continuous nondecreasing functions~$h_R^{(2)}$. Thus~$h_\infty(\beta)\downarrow2/\pi$ as~$\beta\downarrow\beta_c$.
+\end{remark}
+
 \begin{proposition}\label{prop:stiffness-decay}
 There is $\delta_*>0$ with the following property. Fix~$0\le\beta<\infty$ and an integer~$k\ge3$. If~$h_R^{(k)}\le\delta_*$ for some integer~$R\ge1$, then there are constants~$C<\infty$ and~$m>0$, depending only on~$\beta,R,k$, for which the exponential bound~\eqref{eq:decay} holds for every~$n\ge k$, every finite free subgraph~$G$ and all~$0\le b_e\le\beta$. The same bound holds in every subsequential free-boundary limit.
 \end{proposition}
@@ -981,7 +1008,7 @@ By~\eqref{eq:quant-cutoff}, $2\pi u+4\pi(1-3u/4)/I<4\pi-\pi u/2$. Consequently~\
 Since~$u=1/144$, equation~\eqref{eq:mass-rate} yields~\eqref{eq:mass-lower-bound} with~$c_0=(\log2)/\sqrt2$. The rate holds for every~$n\ge3$ by the conditioning argument in the proof of Proposition~\ref{prop:stiffness-decay}.
 \end{proof}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{o3} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026/massive-continuum-o3.pdf}{\emph{The canonical massive continuum limit of the two-dimensional $O(3)$ model}}, October 4, 2026.
 \bibitem{o4} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/paper.pdf}{\emph{Sharp mass bounds for the two-dimensional $O(4)$ model}}, September 23, 2026.
 \bibitem{fbj} M.~E.~Fisher, M.~N.~Barber and D.~Jasnow, \href{https://doi.org/10.1103/PhysRevA.8.1111}{\emph{Helicity modulus, superfluidity, and scaling in isotropic systems}}, Phys. Rev. A \textbf{8} (1973), 1111--1124.
@@ -991,5 +1018,7 @@ Since~$u=1/144$, equation~\eqref{eq:mass-rate} yields~\eqref{eq:mass-lower-bound
 \bibitem{on} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026/paper.pdf}{\emph{Exponential decay in two-dimensional classical $O(n)$ models}}, September 23, 2026.
 \bibitem{mw} H.~Molke and U.~Wolff, \href{https://doi.org/10.1016/S0550-3213(01)00176-6}{\emph{Helicity modulus as renormalized coupling in the $O(3)$ $\sigma$-model}}, Nucl. Phys. B \textbf{603} (2001), 180--194.
 \bibitem{baez} J.~C.~Baez, \href{https://arxiv.org/abs/math/0105155}{\emph{The octonions}}, Bull. Amer. Math. Soc. \textbf{39} (2002), 145--205.
+\bibitem{xycrit} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-critical-correlation-exponent-of-the-planar-XY-model-September-24-2026/paper.pdf}{\emph{The critical correlation exponent of the planar XY model}}, September 24, 2026.
+\bibitem{xytemp} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Essential-Singularity-of-the-Correlation-Length-in-the-Planar-XY-Model-October-5-2026/paper.pdf}{\emph{Essential singularity of the correlation length in the planar XY model}}, October 5, 2026.
 \end{thebibliography}
 \end{document}
