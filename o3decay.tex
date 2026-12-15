@@ -115,12 +115,16 @@ Since~$0\le h_R^{(n)}\le\beta$, the same result gives the quadratic recursion
 For~$n=2$ this holds for every~$L$, and for~$n\ge3$ one may omit the factor~$(n-2)/(n-1)$. For~$\beta>0$ any coefficient valid at all scales in~\eqref{eq:quadratic-decrease} satisfies~$c_{\beta,n}\le1/\beta$, by taking~$R=1$ in view of~\eqref{eq:stiffness-monotone}. This rules out~$c_{\beta,n}=a_\beta(n-2)$ with~$a_\beta>0$ independent of~$n$.
 
 \begin{remark}[Stiffness of the XY model]\label{rem:xy-stiffness}
-Let~$\beta_c$ be the critical inverse temperature of the nearest-neighbour XY model on~$\Z^2$, defined by the vanishing of the inverse correlation length along a coordinate axis~\cite[\S1]{xycrit}. Put~$h_\infty(\beta)=\inf_{R\ge1}h_R^{(2)}(\beta)$. The stiffness vanishes for~$\beta<\beta_c$ and jumps to~$2/\pi$ at~$\beta_c$. For every~$\beta>\beta_c$ we have~$h_\infty(\beta)>2/\pi$, with the quantitative bound
+Let~$\beta_c$ be the critical inverse temperature of the nearest-neighbour XY model on~$\Z^2$, defined by the vanishing of the inverse correlation length along a coordinate axis~\cite[\S1]{xycrit}. Put~$h_\infty(\beta)=\inf_{R\ge1}h_R^{(2)}(\beta)$. Then
 \begin{equation}
- \frac{1}{h_\infty(\beta)}\le\frac{\pi}{2}-\left(\frac{1}{\beta_c}-\frac{1}{\beta}\right)<\frac{\pi}{2}\,.
+ \begin{gathered}
+ h_\infty(\beta)=0\quad(0\le\beta<\beta_c)\,,\qquad h_\infty(\beta_c)=\frac{2}{\pi}\,,\\
+ \frac{1}{h_\infty(\beta)}\le\frac{\pi}{2}-\left(\frac{1}{\beta_c}-\frac{1}{\beta}\right)<\frac{\pi}{2}
+ \quad(\beta>\beta_c)\,.
+ \end{gathered}
  \label{eq:xy-stiffness}
 \end{equation}
-These conclusions follow by duality from~\cite[Lemma~2.2, Theorem~2.4, Proposition~4.1 and~\S6]{xycrit} and~\cite[Lemma~2.5]{xytemp}.
+Thus the stiffness jumps to~$2/\pi$ at~$\beta_c$ and is strictly larger for~$\beta>\beta_c$. These conclusions follow by duality from~\cite[Lemma~2.2, Theorem~2.4, Proposition~4.1 and~\S6]{xycrit} and~\cite[Lemma~2.5]{xytemp}.
 %
 % To see this, expand each bond weight in Fourier modes. Integrating the interior spins imposes zero divergence on the integer currents at interior vertices only. Thus on edges not tangent to~$\partial Q_R$ the currents are the rotated gradients of~$\varphi/(2\pi)$, where~$\varphi$ is a free height on the~$R^2$ faces, defined modulo a common additive constant in~$2\pi\Z$. Indeed, the divergence constraints give zero circulation around every elementary dual square. The weight of a height increment~$2\pi j$ across~$e$ is proportional to the modified Bessel function~$I_j(b_e)$.
 %
@@ -139,6 +143,20 @@ These conclusions follow by duality from~\cite[Lemma~2.2, Theorem~2.4, Propositi
 %  \frac{d}{d\beta}\frac{4\pi^2}{a_R(\beta)}\le-\frac{1}{\beta^2(1-R^{-1})}\,.
 % \end{equation*}
 % Integrating from~$\beta_c$ to~$\beta$ and then letting~$R\to\infty$ proves~\eqref{eq:xy-stiffness}. Finally, $h_\infty$ is right-continuous as the infimum of the continuous nondecreasing functions~$h_R^{(2)}$. Thus~$h_\infty(\beta)\downarrow2/\pi$ as~$\beta\downarrow\beta_c$.
+\end{remark}
+
+\begin{remark}[Low-temperature expansion of the stiffness]\label{rem:stiffness-expansion}
+Let~$G_R$ be the inverse of the Dirichlet Laplacian with unit conductances on the interior of~$Q_R$. For each integer~$n\ge2$ there are constants~$C,p>0$ depending only on~$n$ such that for~$R\ge2$ and~$\beta\ge CR^p$,
+\begin{equation*}
+ h_R^{(n)}(\beta)=\beta-a_R-\frac{b_R}{\beta}+O_n(R^p\beta^{-3/2})\,,\qquad
+ a_R=\frac{(n-2)\operatorname{tr}G_R+(R-1)^2/4}{R^2}\,.
+\end{equation*}
+The coefficients~$a_R,b_R$ are those for equal pins, all~$b_e=\beta$ and a horizontal unit twist in a plane containing the common pin. As~$R\to\infty$,
+\begin{equation*}
+ a_R=\frac{n-2}{2\pi}\log R+O_n(1)\,,\qquad
+ b_R=\frac{n-2}{4\pi^2}\log R+O_n(1)\,.
+\end{equation*}
+For the proof see~\cite[Theorem~1]{flow}.
 \end{remark}
 
 \begin{proposition}\label{prop:stiffness-decay}
@@ -1020,5 +1038,6 @@ Since~$u=1/144$, equation~\eqref{eq:mass-rate} yields~\eqref{eq:mass-lower-bound
 \bibitem{baez} J.~C.~Baez, \href{https://arxiv.org/abs/math/0105155}{\emph{The octonions}}, Bull. Amer. Math. Soc. \textbf{39} (2002), 145--205.
 \bibitem{xycrit} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-critical-correlation-exponent-of-the-planar-XY-model-September-24-2026/paper.pdf}{\emph{The critical correlation exponent of the planar XY model}}, September 24, 2026.
 \bibitem{xytemp} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Essential-Singularity-of-the-Correlation-Length-in-the-Planar-XY-Model-October-5-2026/paper.pdf}{\emph{Essential singularity of the correlation length in the planar XY model}}, October 5, 2026.
+\bibitem{flow} \emph{Two logarithmic coefficients for the stiffness of a pinned~$O(n)$ square}, companion note.
 \end{thebibliography}
 \end{document}
