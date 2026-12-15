@@ -249,7 +249,8 @@ Now because of the compatibility conditions $e_1(1)=e_2(0),\dots$, we have many 
 
 We therefore see that if $F_T=Id$, then $d_T^2=0$.
 \end{proof}
-For the rest of the writeup, $T$ is flat.
+The orbit calculation below works for arbitrary $T$. Write $Q_P$ for
+the projection that sets vertex values on $P$ to zero.
 \begin{theorem}
 
 \[T_{T}O_T =\text{Ran}(d_T^0Q_P)\]
@@ -288,104 +289,107 @@ so we see that $T_T O_T=\text{Ran}(d_T^0Q_P)$.
 
 \end{proof}
 
-Now it remains to find a formula for the orthogonal projection onto the range of $d_T^0 Q_P$.
+\subsection{Projecting onto the normal space}
 
-For every vertex $v$, let $\partial^\ast v$ be the set of edges containing $v$.
-For $e\in \partial^\ast v$, $s(e)=1$ if teh edge is oriented towards $v$ and $-1$ otherwise.
-\begin{lemma}
-With respect to the direct-sum inner products on $\mathfrak{g}^V, \mathfrak{g}^E$, 
-let $\delta^1_T=(d_T^0)^\ast$, $\delta^2_T = (d_T^1)^\ast$.
-Then 
-\[\delta_T^1:\mathfrak{g}^E\to \mathfrak{g}^V\]
-is given by:
-\[(\delta_T^1 \omega)(v)=\sum_{e\in \partial^\ast v} \text{Ad}^{\frac{s(v)+1}{2}}_{T(e)}(\omega(e))\]
-and 
-\[\delta_T^2:\mathfrak{g}^P\to\mathfrak{g}^E\]
-is given by: TODO or maybe not needed at all.
-\end{lemma}
+Let $P$ meet each connected component. We use gauge transformations
+equal to the identity on $P$. Fix an invariant inner product on the Lie
+algebra $\mathfrak g$ of the compact group $G$ and the corresponding
+product metrics. Choose one orientation per edge. Write $I=V\setminus P$
+and let $B:\mathfrak g^I\to\mathfrak g^V$ extend by zero. With left
+trivialization and action $T_{xy}\mapsto g_y T_{xy}g_x^{-1}$ put
+\[
+ R_e=\mathrm{Ad}_{T_e^{-1}},\qquad
+ (Df)_e=R_e f_y-f_x\quad(e=x\to y),\qquad A=DB .
+\]
+Thus $D=d_T^0$ and $BB^*=Q_P$. The adjoint has opposite signs at the two ends:
+\[
+ (D^*\omega)_v=\sum_{e:x\to v}R_e^*\omega_e-
+                  \sum_{e:v\to y}\omega_e,\qquad A^*=B^*D^* .
+\]
+This follows by collecting the coefficients of $f_v$ in the edge pairing.
+
+\begin{prop}
+For any connection, $L_I=A^*A$ is positive definite on the free
+vertices. The orthogonal projections onto the tangent and normal
+spaces of the pinned orbit are respectively
+\[
+ \Pi=A L_I^{-1} A^*,\qquad N=1-\Pi .
+\]
+In particular $N\omega$ is computed by solving $L_Iu=A^*\omega$
+and subtracting $Au$ from $\omega$.
+\end{prop}
 \begin{proof}
-Let $\omega\in\mathfrak{g}^E$ and $f\in\mathfrak{g}^V$.
-\[\qty(\omega, d_T^0 f)=\sum_{e\in E} \ev{\omega(e),(d_T^0f)(e)}\]
-\[=\sum_{e\in E}\ev{\omega(e),\qty(\text{Ad}_{T(e)^{-1}}(f(e(1))) - f(e(0)))}\]
-
-Now every edge $e$ is uniquely determined by its endpoint $e(1)$ and direction $e(1)-e(0)$.
-
-Let $(h, n)$ represent this pair. More precisely, for every vertex, $n$ indexes the set of edges directed towards the vertex $h$.
-\[=\sum_{h,n}\ev{\omega(h,n),\text{Ad}_{T(h,n)^{-1}}(f(h))} - \ev{\omega(h,n),f(h-n)}\]
-\[\sum_{h,n}\ev{\omega(h,n),\text{Ad}_{T(h,n)^{-1}}(f(h))} - \sum_{h,n}\ev{\omega(h,n),f(h-n)}\]
-
-The second sum may be re-indexed.
-
-$h-n$ is the initial point of the edge associated with $(h,n)$.
-
-So we can re-index in terms of initial-points. Let every vertex be represented by the pair $(t, u)$
-where $t$ is the initial point and $u$ indexes the set of outgoing edges at $t$.
-
-Then:
-\[=\sum_{h,n}\ev{\omega(h,n),\text{Ad}_{T(h,n)^{-1}}(f(h))} - \sum_{t,u}\ev{\omega(t,u),f(t)}\]
-\[=\sum_{h,n}\ev{\text{Ad}_{T(h,n)}(\omega(h,n)),f(h)} - \sum_{t,u}\ev{\omega(t,u),f(t)}\]
-
-\[=\sum_{e\in \partial^\ast v} \ev{\text{Ad}^{\frac{s(v)+1}{2}}_{T(e)}(\omega(e)),f(h)}\]
-
-
-Now we carry out a similar computation for $\delta_T^2$. Let $\omega\in \mathfrak{g}^E$ and $\rho\in \mathfrak{g}^P$.
-Then 
-\[\qty(\rho, d_T^1 \omega) = \sum_{p\in P} \rho(p)(d_T^1 \omega)(p)\]
-This looks complicated\dots TODO
-
-
+If $\langle u,L_Iu\rangle=0$ then $DBu=0$. A zero at a pin
+propagates along every path since each $R_e$ is invertible. Thus
+$u=0$. The tangent space is $\mathrm{ran}\,A$, and
+$A^*(\omega-Au)=0$ gives orthogonality. Equivalently,
+$\Pi^*=\Pi$ and $\Pi^2=\Pi$ by the formula.
 \end{proof}
 
+We restrict the Laplacian to the free vertices \emph{before} inverting it.
+For exact input $\omega=Df$ the residual is $D(f-Bu)$ with
+$B^*D^*D(f-Bu)=0$, so it is the gradient of the covariant harmonic
+extension of the prescribed boundary values. Inside the whole edge
+space the projection onto these exact normal fields is
+$\Pi_{\mathrm{ran}\,D}-\Pi$ by nestedness. This avoids choosing
+an inverse of the unpinned Laplacian. The calculation uses only vertices and edges.
 
+\subsection{Which normal directions do the commutators span?}
 
-Now we define the covariant Hodge Laplacian:
-\[-\Delta_T: \mathfrak{g}^E\to\mathfrak{g}^E\]
-\[-\Delta_T= \delta_T^2 d_T^1 + d_T^0 \delta_T^1\]
-Clearly, $\Delta_T$ is self-adjoint and negative-definite.
-\begin{theorem}
-\[\ker \Delta_T=\mathcal{F}_T\]
-where $\mathcal{F}_T$ is the (one-dimensional) space of covariantly constant functions $\ker d_T^0$.
-\end{theorem}
+Assume the graph is simple and the Lie algebra is perfect, as for
+$\mathfrak{so}(3)$. For $u,v$ extended by zero from the free vertices,
+the second fundamental form is the normal projection of the edge field
+\[
+ M(u,v)_{xy}=\tfrac12\big([u_x,R_e v_y]+[v_x,R_e u_y]\big).
+\]
+Indeed, the curve $\exp(tu_y)T_e\exp(-tu_x)$ has left velocity
+$\mathrm{Ad}_{\exp(tu_x)}R_eu_y-u_x$. With the bi-invariant metric
+the covariant acceleration in this frame is the derivative of the
+velocity, since the bracket of the velocity with itself vanishes.
+Evaluate at zero, project normally and polarize.
+
+Let $W$ be the edge fields supported on edges with both ends free.
+Every $M(u,v)$ lies in $W$. For an edge with two free endpoints choose $u,v$ supported
+at its two distinct endpoints. Simplicity isolates that edge, and
+invertibility of $R_e$ and $[\mathfrak g,\mathfrak g]=\mathfrak g$
+give its entire fibre by linear span. Thus the span of the second
+fundamental form is $NW$. Its orthogonal complement inside the normal
+space is precisely
+\[
+ \ker A^*\cap W^\perp ,
+\]
+since $\langle z,Nw\rangle=\langle z,w\rangle$ for normal $z$.
+
+After discarding pin-to-pin edges, a missed field is supported on
+pin-to-free edges with zero signed transported sum at each free vertex.
+If $r_x$ counts pin neighbours at $x\in I$, the dimension of this complement is
+\[
+ \dim\mathfrak g\sum_{x\in I}\max(r_x-1,0).
+\]
+Each such edge contributes to exactly one free vertex and each nonempty
+sum has full rank. Retaining pin-to-pin edges adds one whole fibre per
+such edge. For example, the path pin--free--pin already has a normal
+space of dimension $\dim\mathfrak g$ and identically zero second
+fundamental form. This is a statement about linear span. It gives
+no uniform bound on the size of the generators.
+
+\begin{corollary}
+Take the nearest-neighbour square $\{0,\ldots,R\}^2$. Pin its boundary
+and omit edges joining two pins. The deficit is
+\[
+ \begin{cases}
+  4\dim\mathfrak g & R\geq 3,\\
+  3\dim\mathfrak g & R=2.
+ \end{cases}
+\]
+\end{corollary}
 \begin{proof}
-Suppose that $-\Delta_T\omega=0$.
-Then 
-\[0=\qty(\omega, -\Delta_T \omega) = \qty(\omega, \delta_T^2 d_T^1\omega) + \qty(\omega, d_T^0\delta_T^1\omega)\]
-\[=\norm{d_T^1\omega}^2 + \norm{\delta_T^1\omega}^2\]
-so it follows that $d_T^1\omega=0$ and $\delta_T^1\omega=0$.
-Now, $\ker \delta_T^1 = \text{Ran}d_T^0$.
-so $\delta_T^1\omega=0$ implies that $\omega=d_T^0f$ for some $f$. But then $d_T^1\omega=d_T^1d_T^0f=0$.
+For $R\geq 3$ the four corners of the free square have two pinned
+neighbours each. Every other free vertex has at most one. For $R=2$
+the unique free vertex has four pinned neighbours.
 \end{proof}
-It follows that $\Delta_T(\mathcal{F}_T^\perp)\subset \mathcal{F}_T^\perp$, 
-and the resulting operator $\Delta_T|_{\mathcal{F}_T^\perp}:\mathcal{F}_T\to\mathcal{F}_T$ is invertible.
-Now we return to the computation of $P_{\text{Ran}(d_T^0 Q_P)^\perp}$.
-
-\[\text{Ran}(d_T^0 Q_P)^\perp = \ker(Q_P^\ast \delta_T^1)\]
-
-Now trivially $Q_P^\ast =Q_P$. So $=\text{Ker}(Q_P\delta_T^1)$.
-
-This is exactly the set $\qty{\omega\in \mathfrak{g}^E|\supp \delta_T^1 \omega\subset P}$.
-
-Now we saw that $\omega$ is harmonic if and only if $d_T^1\omega=\delta_T^1\omega=0$.
-
-It follows by taking adjoints that $\omega$ is harmonic if and only if $\omega$
-is orthogonal to the ranges of $d_T^0$ and $\delta_T^2$. So we get an orthogonal Hodge decomposition:
-\[\mathfrak{g}^E = \text{Ran}d_T^0 \oplus \text{Ran}\delta_T^2 \oplus \mathcal{H}_{T;1}\]
-
-So fix $\omega$ and let $\omega = d_T^0f+\delta_T^2 \rho+h$ be its Hodge decomposition.
-
-$\delta_T^1\omega = \delta_T^1d_T^0 f = -\Delta_T^0f$. 
-
-We wish to compute the orthogonal projection $P$ onto the $d_T^0f$s such that $\supp \Delta_T f\subset P$.
-The remaining projections are elementary and we can combine these into the desired normal projection.
-Let us assume that $\omega = d_T^0 f$.
-
-Here's an idea. Begin with $\delta_T^1 \omega = -\Delta_T f$.
-A first guess is:
-
-\[P=d_T^0(-\Delta_T)^{-1}Q_P \delta_T^1\]
-\[P^2=P\]
-But this is not self-adjoint. Is there a self-adjoint version?
-
+In particular, the missing modes for $R\geq 3$ are confined to four
+pairs of edges even for non-flat transports. Their small number alone
+does not bound their contribution to a boundary response.
 
 \end{document}
-
