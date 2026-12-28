@@ -4751,6 +4751,47 @@ These are the convergent expansions of
 windows and endpoints, not just the Gaussian endpoints in
 \eqref{eq:envelope}.
 
+\begin{remark}[Finite-range power-series alternative to the $a_0$-integral]
+\label{rem:neumann-det-alternative}
+Since $A$ is real symmetric, finite-range (say $A_{xy}=0$ for
+$\operatorname{dist}(x,y)>R_A$), and uniformly gapped on $S$,
+$0<c\,\Id\le A\le M\,\Id$, one may avoid the improper $a_0$-integral in
+\eqref{eq:preparation-core-normalization} and
+\eqref{eq:preparation-determinant-chains}.  Setting
+$W:=\Id-M^{-1}A$, we have $0\le W\le (1-c/M)\Id$ and
+\begin{equation}
+ -\log\det A
+ = -|S|\log M + \sum_{k=1}^{\infty}\frac{1}{k}\tr(W^k).
+ \label{eq:neumann-log-det}
+\end{equation}
+Choosing $K:=\lfloor r_*/(2R_A)\rfloor$ and replacing $h_x$ in
+\eqref{eq:preparation-core-normalization} by the purely finite-range
+window density
+\begin{equation}
+ h_x^{\rm alg} := -\log M + \sum_{k=1}^{K}\frac{1}{k}(W^k)_{xx},
+ \label{eq:preparation-core-normalization-alg}
+\end{equation}
+every walk of length $k\le K$ from $x$ to $x$ stays inside
+$B(x,K R_A)\subset B(x,r_*)$, so $h_x^{\rm alg}-h_\circ^{\rm alg}(x)=0$
+identically whenever $x\notin\bigcup_c N_{3M+K R_A}(P_c)$.
+The first series on the right-hand side of
+\eqref{eq:preparation-determinant-chains} is then replaced by the
+$a_0$-free closed-walk expansion
+\begin{equation}
+ \sum_{k>K}\frac{1}{k}\tr(W^k)
+ = \sum_{k>K}\frac{1}{k}
+   \sum_{x_0,\dots,x_{k-1}\in S}
+   W_{x_0x_1}W_{x_1x_2}\cdots W_{x_{k-1}x_0},
+ \label{eq:preparation-determinant-chains-alg}
+\end{equation}
+whose per-site remainder satisfies the unconditional bound
+$0\le \sum_{k>K}\frac{1}{k}(W^k)_{xx}\le \frac{M}{c(K+1)}e^{-(c/M)(K+1)}$
+(matching the $e^{-c_L(\log g_j)^2}$ scale for $r_*\approx(\log g_j)^2$,
+without $a_0$-uniform bounds on $E_{a_0}$).  The second series
+$\frac32\sum_{m\ge1}\frac{(-1)^{m+1}}{m}\tr(E_s^m)$ in
+\eqref{eq:preparation-determinant-chains} is unchanged.
+\end{remark}
+
 \item The spherical Jacobian gives the explicit letter
 \begin{equation}
  F_x^{\rm Jac}=\chi_x(u_x)
