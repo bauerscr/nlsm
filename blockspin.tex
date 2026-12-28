@@ -3253,6 +3253,83 @@ Taking the history limit proves
 \eqref{eq:limiting-one-loop-cancellation}.
 \end{proof}
 
+\begin{proposition}[Large-$L$ limit of the geometric finite part]
+\label{prop:large-L-geometric-finite-part}
+Assume the hypotheses of
+Proposition~\ref{prop:limiting-one-loop-cancellation} hold uniformly
+in $L$, with smooth, centred, even profile
+$\chi\in C_c^\infty((-\rho,\rho))$ ($\int\chi=1$) and $a>0$.
+Let $\widehat W(\xi):=\widehat\chi(\xi_1)\widehat\chi(\xi_2)\in
+\mathcal S(\mathbb R^2)$ and define the continuum-Laplacian block symbol
+\begin{equation}
+ K_*^{\mathrm{cont}}(p)
+ :=\left(a^{-1}+\sum_{\ell\in\mathbb Z^2}
+   \frac{|\widehat W(p+2\pi\ell)|^2}{|p+2\pi\ell|^2}\right)^{-1},
+ \qquad p\in\mathbb T^2\setminus\{0\},
+ \label{eq:continuum-block-symbol}
+\end{equation}
+extended smoothly by $K_*^{\mathrm{cont}}(0)=0$.  Then, as
+$L\to\infty$:
+\begin{enumerate}
+\item Both the one-step symbol $K_1^{(L)}$ and the fixed-point symbol
+$K_\infty^{(L)}$ converge in $C^4(\mathbb T^2)$ at rate $O(L^{-2})$
+to $K_*^{\mathrm{cont}}$.
+\item The empty-history and limiting-history remainders
+\eqref{eq:geometric-history-remainder} converge at rate $O(L^{-2})$
+to finite limits $r_0(\infty)$ and $c_{\mathrm{geom}}$, respectively,
+satisfying
+\begin{equation}
+ c_{\mathrm{geom}}-r_0(\infty)
+ =\mathcal F(K_*^{\mathrm{cont}})-\mathcal F(K_0)
+ =\int_{\mathbb T^2}\left(
+   \frac{b_{K_*^{\mathrm{cont}}}(p)}{K_*^{\mathrm{cont}}(p)}
+  -\frac{\cos p_1-2}{4\sin^2(p_1/2)+4\sin^2(p_2/2)}
+  \right)\frac{d^2p}{(2\pi)^2},
+ \label{eq:large-L-finite-part-shift}
+\end{equation}
+where the integrand is continuous at $p=0$ after cancellation of the
+$-|p|^{-2}$ poles.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $k_\ell=(p+2\pi\ell)/L$, the discrete profile Fourier transform
+satisfies $\widehat w_L(k_\ell)=\widehat W(p+2\pi\ell)+O(L^{-N})$ for
+every $N\ge1$ by Poisson summation, with super-polynomial decay in
+$|\ell|$.  Hence the alias sum in the Gaussian recursion
+$K_{h+1}(p)^{-1}=a^{-1}+L^{-2}\sum_\ell
+|\widehat w_L(k_\ell)|^2/K_h(k_\ell)$ is localized to $|\ell|=O(1)$
+up to $O(L^{-N})$.
+
+For $|\ell|=O(1)$, both $L^2K_0(k_\ell)=|p+2\pi\ell|^2+O(|\ell|^4L^{-2})$
+and $L^2K_\infty^{(L)}(k_\ell)=|p+2\pi\ell|^2+O(L^{-2})$ (since
+$K_\infty^{(L)}(k)=|k|^2+O(|k|^4)$ uniformly in $L$ and
+$k_\ell=O(L^{-1})$).  Substituting into the recursion gives
+$K_1^{(L)}=K_*^{\mathrm{cont}}+O(L^{-2})$ and
+$K_\infty^{(L)}=K_*^{\mathrm{cont}}+O(L^{-2})$ in $C^4(\mathbb T^2)$,
+which proves~(1).
+
+For~(2), evaluating \eqref{eq:geom-source-telescope} at $h=0$ and in
+the limit $h\to\infty$ (where $\mathcal F(K_h)-\mathcal F(K_{h+1})\to0$)
+gives
+\begin{equation}
+ r_0(L)=-s_0(L)+\mathcal F(K_0)-\mathcal F(K_1^{(L)}),
+ \qquad
+ r_\infty(L)=-s_\infty(L).
+\end{equation}
+By~(1) and the same $|\ell|=O(1)$ localization in
+\eqref{eq:quartic-hessian-transport}--\eqref{eq:quartic-alpha-telescope},
+both $s_0(L)$ and $s_\infty(L)$ converge at rate $O(L^{-2})$ to the
+same continuum contraction $s_*^{\mathrm{cont}}$; in particular
+$s_0(L)-s_\infty(L)=O(L^{-2})$.  Since $K(p)=|p|^2+O(|p|^4)$ and
+$b_K(p)=-1+O(|p|^2)$ for $K\in\{K_0,K_1^{(L)},K_*^{\mathrm{cont}}\}$,
+the $-|p|^{-2}$ poles cancel pointwise in the difference
+$\mathcal F(K_1^{(L)})-\mathcal F(K_0)$, so
+$\mathcal F(K_1^{(L)})-\mathcal F(K_0)=\mathcal F(K_*^{\mathrm{cont}})
+-\mathcal F(K_0)+O(L^{-2})$ by~(1).  Combining the two identities
+yields \eqref{eq:large-L-finite-part-shift} with $O(L^{-2})$ error.
+\end{proof}
+
 Thus the limiting perturbative term cancels the entire finite
 geometric remainder, not just its large-$L$ limit.  Under the
 profile-specific conjecture in
